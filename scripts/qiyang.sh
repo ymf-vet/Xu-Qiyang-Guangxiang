@@ -6,6 +6,7 @@
 #
 #   install    一键安装（构建 + 服务 + 定时器；保留数据）
 #   upgrade    一键升级（备份 → 安装新版 → 健康检查 → 失败回滚）
+#   build      跨平台构建（ARM / x86 Windows / x86 Linux → dist/，带 sha256）
 #   download   一键下载（从 GitHub Releases 拉二进制/bundle + sha256 校验）
 #   uninstall  一键卸载（停服务 + 删程序；默认保留数据，--purge-data 连数据删）
 #   purge      一键删除（彻底清除所有数据；默认 dry-run，--execute 才删）
@@ -30,6 +31,7 @@ version_cmd() {
 case "$cmd" in
   install)   exec bash "$HERE/install.sh" "$@" ;;
   upgrade)   exec bash "$HERE/upgrade.sh" "$@" ;;
+  build)     exec bash "$HERE/build.sh" "$@" ;;
   download)  exec bash "$HERE/download.sh" "$@" ;;
   uninstall) exec bash "$HERE/uninstall.sh" "$@" ;;
   purge)     exec bash "$HERE/purge.sh" "$@" ;;

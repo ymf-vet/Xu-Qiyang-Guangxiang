@@ -52,6 +52,35 @@ python -m engine.run --profile profiles/wheat_hangzhou.json --date today --realt
 
 ---
 
+## 1b. 平台支持（三平台）
+
+Rust 运行时 `qy-runtime` 提供三个平台的发布二进制，一套源码、同一套 golden：
+
+| 平台 | Rust target | 二进制 | 构建环境 |
+|---|---|---|---|
+| **x86 Linux** | `x86_64-unknown-linux-gnu` | `qy-runtime-<ver>-x86_64-linux` | Linux x86_64 主机（原生）或容器 |
+| **ARM (aarch64 Linux)** | `aarch64-unknown-linux-gnu` | `qy-runtime-<ver>-aarch64-linux` | Linux 主机 + aarch64 交叉 gcc + sysroot（如 Orange Pi 等 ARM 板/ARM64 服务器） |
+| **x86 Windows** | `x86_64-pc-windows-msvc`（或 `-gnu`） | `qy-runtime-<ver>-x86_64-windows.exe` | Windows 主机（MSVC），或 Linux + mingw-w64（→ windows-gnu） |
+
+**构建**（依赖已 vendor，全程 `--offline`）：
+```bash
+bash scripts/build.sh --list                 # 列出三平台与对应 target / 适用环境
+bash scripts/build.sh                        # 自动探测本机可构建的 target
+bash scripts/build.sh --target x86_64-linux  # 指定单个平台
+bash scripts/build.sh --target aarch64-linux # ARM（需交叉 gcc/sysroot）
+bash scripts/build.sh --target x86_64-windows
+```
+产物在 `dist/`：`qy-runtime-<版本>-<平台>(.exe)`，各带 `.sha256` 侧车。二进制不入 git，按平台在对应构建环境产出后随 GitHub Releases 分发（见 `scripts/download.sh`）。
+
+**各平台运行**：
+- **x86 Linux / ARM**：`./qy-runtime ...`（Linux 下直接用；ARM 板子放 `/opt/qiyang-runtime/bin/qy-runtime`，见 `scripts/install.sh`）。
+- **Windows**：`qy-runtime.exe ...`（PowerShell / cmd；`.exe` 后缀）。
+- **Python 标定层**（`engine/`，纯标准库）三平台通用，无额外依赖。
+
+> 交叉编译提示：在 Windows 上编译 Linux/ARM 需要对应交叉 gcc（bundled SQLite 的 C 代码），因此**建议在 Linux 主机上产出 Linux/ARM 二进制**（如 CI 或 ARM 构建机）；Windows 二进制在 Windows 或 Linux+mingw 上产出。
+
+---
+
 ## 2. 本目录文件
 
 | 文件 / 目录 | 内容 |
@@ -73,7 +102,7 @@ python -m engine.run --profile profiles/wheat_hangzhou.json --date today --realt
 | `bench/cases/` | **离线测试案例数据集**：从生产采集的真实气象缓存（5 代表城市多时区 + 郑州 raw/raw-rt + 采集库），可离线复现；用法见 `bench/cases/README.md` 与 `bench/run_cases.sh` |
 | `tests/` | 验收测试（102 项）：`test_acceptance.py`（五条标准 + S0 降级 + 场景过滤 + 审计哈希链 + 确定性 + 跨语言 golden + 杭州实测 + 实时观测 + 特化模块 + A1 宋术闸门）、`test_auth_gate.py`、`test_backup.py`、`test_webhook.py`、`test_gateway.py` |
 | `tools/` | `qy_gateway.py`（执行闭包网关 P0 干跑骨架）、`extract_warn_values.py`、`make_rice_profile.py`、`split_profiles.py`、`bench_summary.py` |
-| `scripts/` | 一键运维：`install.sh`（安装）/ `upgrade.sh`（升级+回滚）/ `download.sh`（下载）/ `uninstall.sh`（卸载）/ `purge.sh`（彻底删除）+ 统一入口 `qiyang.sh`（详见 2b/2c 节） |
+| `scripts/` | 一键运维：`install.sh`（安装）/ `upgrade.sh`（升级+回滚）/ `download.sh`（下载）/ `uninstall.sh`（卸载）/ `purge.sh`（彻底删除）/ `build.sh`（三平台构建）+ 统一入口 `qiyang.sh`（详见 1b/2b/2c 节） |
 | `engine/db_version.py` | SQLite schema 版本接口：读取 `PRAGMA user_version`、兼容性校验（与 Rust `store::SCHEMA_VERSION` 对齐） |
 | `engine/specialize/` · `rust/src/specialize.rs` | 特化模块派生层（不进哈希）：`huashu` 华术五相、`yaoliao` 药疗六象、`songshu` 宋术消亡五维、`yangzhai` 阳宅静态体检；参数 `profiles/specialize.json` |
 | `engine/songshu_rev.py` · `rust/src/songshu_rev.rs` | 宋术可逆性纯函数（A1）：`evaluate_reversibility`（V/ΔV/W 临界 → RESCUE/CONTAIN/STOP），`decide()` 与 `specialize/songshu` 共用 |
@@ -161,6 +190,27 @@ sudo bash scripts/qiyang.sh upgrade --from-download --repo owner/repo --tag v0.2
 
 - `QiyangAuto/auto_env_rs` 是**动物版**（畜牧/牛舍气阳）；本项目是**植物版**，**不复用其代码**，只**借鉴架构**（Reading 契约、derive/decide 纯函数、0–3 级、状态机、看板/SSE/webhook/飞轮形态）。
 - 作为**独立引擎 / 独立 crate**，互不污染。
+
+---
+
+## 5b. 与喻马分（Yu Ma Fen）的关系
+
+**喻马分**（Yu Ma Fen / YMF）是一套动物版的**形式化知识体系 + 管理系统**（已封存）：以四维母框架 **Φ₁ 外部 / Φ₂ 外部内 / Φ₃ 内部 / Φ₄ 内部外** 组织，下设 **16 个分册**（宋术、指南、气阳、针灸、华术、药疗、阳宅、光相、相牧、食货、粮治、牧养、族口、宋明、道子、灵枢）、**YMFCG** 配置治理层、以及「卷宗 / 十六单」等工程载体。
+
+**徐农分**（本项目）是它的**植物版分支**：
+
+| 维度 | 喻马分（动物版，已封存） | 徐农分（植物版，本项目） |
+|---|---|---|
+| 领域 | 动物 / 兽医（畜牧、诊疗） | 作物 / 农田（冬小麦、水稻等） |
+| 形态 | 知识体系 + 管理系统（FastAPI + React + PostgreSQL） | **可独立执行的作物决策引擎**（Python + Rust 单二进制） |
+| 共享理论 | Φ₁–Φ₄ 四维母框架、气阳（外部驱动）、光相（内部感知）、华术 / 药疗 / 宋术 / 阳宅 等分册 | **沿用同一套理论分册**，按作物做了参数化（物候/积温、单层土壤水平衡等） |
+| 交付 | 建议型（有动物伦理/安全人工闸，不自动执行） | **可直接执行决策**（灌溉/通风等农事动作），并带审计闭环（哈希链+签名+时钟门控） |
+| 代码关系 | — | **不复用喻马分代码**；只继承其理论框架与方法论，独立引擎 / 独立 crate |
+
+要点：
+- **理论同源、领域分工**：徐农分把喻马分的四维框架与气阳/光相/华术/药疗/宋术/阳宅等分册"作物化"，是本项目的理论根基。`engine/specialize/` 的华术/药疗/宋术/阳宅与 `profiles/specialize.json` 即对应喻马分的分册派生。
+- **工程独立**：喻马分是知识体系+管理系统（已封存冻结）；徐农分是独立可运行引擎，代码/数据/部署完全独立，不相互依赖。
+- **不混代码、只承理论**：与 `QiyangAuto/auto_env_rs`（动物版气阳的工程运行时）一样，本项目**只借鉴架构与理论，不复用其代码**。
 
 ---
 

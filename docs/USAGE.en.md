@@ -162,6 +162,8 @@ It verifies HMAC and writes events to JSONL for integration testing.
 ```bash
 bash scripts/qiyang.sh version          # program version + DB schema version
 bash scripts/qiyang.sh upgrade          # upgrade (backup -> install -> health-check -> rollback)
+bash scripts/build.sh --list            # platform targets (ARM / x86 Windows / x86 Linux)
+bash scripts/build.sh --target x86_64-linux   # build one platform binary (with sha256, to dist/)
 bash scripts/qiyang.sh install          # install (offline build + systemd + timers)
 bash scripts/qiyang.sh uninstall        # uninstall program (data kept by default)
 bash scripts/qiyang.sh purge            # purge data (dry-run by default)

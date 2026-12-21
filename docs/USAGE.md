@@ -160,6 +160,8 @@ python tools/qy_webhook_sink.py --host 127.0.0.1 --port 8089 --secret SECRET --l
 ```bash
 bash scripts/qiyang.sh version          # 程序版本 + 数据库 schema 版本
 bash scripts/qiyang.sh upgrade          # 升级（备份→安装→健康检查→失败回滚）
+bash scripts/build.sh --list            # 三平台（ARM / x86 Windows / x86 Linux）构建目标
+bash scripts/build.sh --target x86_64-linux   # 构建单个平台产物（带 sha256，输出 dist/）
 bash scripts/qiyang.sh install          # 安装（离线构建 + systemd + 定时器）
 bash scripts/qiyang.sh uninstall        # 卸载程序（默认保留数据）
 bash scripts/qiyang.sh purge            # 彻底删除数据（默认 dry-run）

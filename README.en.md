@@ -53,6 +53,35 @@ python -m engine.run --profile profiles/wheat_hangzhou.json --date today --realt
 
 ---
 
+## 1b. Platform support (three platforms)
+
+The Rust runtime `qy-runtime` ships release binaries for three platforms — one source, one set of goldens:
+
+| Platform | Rust target | Binary | Build environment |
+|---|---|---|---|
+| **x86 Linux** | `x86_64-unknown-linux-gnu` | `qy-runtime-<ver>-x86_64-linux` | Linux x86_64 host (native) or container |
+| **ARM (aarch64 Linux)** | `aarch64-unknown-linux-gnu` | `qy-runtime-<ver>-aarch64-linux` | Linux host + aarch64 cross gcc + sysroot (ARM boards / ARM64 servers) |
+| **x86 Windows** | `x86_64-pc-windows-msvc` (or `-gnu`) | `qy-runtime-<ver>-x86_64-windows.exe` | Windows host (MSVC), or Linux + mingw-w64 (→ windows-gnu) |
+
+**Build** (deps vendored, fully `--offline`):
+```bash
+bash scripts/build.sh --list                 # list platforms / targets / environments
+bash scripts/build.sh                        # auto-detect buildable targets on this host
+bash scripts/build.sh --target x86_64-linux
+bash scripts/build.sh --target aarch64-linux # ARM (needs cross gcc/sysroot)
+bash scripts/build.sh --target x86_64-windows
+```
+Artifacts land in `dist/`: `qy-runtime-<version>-<platform>(.exe)` plus a `.sha256` sidecar. Binaries are not committed; build per-platform then distribute via GitHub Releases (`scripts/download.sh`).
+
+**Run per platform**:
+- **x86 Linux / ARM**: `./qy-runtime ...` (on ARM boards, place at `/opt/qiyang-runtime/bin/qy-runtime`, see `scripts/install.sh`).
+- **Windows**: `qy-runtime.exe ...`.
+- **Python calibration layer** (`engine/`, stdlib only) is platform-neutral.
+
+> Cross-compile note: building Linux/ARM on Windows needs the matching cross gcc (bundled SQLite C code), so **produce Linux/ARM binaries on a Linux host** (CI or ARM build box); Windows binaries on Windows or Linux+mingw.
+
+---
+
 ## 2. One-command operations (install / download / uninstall / purge)
 
 All scripts live in `scripts/` and are safe by default (destructive actions require explicit confirmation).
@@ -104,7 +133,7 @@ Two layers are reserved: **ops** (`scripts/upgrade.sh` backs up the DB online vi
 | `engine/` | Python calibration layer: `preprocess` / `drivers` / `gxi` / `decide` / `audit` / `fetch` / `pipeline` / `dashboard` / `run` + `serve.py` (HTTP/API/SSE/backup/webhook) + `backup.py` + `specialize/` |
 | `rust/` | Rust runtime: pure-function kernel + clock/audit/store/render/fetch + action state machine + vendored offline deps + systemd templates + golden regression |
 | `rust/deploy/` | systemd unit templates and `qy.env.example` (placeholder secrets; real values never committed) |
-| `scripts/` | One-command install / upgrade (with rollback) / download / uninstall / purge + unified `qiyang.sh` entry |
+| `scripts/` | One-command install / upgrade (with rollback) / download / uninstall / purge / multi-platform `build.sh` + unified `qiyang.sh` entry |
 | `engine/db_version.py` | SQLite schema version interface: reads `PRAGMA user_version`, compatibility check (aligned with Rust `store::SCHEMA_VERSION`) |
 | `profiles/*.json` | Crop-pack inheritance chain (global ≺ species ≺ plot): `base.json` + `wheat.json`/`rice.json` + plot packs. Parameters, weights, stages, thresholds and action library all carry provenance |
 | `profiles/cities/*.json` | Multi-city flux test packs (domestic + international), for validating the realtime/hash/dashboard path only — not agronomic advice |
@@ -151,6 +180,27 @@ Source correspondence (Guangxiang §D.3): `E^env(t) --intake→ P(t) --K^GX→ (
 
 - `QiyangAuto/auto_env_rs` is the **animal version** (livestock / barn Qiyang); this project is the **plant version**, **does not reuse its code**, only **borrows the architecture** (Reading contract, derive/decide pure functions, 0–3 levels, state machine, dashboard/SSE/webhook/flywheel patterns).
 - It is a **standalone engine / standalone crate**, with no cross-contamination.
+
+---
+
+## 6b. Relationship to Yu Ma Fen (喻马分)
+
+**Yu Ma Fen** (YMF) is an animal-version **formalized knowledge system + management platform** (now frozen). It is organized by a four-dimension mother framework — **Φ₁ external / Φ₂ external-internal / Φ₃ internal / Φ₄ internal-external** — with **16 fascicles** (Songshu, Zhinan, Qiyang, Zhenjiu, Huashu, Yaoliao, Yangzhai, Guangxiang, Xiangmu, Shihuo, Liangzhi, Muyang, Zukou, Songming, Daozi, Lingshu), a **YMFCG** configuration-governance layer, and carriers such as case files / sixteen-order forms.
+
+**Xu-nong-fen** (this project) is its **plant-version branch**:
+
+| Aspect | Yu Ma Fen (animal, frozen) | Xu-nong-fen (plant, this project) |
+|---|---|---|
+| Domain | Animals / veterinary (livestock, diagnosis) | Crops / farmland (winter wheat, rice, ...) |
+| Form | Knowledge system + management platform (FastAPI + React + PostgreSQL) | **Executable crop decision engine** (Python + Rust single binary) |
+| Shared theory | Φ₁–Φ₄ framework; Qiyang (external drivers), Guangxiang (internal perception), Huashu/Yaoliao/Songshu/Yangzhai fascicles | **Same theory fascicles**, parameterized for crops (phenology/thermal time, single-layer soil water balance, ...) |
+| Delivery | Advisory (animal-ethics/safety human gate, never auto-executes) | **Directly executable decisions** (irrigation/ventilation), with audit closure (hash chain + signing + clock gate) |
+| Code | — | **Does not reuse YMF code**; inherits only its theory framework and methodology, as an independent engine/crate |
+
+Key points:
+- **Same theory, divided domains**: Xu-nong-fen "cropifies" YMF's four-dimension framework and the Qiyang/Guangxiang/Huashu/Yaoliao/Songshu/Yangzhai fascicles — this project's theoretical root. `engine/specialize/` (Huashu/Yaoliao/Songshu/Yangzhai) and `profiles/specialize.json` are the YMF-fascicle derivations.
+- **Independent engineering**: YMF is a knowledge system + management platform (frozen); Xu-nong-fen is a standalone runnable engine — code, data and deployment are fully independent.
+- **No shared code, shared theory**: like `QiyangAuto/auto_env_rs` (the animal-version Qiyang runtime), this project **borrows architecture and theory only, not code**.
 
 ---
 

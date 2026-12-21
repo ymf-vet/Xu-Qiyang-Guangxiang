@@ -33,6 +33,8 @@ data/raw/
 
 # ===== Rust 构建产物（vendor 需入库以离线复现，target 不入）=====
 rust/target/
+dist/
+
 
 # ===== 编辑器 / 系统 =====
 .vscode/
