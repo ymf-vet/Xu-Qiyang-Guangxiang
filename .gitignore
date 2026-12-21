@@ -29,7 +29,7 @@ __pycache__/
 # ===== 看板生成产物 / 结果 JSON（本地生成，不入库）=====
 out/
 rust/out_golden/
-data/raw/
+# 注：data/raw/ 是验收测试（A1–A5）离线复现所需的真实缓存，随仓库发布（见 docs/USAGE）
 
 # ===== Rust 构建产物（vendor 需入库以离线复现，target 不入）=====
 rust/target/
