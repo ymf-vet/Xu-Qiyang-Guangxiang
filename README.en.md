@@ -187,3 +187,12 @@ This project is licensed under the **GNU Affero General Public License v3.0 (AGP
 - Full terms in [`LICENSE`](LICENSE) (official AGPL-3.0 text).
 - In short: **free to use, modify and distribute**; if you modify the software and provide it over a network, **you must make the corresponding source available to users**; derivative works must also be AGPL-3.0; the software is provided "as is", without warranty.
 - Chinese version: [README.md](README.md).
+
+### Why AGPL rather than MIT
+
+Every formula, threshold and band in this project is mapped one-to-one from the upstream theory (the Qiyang / Guangxiang source texts): `Alert = max(Alert_GXI, Alert_D)`, hysteresis `n=2 + 0.02`, GXI bands 0.85/0.70/0.50, the Songshu V thresholds, and so on. Numbers and theory are tightly coupled.
+
+- MIT would let anyone fork and change any threshold or weight yet still present the result under this project's name — at which point the modified version is no longer theoretically valid, **breaking the theory → code → decision chain**, with no visible trace of what was altered.
+- AGPL's strong copyleft and network clause (§13) require **every change to be recorded, published and marked**, making "who touched a formula" auditable. The project also ships as a network service (`serve.py` serves HTTP/API/SSE), a scenario MIT / GPL do not cover.
+- This is **professional software / a special-purpose tool**: only core people who grasp the upstream theory can change it correctly. The license does not technically forbid modification — **it forbids modifying without publishing**; what actually deters arbitrary changes is the combination of theoretical expertise and the audit pressure created by mandatory disclosure. MIT's permissiveness would dilute that barrier.
+- The priority here is therefore **the integrity and traceability of the theory**, not breadth of adoption.
