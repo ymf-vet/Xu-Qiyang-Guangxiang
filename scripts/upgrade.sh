@@ -8,7 +8,7 @@
 # 用法：
 #   sudo bash scripts/upgrade.sh                       # 从当前仓库源码升级
 #   sudo bash scripts/upgrade.sh --from-download       # 先从 GitHub Releases 下载新版仓库，再升级
-#   sudo bash scripts/upgrade.sh --repo owner/repo --tag v0.2.0
+#   sudo bash scripts/upgrade.sh --repo Mark-ymf/Xu-Qiyang-Guangxiang --tag v0.2.0
 #   sudo bash scripts/upgrade.sh --no-rollback         # 禁用自动回滚（谨慎）
 #   sudo bash scripts/upgrade.sh --yes                 # 跳过交互确认
 #
@@ -71,7 +71,7 @@ echo "  回滚点: $BK_DIR"
 echo "== [2/6] 可选：下载新版源码 =="
 if [[ $FROM_DOWNLOAD -eq 1 ]]; then
   command -v git >/dev/null || { echo "需要 git" >&2; exit 1; }
-  [[ -n "$REPO" ]] || { echo "--from-download 需 --repo owner/repo 或 QY_REPO" >&2; exit 1; }
+  [[ -n "$REPO" ]] || { echo "--from-download 需 --repo Mark-ymf/Xu-Qiyang-Guangxiang 或 QY_REPO" >&2; exit 1; }
   WORK="$DATA_DIR/upgrade_src_$STAMP"
   git clone --depth 1 ${TAG:+--branch "$TAG"} "https://github.com/$REPO.git" "$WORK"
   REPO_ROOT="$WORK"
