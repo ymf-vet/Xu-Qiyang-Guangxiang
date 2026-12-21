@@ -185,21 +185,30 @@ Source correspondence (Guangxiang §D.3): `E^env(t) --intake→ P(t) --K^GX→ (
 
 ## 6b. Relationship to Yu Ma Fen (喻马分)
 
-**Yu Ma Fen** (YMF) is an animal-version **formalized knowledge system + management platform** (now frozen). It is organized by a four-dimension mother framework — **Φ₁ external / Φ₂ external-internal / Φ₃ internal / Φ₄ internal-external** — with **16 fascicles** (Songshu, Zhinan, Qiyang, Zhenjiu, Huashu, Yaoliao, Yangzhai, Guangxiang, Xiangmu, Shihuo, Liangzhi, Muyang, Zukou, Songming, Daozi, Lingshu), a **YMFCG** configuration-governance layer, and carriers such as case files / sixteen-order forms.
+**Yu Ma Fen** (YMF) is an animal-version **formalized knowledge system** (now frozen), organized in four layers — **Body (mother framework) / Use (sixteen fascicles) / Governance (configuration governance) / File (case-file integration)**:
+
+- **Body (mother framework)**: `00-总论` (元亨疗马集 modern veterinary philosophy) — the **four-dimension mother framework Φ₁–Φ₄**, mathematical tools and parameter clusters (Appendix J); gives the foundation only, produces no forms.
+- **Use (sixteen fascicles)**: Songshu, Zhinan, Qiyang, Jiuqi, Yaoliao, Zhenjiu, Huashu, Nifu, Siliao, Yangzhai, Guangxiang, Xiangmu, Shihuo, Guanyang, Shoukou, Songming — each with one output-layer form.
+- **Governance (configuration governance)**: `18-配治` (YMFCG v0.3) — L0–L4 provenance, G1–G8 eight-gate pipeline, institutional customization and the boundary for granting grade A.
+- **File (integration spec)**: `17-卷宗` (v4.7.3) — assembles a case's forms into one file, enforcing V01–V30 checks, four-state disposition and cross-form edges.
+
+**Dimensions**: **Φ₁ epistemology** (acute/change/treat) · **Φ₂ practice** (attack/supplement/regulate) · **Φ₃ ecology** (gentle/balanced/nurture) · **Φ₄ materialism** (balance/measure/optimize).
+
+**Positioning** (per the source): YMF is a **called analysis tool** and the Skill entry point of the computational-veterinary workflow (preprocessing stage only) — **not an autonomous decision-maker**. The judgment stays with humans; it does not replace the attending veterinarian's decisions.
 
 **Xu-nong-fen** (this project) is its **plant-version branch**:
 
 | Aspect | Yu Ma Fen (animal, frozen) | Xu-nong-fen (plant, this project) |
 |---|---|---|
 | Domain | Animals / veterinary (livestock, diagnosis) | Crops / farmland (winter wheat, rice, ...) |
-| Form | Knowledge system + management platform (FastAPI + React + PostgreSQL) | **Executable crop decision engine** (Python + Rust single binary) |
-| Shared theory | Φ₁–Φ₄ framework; Qiyang (external drivers), Guangxiang (internal perception), Huashu/Yaoliao/Songshu/Yangzhai fascicles | **Same theory fascicles**, parameterized for crops (phenology/thermal time, single-layer soil water balance, ...) |
-| Delivery | Advisory (animal-ethics/safety human gate, never auto-executes) | **Directly executable decisions** (irrigation/ventilation), with audit closure (hash chain + signing + clock gate) |
+| Form | Knowledge system + analysis tool (human keeps the decision) | **Executable crop decision engine** (Python + Rust single binary) |
+| Shared theory | Body/Use/Governance/File layers; Φ₁–Φ₄ framework; sixteen fascicles | **Same theory framework and fascicles**, parameterized for crops (phenology/thermal time, single-layer soil water balance, ...) |
+| Delivery | Analysis output / forms (does not replace veterinary decisions) | **Directly executable decisions** (irrigation/ventilation), with audit closure (hash chain + signing + clock gate) |
 | Code | — | **Does not reuse YMF code**; inherits only its theory framework and methodology, as an independent engine/crate |
 
 Key points:
-- **Same theory, divided domains**: Xu-nong-fen "cropifies" YMF's four-dimension framework and the Qiyang/Guangxiang/Huashu/Yaoliao/Songshu/Yangzhai fascicles — this project's theoretical root. `engine/specialize/` (Huashu/Yaoliao/Songshu/Yangzhai) and `profiles/specialize.json` are the YMF-fascicle derivations.
-- **Independent engineering**: YMF is a knowledge system + management platform (frozen); Xu-nong-fen is a standalone runnable engine — code, data and deployment are fully independent.
+- **Same theory, divided domains**: Xu-nong-fen "cropifies" YMF's four-dimension framework and the **Qiyang** (Φ₁ microclimate physical driver), **Guangxiang** (Φ₃ perception-depth axis), Huashu / Yaoliao / Songshu / Yangzhai and other fascicles — this project's theoretical root. `engine/specialize/` (Huashu/Yaoliao/Songshu/Yangzhai) and `profiles/specialize.json` are the YMF-fascicle derivations.
+- **Independent engineering**: YMF is a formalized knowledge system (frozen); Xu-nong-fen is a standalone runnable engine — code, data and deployment are fully independent.
 - **No shared code, shared theory**: like `QiyangAuto/auto_env_rs` (the animal-version Qiyang runtime), this project **borrows architecture and theory only, not code**.
 
 ---
