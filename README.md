@@ -1,6 +1,6 @@
 # Xu-qiyang-guangxiang · 徐农分气阳 × 光相 植物版引擎
 
-> [English](README.en.md) · 简体中文
+> **主文档：简体中文** · [English supplement](README.en.md)（英文为补充译文，一切以中文为准）
 
 > 项目：徐农分气阳（植物外部驱动）+ 光相（植物四维感知）→ 可运行引擎
 > 建档：2026-12-16 · 状态：**v0 最小闭环 + Rust 运行时已跑通（Python 102 项 + Rust 43 单测 + 2 CLI 集成 + 1 golden）· 首页普通人视角 + 球形热力图/龙卷风图 · 特化模块 4 个已接入（华术/药疗/宋术 + 阳宅静态体检）+ 管喻/农政不接 · A1 宋术可逆性全量接入 decide（CONTAIN 停止增量投入、STOP 仅归档，`decision.reversibility` 进哈希，golden 重冻结）· 执行闭包网关 P0 干跑骨架已实现 · 动作状态机 + 指令有效期 + HMAC 签名审计 + 时钟降级门控 · 可离线复现**
@@ -71,7 +71,8 @@ python -m engine.run --profile profiles/wheat_hangzhou.json --date today --realt
 | `bench/` | 多城实时连测：`run_bench.sh`（flock/单城 60s/单轮 1500s/窗口外自动停 timer）、`cities.tsv` |
 | `tests/` | 验收测试（102 项）：`test_acceptance.py`（五条标准 + S0 降级 + 场景过滤 + 审计哈希链 + 确定性 + 跨语言 golden + 杭州实测 + 实时观测 + 特化模块 + A1 宋术闸门）、`test_auth_gate.py`、`test_backup.py`、`test_webhook.py`、`test_gateway.py` |
 | `tools/` | `qy_gateway.py`（执行闭包网关 P0 干跑骨架）、`extract_warn_values.py`、`make_rice_profile.py`、`split_profiles.py`、`bench_summary.py` |
-| `scripts/` | 一键运维：`install.sh`（安装）/ `download.sh`（下载）/ `uninstall.sh`（卸载）/ `purge.sh`（彻底删除）+ 统一入口 `qiyang.sh`（详见下节） |
+| `scripts/` | 一键运维：`install.sh`（安装）/ `upgrade.sh`（升级+回滚）/ `download.sh`（下载）/ `uninstall.sh`（卸载）/ `purge.sh`（彻底删除）+ 统一入口 `qiyang.sh`（详见 2b/2c 节） |
+| `engine/db_version.py` | SQLite schema 版本接口：读取 `PRAGMA user_version`、兼容性校验（与 Rust `store::SCHEMA_VERSION` 对齐） |
 | `engine/specialize/` · `rust/src/specialize.rs` | 特化模块派生层（不进哈希）：`huashu` 华术五相、`yaoliao` 药疗六象、`songshu` 宋术消亡五维、`yangzhai` 阳宅静态体检；参数 `profiles/specialize.json` |
 | `engine/songshu_rev.py` · `rust/src/songshu_rev.rs` | 宋术可逆性纯函数（A1）：`evaluate_reversibility`（V/ΔV/W 临界 → RESCUE/CONTAIN/STOP），`decide()` 与 `specialize/songshu` 共用 |
 | `data/raw/` | Open-Meteo 原始数据缓存（离线可复算） |
@@ -105,6 +106,26 @@ bash scripts/qiyang.sh purge --execute              # 交互确认后删除
 ```
 
 可用环境变量配置：`APP_DIR`（程序目录）、`DATA_DIR`（数据目录）、`BACKUP_DIR`、`SECRET_FILE`、`QY_REPO`（GitHub 仓库）、`CARGO_BIN`。脚本内不含真实 IP / 主机 / 密钥，密钥只在 `rust/deploy/qy.env.example` 留占位值。
+
+---
+
+## 2c. 版本升级（预留接口）
+
+版本升级分两层，均已预留：
+
+**运维层——一键升级**
+```bash
+bash scripts/qiyang.sh version                       # 查看程序版本 + 数据库 schema 版本
+sudo bash scripts/qiyang.sh upgrade                  # 备份 → 安装新版 → 健康检查 → 失败自动回滚
+sudo bash scripts/qiyang.sh upgrade --from-download --repo owner/repo --tag v0.2.0
+```
+升级流程：读取目标版本 → 在线备份数据库（`--backup-db` + 链校验）到 `$DATA_DIR/backups/upgrade_<时间戳>/` → 保留旧二进制 → 复用 `install.sh` 安装 → 检查 `qiyang-api` 状态 + `qy-runtime --verify-only` → 失败则从备份点自动回滚。`--no-rollback` 可禁用回滚（谨慎），`--yes` 用于无人值守。
+
+**代码层——schema 版本接口**
+- Rust `store::SCHEMA_VERSION`（当前 `1`）+ `PRAGMA user_version`：数据库打开时按版本逐步迁移（`migrate_to`），旧库（v0）自动补齐缺列，不重建历史 run；库版本高于程序时拒绝打开（防降级破坏）。
+- 新增结构变更时：`SCHEMA_VERSION += 1`，在 `migrate_to` 的 `match` 中加 `N => migrate_vN(conn)` 分支即可。迁移只改结构，**不参与任何哈希链计算**，golden 不受影响。
+- Python 读取接口：`python -m engine.db_version <db> [--check]`（或 `engine.db_version.read_version()` / `check_compatible()`），供工具与升级脚本做兼容性检查。
+- 程序版本在 `engine/__init__.py::__version__` 与 `rust/Cargo.toml` 中维护（当前 `0.1.0`）。
 
 ---
 

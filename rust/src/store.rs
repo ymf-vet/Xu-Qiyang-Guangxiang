@@ -6,6 +6,18 @@ use serde_json::{json, Map, Value};
 use crate::audit::{verify_chain, verify_event_signature};
 use crate::util::{js, jarr};
 
+/// SQLite schema 版本（PRAGMA user_version）。
+/// 每次新增迁移步骤时 +1，并在 migrate_to 的 match 中加对应分支。
+/// 版本号只用于“结构性升级”，不参与任何哈希链计算（golden 不受影响）。
+pub const SCHEMA_VERSION: u32 = 1;
+
+/// 读取当前库的 schema 版本；0 表示旧库（尚未打版本标记）。
+pub fn schema_version(conn: &Connection) -> Result<u32, String> {
+    conn.pragma_query_value(None, "user_version", |row| row.get::<_, i64>(0))
+        .map(|v| v.max(0) as u32)
+        .map_err(|e| format!("读取 user_version 失败: {e}"))
+}
+
 pub const SCHEMA: &str = r#"
 CREATE TABLE IF NOT EXISTS runs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -55,7 +67,7 @@ CREATE TABLE IF NOT EXISTS events (
 CREATE INDEX IF NOT EXISTS idx_events_hash ON events(hash);
 "#;
 
-/// 依赖迁移后列（idempotency_key）的索引：必须在 migrate() 补齐列之后再建，
+/// 依赖迁移后列（idempotency_key）的索引：必须在 migrate_v1() 补齐列之后再建，
 /// 否则旧库先跑 SCHEMA 会因缺列失败（2026-12-16 在本地旧库上暴露）。
 const POST_MIGRATE_SCHEMA: &str = r#"
 CREATE UNIQUE INDEX IF NOT EXISTS idx_events_idem ON events(run_id, idempotency_key) WHERE idempotency_key IS NOT NULL;
@@ -82,13 +94,40 @@ CREATE TABLE IF NOT EXISTS action_states (
 pub fn open(path: &str) -> Result<Connection, String> {
     let conn = Connection::open(path).map_err(|e| format!("打开 SQLite 失败 {path}: {e}"))?;
     conn.execute_batch(SCHEMA).map_err(|e| format!("建表失败: {e}"))?;
-    // 既有库平滑升级：老版本表缺列时补齐（避免重建历史 run）。
-    migrate(&conn)?;
+    // 版本化迁移：从当前 user_version 逐步升级到 SCHEMA_VERSION。
+    // 旧库（version=0）会走 v1 的缺列补齐路径，行为与迁移前一致。
+    migrate_to(&conn, SCHEMA_VERSION)?;
     conn.execute_batch(POST_MIGRATE_SCHEMA).map_err(|e| format!("建表/建索引失败: {e}"))?;
     Ok(conn)
 }
 
-fn migrate(conn: &Connection) -> Result<(), String> {
+/// 版本化迁移入口（预留接口）。
+/// 按序执行 v1..=target 的迁移步骤；每步完成后把 user_version 推进到该版本。
+/// 未来新增结构变更：SCHEMA_VERSION += 1，并在此 match 中加 `N => migrate_vN(conn)`。
+/// 迁移只改结构，不触碰任何 run / event 数据，故不影响哈希链与 golden。
+pub fn migrate_to(conn: &Connection, target: u32) -> Result<(), String> {
+    let mut cur = schema_version(conn)?;
+    if cur > target {
+        return Err(format!(
+            "库 schema 版本 {cur} 高于程序支持版本 {target}，请升级程序（不要降级库）"
+        ));
+    }
+    while cur < target {
+        let next = cur + 1;
+        match next {
+            1 => migrate_v1(conn)?, // 既有库补齐新增列（原 migrate 内容）
+            // 2 => migrate_v2(conn)?, // 未来版本在此追加
+            _ => return Err(format!("缺少 v{next} 的迁移步骤")),
+        }
+        conn.pragma_update(None, "user_version", next as i64)
+            .map_err(|e| format!("写入 user_version={next} 失败: {e}"))?;
+        cur = next;
+    }
+    Ok(())
+}
+
+/// v1：既有库平滑升级——老版本表缺列时补齐（避免重建历史 run）。
+fn migrate_v1(conn: &Connection) -> Result<(), String> {
     let existing = |table: &str| -> Result<Vec<String>, String> {
         let mut stmt = conn
             .prepare(&format!("PRAGMA table_info({table})"))
@@ -1093,6 +1132,39 @@ mod tests {
     use crate::audit::record_audit;
 
     #[test]
+    fn schema_version_stamped_on_open() {
+        // 空库经 open() 后应打上当前 schema 版本标记
+        let dir = std::env::temp_dir().join(format!("qy_ver_{}", std::process::id()));
+        let _ = std::fs::create_dir_all(&dir);
+        let path = dir.join("v.sqlite");
+        let p = path.to_str().unwrap();
+        {
+            let conn = Connection::open(p).unwrap();
+            assert_eq!(schema_version(&conn).unwrap(), 0);
+        }
+        {
+            let conn = open(p).unwrap();
+            assert_eq!(schema_version(&conn).unwrap(), SCHEMA_VERSION);
+        }
+        // 再次打开保持幂等
+        {
+            let conn = open(p).unwrap();
+            assert_eq!(schema_version(&conn).unwrap(), SCHEMA_VERSION);
+        }
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn migrate_rejects_newer_db() {
+        // 库版本高于程序支持版本时必须拒绝（防止降级破坏数据）
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch(SCHEMA).unwrap();
+        conn.pragma_update(None, "user_version", (SCHEMA_VERSION + 1) as i64).unwrap();
+        let err = migrate_to(&conn, SCHEMA_VERSION).unwrap_err();
+        assert!(err.contains("高于程序支持版本"), "err={err}");
+    }
+
+    #[test]
     fn save_and_verify() {
         let mut conn = Connection::open_in_memory().unwrap();
         conn.execute_batch(SCHEMA).unwrap();
@@ -1192,7 +1264,7 @@ mod tests {
         )
         .unwrap();
         // open() 内部会执行 SCHEMA + migrate；用同一连接再跑一次 migrate 路径
-        migrate(&conn).unwrap();
+        migrate_v1(&conn).unwrap();
         let rcols: Vec<String> = {
             let mut st = conn.prepare("PRAGMA table_info(runs)").unwrap();
             st.query_map([], |r| r.get::<_, String>(1)).unwrap().collect::<Result<_,_>>().unwrap()
@@ -1271,7 +1343,7 @@ mod tests {
         // 光相 D.5 状态机全链：DRAFT→CONFIRMED→SCHEDULED→RUNNING→EXECUTED→VERIFYING→CLOSED
         let mut conn = Connection::open_in_memory().unwrap();
         conn.execute_batch(SCHEMA).unwrap();
-        migrate(&conn).unwrap();
+        migrate_v1(&conn).unwrap();
         conn.execute_batch(POST_MIGRATE_SCHEMA).unwrap();
         let id = seed_action_run(&mut conn);
         advance_action_state(&mut conn, id, "GX-ACT-L01", "CONFIRMED", json!({}), clock_at("2026-06-03T13:05:00Z", Some(1_000_000)), None, Some("k"), None).unwrap();
@@ -1306,7 +1378,7 @@ mod tests {
     fn action_state_machine_roundtrip() {
         let mut conn = Connection::open_in_memory().unwrap();
         conn.execute_batch(SCHEMA).unwrap();
-        migrate(&conn).unwrap();
+        migrate_v1(&conn).unwrap();
         conn.execute_batch(POST_MIGRATE_SCHEMA).unwrap();
         let id = seed_action_run(&mut conn);
 
@@ -1365,7 +1437,7 @@ mod tests {
     fn expire_actions_uses_monotonic_deadline_and_utc_fallback() {
         let mut conn = Connection::open_in_memory().unwrap();
         conn.execute_batch(SCHEMA).unwrap();
-        migrate(&conn).unwrap();
+        migrate_v1(&conn).unwrap();
         conn.execute_batch(POST_MIGRATE_SCHEMA).unwrap();
         let id = seed_action_run(&mut conn);
 
@@ -1407,7 +1479,7 @@ mod tests {
     fn expire_after_close_and_executed_not_touched() {
         let mut conn = Connection::open_in_memory().unwrap();
         conn.execute_batch(SCHEMA).unwrap();
-        migrate(&conn).unwrap();
+        migrate_v1(&conn).unwrap();
         conn.execute_batch(POST_MIGRATE_SCHEMA).unwrap();
         let id = seed_action_run(&mut conn);
         advance_action_state(&mut conn, id, "GX-ACT-L01", "CONFIRMED", json!({}), clock_at("2026-06-03T13:10:00Z", Some(1_000_000)), None, Some("k"), None).unwrap();
@@ -1422,7 +1494,7 @@ mod tests {
     fn expire_actions_covers_scheduled() {
         let mut conn = Connection::open_in_memory().unwrap();
         conn.execute_batch(SCHEMA).unwrap();
-        migrate(&conn).unwrap();
+        migrate_v1(&conn).unwrap();
         conn.execute_batch(POST_MIGRATE_SCHEMA).unwrap();
         let id = seed_action_run(&mut conn);
         let base_mono = 10_000_000_000i64;

@@ -1,6 +1,7 @@
 # Xu-qiyang-guangxiang · Qiyang × Guangxiang Plant Engine
 
-> [简体中文](README.md) · English
+> [简体中文主文档](README.md) · English (supplement)
+> **This English file is a supplementary translation. The Chinese README is authoritative.**
 
 > Project: Qiyang (plant external drivers) + Guangxiang (plant four-dimensional perception) → a runnable engine.
 > Status: **v0 minimal closed loop + Rust runtime working (102 Python tests + 43 Rust unit + 2 CLI + 1 golden) · plain-language dashboard with quantile heatmap and tornado chart · 4 specialization modules wired in (Huashu / Yaoliao / Songshu + Yangzhai static checkup) · A1 Songshu reversibility fully integrated into `decide` (CONTAIN halts incremental input, STOP archives only, `decision.reversibility` enters hash, golden re-frozen) · execution-closure gateway P0 dry-run scaffold · action state machine + expiry + HMAC audit + clock-degradation gate · offline reproducible.**
@@ -78,6 +79,16 @@ bash scripts/qiyang.sh purge --execute              # delete after interactive c
 
 Configurable via environment variables: `APP_DIR` (program dir), `DATA_DIR` (data dir), `BACKUP_DIR`, `SECRET_FILE`, `QY_REPO` (GitHub repo), `CARGO_BIN`. No real IPs, hostnames, or keys are embedded — secrets stay in `rust/deploy/qy.env.example` as placeholders.
 
+### Version upgrade (reserved interface)
+
+```bash
+bash scripts/qiyang.sh version                       # program version + DB schema version
+sudo bash scripts/qiyang.sh upgrade                  # backup → install → health-check → auto-rollback on failure
+sudo bash scripts/qiyang.sh upgrade --from-download --repo owner/repo --tag v0.2.0
+```
+
+Two layers are reserved: **ops** (`scripts/upgrade.sh` backs up the DB online via `--backup-db`, keeps the old binary, installs, then checks `qiyang-api` + `qy-runtime --verify-only`, rolling back from the checkpoint on failure); and **code** (Rust `store::SCHEMA_VERSION` + `PRAGMA user_version` with a versioned `migrate_to` hook — old v0 DBs are auto-upgraded in place, newer-than-program DBs are rejected; Python interface `python -m engine.db_version <db> [--check]`). Schema migration only changes structure and never enters any hash chain, so goldens are unaffected. Program version is `0.1.0` in both `engine/__init__.py` and `rust/Cargo.toml`.
+
 ---
 
 ## 3. Repository layout
@@ -93,7 +104,8 @@ Configurable via environment variables: `APP_DIR` (program dir), `DATA_DIR` (dat
 | `engine/` | Python calibration layer: `preprocess` / `drivers` / `gxi` / `decide` / `audit` / `fetch` / `pipeline` / `dashboard` / `run` + `serve.py` (HTTP/API/SSE/backup/webhook) + `backup.py` + `specialize/` |
 | `rust/` | Rust runtime: pure-function kernel + clock/audit/store/render/fetch + action state machine + vendored offline deps + systemd templates + golden regression |
 | `rust/deploy/` | systemd unit templates and `qy.env.example` (placeholder secrets; real values never committed) |
-| `scripts/` | One-command install / download / uninstall / purge + unified `qiyang.sh` entry |
+| `scripts/` | One-command install / upgrade (with rollback) / download / uninstall / purge + unified `qiyang.sh` entry |
+| `engine/db_version.py` | SQLite schema version interface: reads `PRAGMA user_version`, compatibility check (aligned with Rust `store::SCHEMA_VERSION`) |
 | `profiles/*.json` | Crop-pack inheritance chain (global ≺ species ≺ plot): `base.json` + `wheat.json`/`rice.json` + plot packs. Parameters, weights, stages, thresholds and action library all carry provenance |
 | `profiles/cities/*.json` | Multi-city flux test packs (domestic + international), for validating the realtime/hash/dashboard path only — not agronomic advice |
 | `bench/` | Multi-city realtime bench: `run_bench.sh` (flock / 60s per city / 1500s per round / auto-stop outside window), `cities.tsv` |
