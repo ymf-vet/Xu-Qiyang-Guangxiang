@@ -1,0 +1,177 @@
+# Xu-qiyang-guangxiang · Qiyang × Guangxiang Plant Engine
+
+> [简体中文](README.md) · English
+
+> Project: Qiyang (plant external drivers) + Guangxiang (plant four-dimensional perception) → a runnable engine.
+> Status: **v0 minimal closed loop + Rust runtime working (102 Python tests + 43 Rust unit + 2 CLI + 1 golden) · plain-language dashboard with quantile heatmap and tornado chart · 4 specialization modules wired in (Huashu / Yaoliao / Songshu + Yangzhai static checkup) · A1 Songshu reversibility fully integrated into `decide` (CONTAIN halts incremental input, STOP archives only, `decision.reversibility` enters hash, golden re-frozen) · execution-closure gateway P0 dry-run scaffold · action state machine + expiry + HMAC audit + clock-degradation gate · offline reproducible.**
+> Web UI: the light detailed UI is ported to the Rust runtime; the homepage is rebuilt for a lay audience — three questions ("should I worry / why / what to do"), then a spherical quantile heatmap and per-item tornado chart, with professional details below.
+> Source material: the original Qiyang and Guangxiang theory documents (archived in this repo).
+
+---
+
+## 0. In one sentence
+
+**The plant version of "Qiyang (external drivers) → Guangxiang (perception calibration) → decision output" is a directly executable 4-step pipeline.**
+Compared with the animal version `QiyangAuto/auto_env_rs` (advisory, with an animal-ethics human gate), the plant version is **simpler in that decisions are directly executable** and **more complex in that it adds phenology / thermal time**.
+
+It is not "another crop model": DSSAT/APSIM-style models compute "what the crop becomes" (biomass, yield); this project computes "**how strong the external drivers are**", "**how the plant feels**", and "**which valve to actuate this hour, who signs off, and how to verify afterward**" — outputting action lists and work orders with a closed execution loop and audit trail.
+
+---
+
+## 1. Quick start
+
+```bash
+# from the repository root
+python -m engine.run                       # today (Zhengzhou winter wheat, 13:00 assessment)
+python -m engine.run --date 2026-05-17     # a specific historical day (real archived data)
+python -m engine.run --offline             # local cache only
+python -m unittest discover -s tests -v    # acceptance tests (102)
+
+# Rust runtime (offline bundle / online fetch / SQLite / real clock / dashboard)
+cargo test --offline --manifest-path rust/Cargo.toml   # 43 unit + 2 CLI + golden
+./rust/target/debug/qy-runtime --date 2026-06-03 --bundle rust/data/bundle_2026-06-03.json --out rust/out_golden --verify
+./rust/target/debug/qy-runtime --fetch --date today --cache-dir rust/data/raw --bundle-out rust/data/bundle_fetched.json --clock system --db rust/data/qy_runtime.sqlite --verify
+./rust/target/debug/qy-runtime --verify-only --db rust/data/qy_runtime.sqlite
+
+# Action state machine (DRAFT → CONFIRMED → EXECUTED → CLOSED / → EXPIRED) and command expiry
+./rust/target/debug/qy-runtime --action-state --db rust/data/qy_runtime.sqlite --run-id 4
+./rust/target/debug/qy-runtime --action-state --db rust/data/qy_runtime.sqlite --run-id 4 --action-code GX-ACT-L01 --action CONFIRMED --action-idem-key conf-1 --sign-key KEY --clock replay --now 2026-06-03T13:10:00Z
+./rust/target/debug/qy-runtime --expire-actions --db rust/data/qy_runtime.sqlite --run-id 4 --sign-key KEY --clock replay --now 2026-06-03T14:30:00Z
+```
+
+> On Windows the binary is `qy-runtime.exe`; on Linux/macOS drop the suffix. Rust dependencies are vendored in `rust/vendor/`, so `cargo test --offline` needs no network.
+
+Artifacts land in `out/`: `dashboard.html` (dashboard) + `result.json` (full result). Three assessments are included: today 2026-12-16 (Alert 0), case 2026-05-17 (Alert 2), case 2026-06-03 (Alert 3).
+
+### Real-time observation mode (Open-Meteo current, 15-minute granularity)
+
+```bash
+python -m engine.run --profile profiles/wheat_hangzhou.json --date today --realtime --out out/hangzhou_live
+./rust/target/debug/qy-runtime --profile profiles/wheat_hangzhou.json --fetch --realtime --date today --cache-dir rust/data/raw --out out/hangzhou_rust --clock system --verify
+```
+
+---
+
+## 2. One-command operations (install / download / uninstall / purge)
+
+All scripts live in `scripts/` and are safe by default (destructive actions require explicit confirmation).
+
+```bash
+bash scripts/qiyang.sh help                     # list all commands
+
+# One-command install: offline build + systemd units + timers (keeps data)
+sudo bash scripts/qiyang.sh install
+sudo bash scripts/qiyang.sh install --arch arm64   # also cross-compile an aarch64 binary
+
+# One-command download: fetch prebuilt binaries / bundles from GitHub Releases + sha256 check
+bash scripts/qiyang.sh download --tag v0.1.0 --repo owner/repo
+bash scripts/qiyang.sh download --list            # list release assets
+
+# One-command uninstall: stop services + remove program (keeps data by default)
+sudo bash scripts/qiyang.sh uninstall
+sudo bash scripts/qiyang.sh uninstall --purge-data   # also delete data (confirmed)
+
+# One-command purge: thoroughly delete ALL data (dry-run by default)
+bash scripts/qiyang.sh purge                        # preview only, deletes nothing
+bash scripts/qiyang.sh purge --execute              # delete after interactive confirmation
+```
+
+Configurable via environment variables: `APP_DIR` (program dir), `DATA_DIR` (data dir), `BACKUP_DIR`, `SECRET_FILE`, `QY_REPO` (GitHub repo), `CARGO_BIN`. No real IPs, hostnames, or keys are embedded — secrets stay in `rust/deploy/qy.env.example` as placeholders.
+
+---
+
+## 3. Repository layout
+
+| Path | Content |
+|---|---|
+| `README.md` / `README.en.md` | This file (Chinese / English) |
+| `徐农分气阳.md` / `徐农分光相.md` | Source theory documents (Qiyang / Guangxiang) |
+| `00_立项与范围.md` | Scope: why / what / what not / acceptance criteria (all checked) |
+| `01_架构复用分析.md` | 4-step pipeline, reuse vs. new-write list with auto_env, data-structure draft |
+| `02_原文要点摘录.md` | Key formulas, thresholds, grades, work orders from the source |
+| `03_v0实现说明.md` | v0 implementation: how to run, code structure, per-item spec mapping, data sources, ms-level traceability, known limits |
+| `engine/` | Python calibration layer: `preprocess` / `drivers` / `gxi` / `decide` / `audit` / `fetch` / `pipeline` / `dashboard` / `run` + `serve.py` (HTTP/API/SSE/backup/webhook) + `backup.py` + `specialize/` |
+| `rust/` | Rust runtime: pure-function kernel + clock/audit/store/render/fetch + action state machine + vendored offline deps + systemd templates + golden regression |
+| `rust/deploy/` | systemd unit templates and `qy.env.example` (placeholder secrets; real values never committed) |
+| `scripts/` | One-command install / download / uninstall / purge + unified `qiyang.sh` entry |
+| `profiles/*.json` | Crop-pack inheritance chain (global ≺ species ≺ plot): `base.json` + `wheat.json`/`rice.json` + plot packs. Parameters, weights, stages, thresholds and action library all carry provenance |
+| `profiles/cities/*.json` | Multi-city flux test packs (domestic + international), for validating the realtime/hash/dashboard path only — not agronomic advice |
+| `bench/` | Multi-city realtime bench: `run_bench.sh` (flock / 60s per city / 1500s per round / auto-stop outside window), `cities.tsv` |
+| `tests/` | Acceptance tests (102): `test_acceptance.py` (five criteria + S0 degrade + scene filter + audit hash chain + determinism + cross-language golden + Hangzhou site + realtime + specialization + Songshu gate), `test_auth_gate.py`, `test_backup.py`, `test_webhook.py`, `test_gateway.py` |
+| `tools/` | `qy_gateway.py` (execution-closure gateway P0 dry-run), `extract_warn_values.py`, `make_rice_profile.py`, `split_profiles.py`, `bench_summary.py` |
+| `engine/specialize/` · `rust/src/specialize.rs` | Specialization derived layer (not in hashes): Huashu five-phase, Yaoliao six-pattern, Songshu five-dimension decline, Yangzhai static checkup; parameters in `profiles/specialize.json` |
+| `engine/songshu_rev.py` · `rust/src/songshu_rev.rs` | Songshu reversibility pure function (A1): `evaluate_reversibility` (V/ΔV/W thresholds → RESCUE/CONTAIN/STOP), shared by `decide()` and `specialize/songshu` |
+| `data/raw/` | Open-Meteo raw data cache (offline recomputation) |
+
+> Note: development work logs, production backups, generated dashboard artifacts and site-specific deployment records are not published; they remain local only.
+
+---
+
+## 4. Core pipeline (implemented)
+
+```
+① Qiyang input     ② Preprocess          ③ Guangxiang calibration        ④ Decision output
+four drivers        missing-rate check    four-dim perception (L/C/M/T)    Alert 0-3 → action library
+wind/rain/thunder/ → → S0 degrade         + phenology weights → Alert      Y-S/F/W/O/E/R work orders
+electricity
+```
+
+Source correspondence (Guangxiang §D.3): `E^env(t) --intake→ P(t) --K^GX→ (GXI, Alert) --attribution→ A={a1..am} --schedule/execute→ verify → close/escalate`
+
+---
+
+## 5. Source excerpts (quick view)
+
+- **Four driver operators** (Qiyang §3.3):
+  - wind `D_wind = c_trans·u·(e_s−e_a) + c_gas·u·(C_a−C_i) − c_mech·max(u−u_crit,0)²`
+  - rain `D_rain = c_infil·P(t)·I_soil − c_waterlog·max(W_soil−W_fc,0) + c_nutri·P(t)·N_soil − c_disease·H(Φ_rain−θ_rain)·P_pathogen`
+  - thunder `D_thunder = −c_heat·H(T_air−T_crit)·(T_air−T_crit) − c_cold·H(T_crit,low−T_air)·(T_crit,low−T_air) + c_Nfix·L_lightning·δ_NOx`
+  - electricity `D_electric = c_photo·PAR(t)·f_LAI + c_GDD·max(T_mean−T_base,0) − c_UV·UV_excess + c_DIF·(T_day−T_night)`
+- **Alert levels** (Guangxiang §D.3.4): `Alert = max(Alert_GXI, Alert_D, Alert_override)`; GXI bands ≥0.85 / 0.70–0.85 / 0.50–0.70 / <0.50 → 0/1/2/3; hysteresis: downgrade requires n=2 consecutive hits +0.02.
+- **Quantile thresholds** (Qiyang §I.4.1): 0 normal below P75; 1 strong P75–P90; 2 abnormal P90–P97; 3 extreme >P97; compound trigger +1 (cap 3); sustained 2 cycles.
+- **Work order types** (Qiyang §H.2): Y-S solar-term / Y-F forecast / Y-W warning / Y-O operation / Y-E emergency / Y-R review; priority P3→P0 mapped from Alert 0–3.
+- **Four-dim perception** (Guangxiang §2.2): light L (PAR, R/FR, photoperiod), chemical C (VOCs, root signals, gases), mechanical M (acoustic, vibration, wind load), physical T (temperature, water, gravity, contact).
+
+---
+
+## 6. Relationship to QiyangAuto (no shared code)
+
+- `QiyangAuto/auto_env_rs` is the **animal version** (livestock / barn Qiyang); this project is the **plant version**, **does not reuse its code**, only **borrows the architecture** (Reading contract, derive/decide pure functions, 0–3 levels, state machine, dashboard/SSE/webhook/flywheel patterns).
+- It is a **standalone engine / standalone crate**, with no cross-contamination.
+
+---
+
+## 7. Status and next steps
+
+- **Status**: v0 minimal closed loop + Rust runtime working — Python pure-function calibration layer + Open-Meteo real data + single-page dashboard + 102 acceptance tests; Rust single binary + chrony clock quality + SQLite hash chain + systemd timers + aarch64 cross-compilation. The 4-step pipeline, S0 degrade, scene filter, audit hash chain, determinism, cross-language golden, single-layer soil water balance (FAO-56 ET0), level composition/SLA, full state machine, demand declarations and warning values are all implemented.
+- **Engineering closure**: action state machine + automatic command expiry (`--action-state` / `--expire-actions`, DRAFT→CONFIRMED→EXECUTED→CLOSED / →EXPIRED); HMAC-SHA256 signing/verification + idempotent execution events + clock-degradation gate + watermark incremental fetch + execution-closure gateway P0 dry-run scaffold.
+- **Next steps**: (1) field action library pending agronomic review; (2) soil water is a water-balance model (FAO-56 ET0 + single-layer root-zone balance), field sensors pending; (3) GDD thresholds / stage coverage to be calibrated per cultivar; (4) real device execution receipts; (5) Y-R review-order write-back.
+- **Clock semantics**: plant actions execute directly with no human confirmation, so faults must be localizable to the millisecond. Data time (hourly) / decision time (replayable) / execution-chain time (ms) are separated; the execution chain uses PTP or BeiDou timing + monotonic sequence + dual timestamps + hash-chain audit, and degrades execution commands to pending-confirmation when the clock is untrusted.
+
+---
+
+## 8. Specialization modules
+
+| Module | Dimension | Status | Notes |
+|---|---|---|---|
+| Qiyang | Φ₁ external | Live | four drivers (core pipeline) |
+| Guangxiang | Φ₃ internal | Live | four-dim GXI (core pipeline) |
+| Huashu | Φ₂ external | Live | `specialize.huashu`: five-phase intervention + four-driver window gating |
+| Yaoliao | Φ₂ internal | Live | `specialize.yaoliao`: six-pattern differentiation + monarch/minister demand declaration |
+| Songshu | Φ₁ internal | Live | `specialize.songshu`: five-dimension decline + reversibility + evidence chain |
+| Yangzhai | Φ₃ external | Live (static checkup) | `specialize.yangzhai`: 6 snapshot proxies + 7 work-order placeholders; AHI unrated below 75% coverage |
+| Guanyu | Φ₄ internal | Not included | post-harvest chain, separate project (not a field engine) |
+| Nongzheng | Φ₄ external | Not included | macro governance |
+
+All four specialization modules are computed after `audit`, attached to `result["specialize"]`, and **do not enter snapshot/decision/audit hashes** (golden four hashes unchanged); a single module failure is isolated. All parameters are in `profiles/specialize.json` (S0 initial values with provenance).
+
+---
+
+## License
+
+This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**.
+
+- Copyright (C) 2026 Xu-qiyang-guangxiang contributors.
+- Full terms in [`LICENSE`](LICENSE) (official AGPL-3.0 text).
+- In short: **free to use, modify and distribute**; if you modify the software and provide it over a network, **you must make the corresponding source available to users**; derivative works must also be AGPL-3.0; the software is provided "as is", without warranty.
+- Chinese version: [README.md](README.md).

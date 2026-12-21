@@ -1,5 +1,7 @@
 # Xu-qiyang-guangxiang · 徐农分气阳 × 光相 植物版引擎
 
+> [English](README.en.md) · 简体中文
+
 > 项目：徐农分气阳（植物外部驱动）+ 光相（植物四维感知）→ 可运行引擎
 > 建档：2026-12-16 · 状态：**v0 最小闭环 + Rust 运行时已跑通（Python 102 项 + Rust 43 单测 + 2 CLI 集成 + 1 golden）· 首页普通人视角 + 球形热力图/龙卷风图 · 特化模块 4 个已接入（华术/药疗/宋术 + 阳宅静态体检）+ 管喻/农政不接 · A1 宋术可逆性全量接入 decide（CONTAIN 停止增量投入、STOP 仅归档，`decision.reversibility` 进哈希，golden 重冻结）· 执行闭包网关 P0 干跑骨架已实现 · 动作状态机 + 指令有效期 + HMAC 签名审计 + 时钟降级门控 · 可离线复现**
 > Web 界面：浅色详细版 UI 已移植到 Rust 运行时；首页按普通人视角重构——先「要不要担心 / 为什么 / 要做什么」三问，再球形分位热力图 + 分项龙卷风图，专业明细后置。
@@ -69,11 +71,40 @@ python -m engine.run --profile profiles/wheat_hangzhou.json --date today --realt
 | `bench/` | 多城实时连测：`run_bench.sh`（flock/单城 60s/单轮 1500s/窗口外自动停 timer）、`cities.tsv` |
 | `tests/` | 验收测试（102 项）：`test_acceptance.py`（五条标准 + S0 降级 + 场景过滤 + 审计哈希链 + 确定性 + 跨语言 golden + 杭州实测 + 实时观测 + 特化模块 + A1 宋术闸门）、`test_auth_gate.py`、`test_backup.py`、`test_webhook.py`、`test_gateway.py` |
 | `tools/` | `qy_gateway.py`（执行闭包网关 P0 干跑骨架）、`extract_warn_values.py`、`make_rice_profile.py`、`split_profiles.py`、`bench_summary.py` |
+| `scripts/` | 一键运维：`install.sh`（安装）/ `download.sh`（下载）/ `uninstall.sh`（卸载）/ `purge.sh`（彻底删除）+ 统一入口 `qiyang.sh`（详见下节） |
 | `engine/specialize/` · `rust/src/specialize.rs` | 特化模块派生层（不进哈希）：`huashu` 华术五相、`yaoliao` 药疗六象、`songshu` 宋术消亡五维、`yangzhai` 阳宅静态体检；参数 `profiles/specialize.json` |
 | `engine/songshu_rev.py` · `rust/src/songshu_rev.rs` | 宋术可逆性纯函数（A1）：`evaluate_reversibility`（V/ΔV/W 临界 → RESCUE/CONTAIN/STOP），`decide()` 与 `specialize/songshu` 共用 |
 | `data/raw/` | Open-Meteo 原始数据缓存（离线可复算） |
 
 > 说明：开发工作日志、生产备份库、看板生成产物、具体站点的部署记录不随仓库发布，仅本地保留。
+
+---
+
+## 2b. 一键运维（安装 / 下载 / 卸载 / 删除）
+
+四个脚本都在 `scripts/`，默认安全：破坏性操作需显式确认。
+
+```bash
+bash scripts/qiyang.sh help                     # 列出所有命令
+
+# 一键安装：离线构建 + systemd 单元 + 定时器（保留数据）
+sudo bash scripts/qiyang.sh install
+sudo bash scripts/qiyang.sh install --arch arm64   # 额外交叉编译 aarch64 二进制
+
+# 一键下载：从 GitHub Releases 拉预编译二进制 / bundle + sha256 校验
+bash scripts/qiyang.sh download --tag v0.1.0 --repo owner/repo
+bash scripts/qiyang.sh download --list            # 列出 release 资产
+
+# 一键卸载：停服务 + 删程序（默认保留数据）
+sudo bash scripts/qiyang.sh uninstall
+sudo bash scripts/qiyang.sh uninstall --purge-data   # 连同数据一起删（需确认）
+
+# 一键删除：彻底清除所有数据（默认 dry-run 只预览）
+bash scripts/qiyang.sh purge                        # 仅预览，不删
+bash scripts/qiyang.sh purge --execute              # 交互确认后删除
+```
+
+可用环境变量配置：`APP_DIR`（程序目录）、`DATA_DIR`（数据目录）、`BACKUP_DIR`、`SECRET_FILE`、`QY_REPO`（GitHub 仓库）、`CARGO_BIN`。脚本内不含真实 IP / 主机 / 密钥，密钥只在 `rust/deploy/qy.env.example` 留占位值。
 
 ---
 
@@ -138,4 +169,9 @@ python -m engine.run --profile profiles/wheat_hangzhou.json --date today --realt
 
 ## 许可
 
-见 `LICENSE`。
+本项目采用 **GNU Affero General Public License v3.0（AGPL-3.0）**。
+
+- 版权所有 (C) 2026 Xu-qiyang-guangxiang 贡献者。
+- 完整条款见 [`LICENSE`](LICENSE)（AGPL-3.0 官方全文）。
+- 简要含义：**允许自由使用、修改、分发**；若你修改本软件并通过网络提供服务，**必须向用户公开相应源码**；衍生作品须同样采用 AGPL-3.0；软件按“原样”提供，不附担保。
+- 英文说明见 [README.en.md](README.en.md)。
