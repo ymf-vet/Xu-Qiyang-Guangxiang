@@ -14,6 +14,8 @@ qy.env
 *.sqlite.gz
 *.gz.gpg
 *.meta.json
+# 例外：发布用测试案例的采集库（含完整哈希链，已脱敏）随仓库发布
+!bench/cases/db/beijing.sqlite
 
 # ===== SQLite 备份与导出（含生产库全量内容，不入库）=====
 backups/

@@ -70,6 +70,7 @@ python -m engine.run --profile profiles/wheat_hangzhou.json --date today --realt
 | `profiles/*.json` | 作物包继承链（全局 ≺ 物种 ≺ 地块）：`base.json` + `wheat.json`/`rice.json` + `wheat_zhengzhou.json` `GXC.WHT.ZZ.v0.1` / `rice_wuhan.json` `GXC.RIC.WH.v0.1` / `wheat_hangzhou.json` / `rice_hangzhou.json`。参数、权重、阶段、阈值、动作库均带 provenance |
 | `profiles/cities/*.json` | 多城通量测试包（国内 + 国际，`GXC.WHT.<缩写>.v0.1`，冬小麦示例、统一播期 10-12，仅验证实时链路/哈希链/看板，不作农事建议）；国际时区 `auto` |
 | `bench/` | 多城实时连测：`run_bench.sh`（flock/单城 60s/单轮 1500s/窗口外自动停 timer）、`cities.tsv` |
+| `bench/cases/` | **离线测试案例数据集**：从生产采集的真实气象缓存（5 代表城市多时区 + 郑州 raw/raw-rt + 采集库），可离线复现；用法见 `bench/cases/README.md` 与 `bench/run_cases.sh` |
 | `tests/` | 验收测试（102 项）：`test_acceptance.py`（五条标准 + S0 降级 + 场景过滤 + 审计哈希链 + 确定性 + 跨语言 golden + 杭州实测 + 实时观测 + 特化模块 + A1 宋术闸门）、`test_auth_gate.py`、`test_backup.py`、`test_webhook.py`、`test_gateway.py` |
 | `tools/` | `qy_gateway.py`（执行闭包网关 P0 干跑骨架）、`extract_warn_values.py`、`make_rice_profile.py`、`split_profiles.py`、`bench_summary.py` |
 | `scripts/` | 一键运维：`install.sh`（安装）/ `upgrade.sh`（升级+回滚）/ `download.sh`（下载）/ `uninstall.sh`（卸载）/ `purge.sh`（彻底删除）+ 统一入口 `qiyang.sh`（详见 2b/2c 节） |

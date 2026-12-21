@@ -109,6 +109,7 @@ Two layers are reserved: **ops** (`scripts/upgrade.sh` backs up the DB online vi
 | `profiles/*.json` | Crop-pack inheritance chain (global ≺ species ≺ plot): `base.json` + `wheat.json`/`rice.json` + plot packs. Parameters, weights, stages, thresholds and action library all carry provenance |
 | `profiles/cities/*.json` | Multi-city flux test packs (domestic + international), for validating the realtime/hash/dashboard path only — not agronomic advice |
 | `bench/` | Multi-city realtime bench: `run_bench.sh` (flock / 60s per city / 1500s per round / auto-stop outside window), `cities.tsv` |
+| `bench/cases/` | **Offline test-case datasets**: captured real weather cache from production (5 multi-timezone representative cities + Zhengzhou raw/raw-rt + collected DB), reproducible offline; see `bench/cases/README.md` and `bench/run_cases.sh` |
 | `tests/` | Acceptance tests (102): `test_acceptance.py` (five criteria + S0 degrade + scene filter + audit hash chain + determinism + cross-language golden + Hangzhou site + realtime + specialization + Songshu gate), `test_auth_gate.py`, `test_backup.py`, `test_webhook.py`, `test_gateway.py` |
 | `tools/` | `qy_gateway.py` (execution-closure gateway P0 dry-run), `extract_warn_values.py`, `make_rice_profile.py`, `split_profiles.py`, `bench_summary.py` |
 | `engine/specialize/` · `rust/src/specialize.rs` | Specialization derived layer (not in hashes): Huashu five-phase, Yaoliao six-pattern, Songshu five-dimension decline, Yangzhai static checkup; parameters in `profiles/specialize.json` |
