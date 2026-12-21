@@ -1,0 +1,15 @@
+[Unit]
+Description=徐农分气阳 x 光相 · 21 城实时通量连测（每轮逐城 --fetch --realtime --verify）
+After=network-online.target chronyd.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/qiyang-bench
+ExecStart=/usr/bin/bash /opt/qiyang-bench/run_bench.sh
+TimeoutStartSec=1700
+Nice=10
+IOSchedulingClass=best-effort
+
+[Install]
+WantedBy=multi-user.target

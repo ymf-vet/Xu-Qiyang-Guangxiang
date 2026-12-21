@@ -1,0 +1,141 @@
+# Xu-qiyang-guangxiang · 徐农分气阳 × 光相 植物版引擎
+
+> 项目：徐农分气阳（植物外部驱动）+ 光相（植物四维感知）→ 可运行引擎
+> 建档：2026-12-16 · 状态：**v0 最小闭环 + Rust 运行时已跑通（Python 102 项 + Rust 43 单测 + 2 CLI 集成 + 1 golden）· 首页普通人视角 + 球形热力图/龙卷风图 · 特化模块 4 个已接入（华术/药疗/宋术 + 阳宅静态体检）+ 管喻/农政不接 · A1 宋术可逆性全量接入 decide（CONTAIN 停止增量投入、STOP 仅归档，`decision.reversibility` 进哈希，golden 重冻结）· 执行闭包网关 P0 干跑骨架已实现 · 动作状态机 + 指令有效期 + HMAC 签名审计 + 时钟降级门控 · 可离线复现**
+> Web 界面：浅色详细版 UI 已移植到 Rust 运行时；首页按普通人视角重构——先「要不要担心 / 为什么 / 要做什么」三问，再球形分位热力图 + 分项龙卷风图，专业明细后置。
+> 来源材料：徐农分理论原文（气阳 + 光相两份，随仓库归档）。
+
+---
+
+## 0. 一句话
+
+**植物版「气阳（外部驱动）→ 光相（感知校准）→ 决策输出」是一条可直接执行的 4 步链路**；
+相比动物版 `QiyangAuto/auto_env_rs`（建议型、有动物伦理人工闸），植物版**简单在“可直接执行决策”**，**复杂在“多了物候/积温”**。
+
+它不是“又一个作物模型”：DSSAT/APSIM 那类算「作物长成什么样」（生物量、产量），本项目算「**外部驱动有多强**、**植物感受如何**、**今天这一小时该动哪个阀、谁签字、事后怎么验**」——输出动作清单和单据，带执行闭环与审计。
+
+---
+
+## 1. 快速开始
+
+```bash
+# 在仓库根目录
+python -m engine.run                       # 今天（郑州冬小麦，13:00 评估）
+python -m engine.run --date 2026-05-17     # 指定历史日（真实归档数据）
+python -m engine.run --offline             # 只用本地缓存
+python -m unittest discover -s tests -v    # 验收测试（102 项）
+
+# Rust 运行时（离线 bundle / 在线拉数 / SQLite / 真实时钟 / 看板）
+cargo test --offline --manifest-path rust/Cargo.toml   # 43 单测 + 2 CLI 集成 + golden
+./rust/target/debug/qy-runtime --date 2026-06-03 --bundle rust/data/bundle_2026-06-03.json --out rust/out_golden --verify
+./rust/target/debug/qy-runtime --fetch --date today --cache-dir rust/data/raw --bundle-out rust/data/bundle_fetched.json --clock system --db rust/data/qy_runtime.sqlite --verify
+./rust/target/debug/qy-runtime --verify-only --db rust/data/qy_runtime.sqlite
+
+# 动作状态机（DRAFT → CONFIRMED → EXECUTED → CLOSED / → EXPIRED）与指令有效期自动过期
+./rust/target/debug/qy-runtime --action-state --db rust/data/qy_runtime.sqlite --run-id 4
+./rust/target/debug/qy-runtime --action-state --db rust/data/qy_runtime.sqlite --run-id 4 --action-code GX-ACT-L01 --action CONFIRMED --action-idem-key conf-1 --sign-key KEY --clock replay --now 2026-06-03T13:10:00Z
+./rust/target/debug/qy-runtime --expire-actions --db rust/data/qy_runtime.sqlite --run-id 4 --sign-key KEY --clock replay --now 2026-06-03T14:30:00Z
+```
+
+> Windows 下二进制为 `qy-runtime.exe`；Linux/macOS 去掉后缀。Rust 依赖已 `vendor/`，`cargo test --offline` 无需联网。
+
+产物在 `out/`：`dashboard.html`（看板）+ `result.json`（完整结果）。已附三个评估：今天 2026-12-16（Alert 0）、案例 2026-05-17（Alert 2）、案例 2026-06-03（Alert 3）。
+
+### 实时观测模式（Open-Meteo current，15 分钟粒度）
+
+```bash
+python -m engine.run --profile profiles/wheat_hangzhou.json --date today --realtime --out out/hangzhou_live
+./rust/target/debug/qy-runtime --profile profiles/wheat_hangzhou.json --fetch --realtime --date today --cache-dir rust/data/raw --out out/hangzhou_rust --clock system --verify
+```
+
+---
+
+## 2. 本目录文件
+
+| 文件 / 目录 | 内容 |
+|---|---|
+| `README.md` | 本文件（总入口） |
+| `徐农分气阳.md` | 原文：气象阳墨模型 → 植物生理外部驱动 |
+| `徐农分光相.md` | 原文：基于墨学光相的植物多维感知 |
+| `00_立项与范围.md` | 为什么做、做什么、不做什么、验收标准（已全部勾选） |
+| `01_架构复用分析.md` | 四步链路、与 auto_env 的复用/新写清单、数据结构草案 |
+| `02_原文要点摘录.md` | 气阳/光相关键公式、阈值、分级、单据的摘录 |
+| `03_v0实现说明.md` | v0 实现：怎么跑、代码结构、逐条口径对照、数据源、时钟与 ms 级可追溯、已知局限 |
+| `engine/` | Python 标定层：`preprocess` / `drivers` / `gxi` / `decide` / `audit` / `fetch` / `pipeline` / `dashboard` / `run` + `serve.py`（HTTP/API/SSE/备份/webhook）+ `backup.py`（SQLite 导出/备份）+ `specialize/` |
+| `rust/` | Rust 运行时：纯函数内核 + clock/audit/store/render/fetch + 动作状态机与指令有效期 + vendor 离线依赖 + systemd 部署模板 + golden 回归 |
+| `rust/deploy/` | systemd 单元模板与 `qy.env.example`（密钥占位值，真实值不入库） |
+| `profiles/*.json` | 作物包继承链（全局 ≺ 物种 ≺ 地块）：`base.json` + `wheat.json`/`rice.json` + `wheat_zhengzhou.json` `GXC.WHT.ZZ.v0.1` / `rice_wuhan.json` `GXC.RIC.WH.v0.1` / `wheat_hangzhou.json` / `rice_hangzhou.json`。参数、权重、阶段、阈值、动作库均带 provenance |
+| `profiles/cities/*.json` | 多城通量测试包（国内 + 国际，`GXC.WHT.<缩写>.v0.1`，冬小麦示例、统一播期 10-12，仅验证实时链路/哈希链/看板，不作农事建议）；国际时区 `auto` |
+| `bench/` | 多城实时连测：`run_bench.sh`（flock/单城 60s/单轮 1500s/窗口外自动停 timer）、`cities.tsv` |
+| `tests/` | 验收测试（102 项）：`test_acceptance.py`（五条标准 + S0 降级 + 场景过滤 + 审计哈希链 + 确定性 + 跨语言 golden + 杭州实测 + 实时观测 + 特化模块 + A1 宋术闸门）、`test_auth_gate.py`、`test_backup.py`、`test_webhook.py`、`test_gateway.py` |
+| `tools/` | `qy_gateway.py`（执行闭包网关 P0 干跑骨架）、`extract_warn_values.py`、`make_rice_profile.py`、`split_profiles.py`、`bench_summary.py` |
+| `engine/specialize/` · `rust/src/specialize.rs` | 特化模块派生层（不进哈希）：`huashu` 华术五相、`yaoliao` 药疗六象、`songshu` 宋术消亡五维、`yangzhai` 阳宅静态体检；参数 `profiles/specialize.json` |
+| `engine/songshu_rev.py` · `rust/src/songshu_rev.rs` | 宋术可逆性纯函数（A1）：`evaluate_reversibility`（V/ΔV/W 临界 → RESCUE/CONTAIN/STOP），`decide()` 与 `specialize/songshu` 共用 |
+| `data/raw/` | Open-Meteo 原始数据缓存（离线可复算） |
+
+> 说明：开发工作日志、生产备份库、看板生成产物、具体站点的部署记录不随仓库发布，仅本地保留。
+
+---
+
+## 3. 核心链路（已实现）
+
+```
+① 气阳输入      ② 预处理            ③ 光相校准                   ④ 决策输出
+四象驱动算子     缺测率校验/时间对齐   四维感知(L/C/M/T) → GXI      Alert 0-3 → 动作库
+风/雨/雷/电  →  → S0 降级            + 物候权重 → Alert          Y-S/F/W/O/E/R 单据
+```
+
+原文对应（光相 §D.3）：`E^env(t) --入单→ P(t) --K^GX→ (GXI, Alert) --归因→ A={a1..am} --调度执行→ 验证 → 闭合/升级`
+
+---
+
+## 4. 原文摘录（速览）
+
+- **四象驱动算子**（气阳 §3.3）：
+  - 风 `D_wind = c_trans·u·(e_s−e_a) + c_gas·u·(C_a−C_i) − c_mech·max(u−u_crit,0)²`
+  - 雨 `D_rain = c_infil·P(t)·I_soil − c_waterlog·max(W_soil−W_fc,0) + c_nutri·P(t)·N_soil − c_disease·H(Φ_rain−θ_rain)·P_pathogen`
+  - 雷 `D_thunder = −c_heat·H(T_air−T_crit)·(T_air−T_crit) − c_cold·H(T_crit,low−T_air)·(T_crit,low−T_air) + c_Nfix·L_lightning·δ_NOx`
+  - 电 `D_electric = c_photo·PAR(t)·f_LAI + c_GDD·max(T_mean−T_base,0) − c_UV·UV_excess + c_DIF·(T_day−T_night)`
+- **预警等级**（光相 §D.3.4）：`Alert = max(Alert_GXI, Alert_D, Alert_override)`，GXI 分档 ≥0.85 / 0.70–0.85 / 0.50–0.70 / <0.50 → 0/1/2/3；滞回：降级需连续 n=2 次满足 +0.02。
+- **预警分位阈值**（气阳 §I.4.1）：0 正常 P75 以下；1 偏强 P75–P90；2 异常 P90–P97；3 极端 >P97；复合触发等级 +1（上限 3）；持续 2 个周期。
+- **单据类型**（气阳 §H.2）：Y-S 节气单 / Y-F 预报单 / Y-W 预警单 / Y-O 作业单 / Y-E 应急单 / Y-R 复盘单；优先级 P3→P0 映射 Alert 0–3。
+- **光相四维感知**（光相 §2.2）：光感知 L（PAR、光质 R/FR、光周期）、化学感知 C（VOCs、根系信号、气体）、机械感知 M（声波、振动、风荷）、物理感知 T（温度、水分、重力、接触）。
+
+---
+
+## 5. 与 QiyangAuto 的关系（不混代码）
+
+- `QiyangAuto/auto_env_rs` 是**动物版**（畜牧/牛舍气阳）；本项目是**植物版**，**不复用其代码**，只**借鉴架构**（Reading 契约、derive/decide 纯函数、0–3 级、状态机、看板/SSE/webhook/飞轮形态）。
+- 作为**独立引擎 / 独立 crate**，互不污染。
+
+---
+
+## 6. 现状与下一步
+
+- **现状**：v0 最小闭环 + Rust 运行时已跑通——Python 纯函数标定层 + Open-Meteo 真实数据 + 单页看板 + 102 项验收；Rust 单二进制 + chrony 时钟质量 + SQLite 哈希链 + systemd 定时 + aarch64 交叉编译。四步链路、S0 降级、场景过滤、审计哈希链、确定性、跨语言 golden、土壤单层水平衡（FAO-56 ET0）、等级合成/SLA、状态机全链/需求声明/警戒值均已落地。
+- **工程闭环**：动作状态机 + 指令有效期自动过期（`--action-state` / `--expire-actions`，DRAFT→CONFIRMED→EXECUTED→CLOSED / →EXPIRED）；HMAC-SHA256 签名验签 + 执行事件幂等 + 时钟降级门控 + 水位线增量拉数 + 执行闭包网关 P0 干跑骨架。
+- **下一步**：① 露地动作库待农艺复核；② 土壤水分为水平衡模型（FAO-56 ET0 + 单层根区平衡），田间实测传感器待接；③ GDD 门槛/阶段覆盖按品种标定；④ 执行闭环真实设备回执接入；⑤ 复盘单 Y-R 回写。
+- **时钟口径**：植物版动作直接执行、无人确认，故障需定位到 ms。数据时间（小时级）/ 决策时间（可重放）/ 执行链时间（ms 级）三者分开；执行链用 PTP 或北斗授时 + 单调序号排序 + 双时间戳 + 哈希链审计，时钟不可信时执行类指令降级为待确认。
+
+---
+
+## 7. 特化模块状态
+
+| 特化 | 维度 | 状态 | 说明 |
+|---|---|---|---|
+| 气阳 | Φ₁ 外部 | 已上线 | 四象驱动（核心链路） |
+| 光相 | Φ₃ 内部 | 已上线 | 四维感知 GXI（核心链路） |
+| 华术 | Φ₂ 外部 | 已上线 | `specialize.huashu`：五相介入结构 + 四象窗口门控 |
+| 药疗 | Φ₂ 内部 | 已上线 | `specialize.yaoliao`：六象辨证 + 君臣佐使需求声明 |
+| 宋术 | Φ₁ 内部 | 已上线 | `specialize.songshu`：五维消亡诊断 + 可逆性 + 证据链 |
+| 阳宅 | Φ₃ 外部 | 已上线（静态体检） | `specialize.yangzhai`：6 项快照代理 + 7 项小单占位；覆盖率<75% 部分 AHI 不评级 |
+| 管喻 | Φ₄ 内部 | 不接 | 采后链，独立立项（非田块引擎） |
+| 农政 | Φ₄ 外部 | 不接 | 宏观治理 |
+
+四个特化模块均在 `audit` 之后计算、挂 `result["specialize"]`，**不进 snapshot/decision/audit 哈希**（golden 四哈希不变），单模块失败隔离；参数全部在 `profiles/specialize.json`（S0 初值带 provenance）。
+
+---
+
+## 许可
+
+见 `LICENSE`。

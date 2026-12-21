@@ -1,0 +1,11 @@
+[Unit]
+Description=杭州实时实例：每小时 :37 一轮（连测窗口 2026-12-18..2026-12-25）
+
+[Timer]
+OnCalendar=*-*-* *:37:00
+Persistent=false
+RandomizedDelaySec=20
+Unit=qiyang-hz-realtime.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,16 @@
+[Unit]
+Description=徐农分看板 · 执行闭环网关（白名单 T06/T08，auto 模式，轮询 /api/action-states）
+After=qiyang-api.service
+Wants=qiyang-api.service
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/qiyang/qy.env
+WorkingDirectory=/opt/qiyang-runtime
+ExecStart=/usr/bin/python3 /opt/qiyang-runtime/tools/qy_gateway.py --api http://127.0.0.1:8088 --mode auto --poll 5 --log /var/lib/qiyang-runtime/gateway.jsonl
+Restart=always
+RestartSec=5
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

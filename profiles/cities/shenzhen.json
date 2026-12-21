@@ -1,0 +1,28 @@
+{
+  "_extends": [
+    "../base.json",
+    "../wheat.json"
+  ],
+  "pack_id": "GXC.WHT.SZ.v0.1",
+  "version": "v0.1",
+  "status": "通量测试包（2026-12-18，21 城实时连测用）：参数集沿用《徐农分光相》§E.4.3（[原]）/ 气阳 §I.4.2 S1，未按本地作物与农艺标定；仅用于验证实时数据链路、哈希链与看板在多站点/多时区下的稳定性，不作为当地农事建议",
+  "variety": "冬小麦（通量测试示例，未指定品种）",
+  "sowing_md": "10-12",
+  "sowing_note": "通量测试统一播期 10-12（S0 占位）；不反映当地实际播期",
+  "site": {
+    "id": "shenzhen",
+    "name": "深圳",
+    "region_code": "440",
+    "lat": 22.54,
+    "lon": 114.06,
+    "timezone": "Asia/Shanghai",
+    "soil_fc_vol": 0.42,
+    "scene": "field",
+    "scene_note": "露地大田（通量测试包：冬小麦示例）。动作库按 scene=field 过滤",
+    "soil_moisture": {
+      "source": "soil_balance",
+      "proxy": false,
+      "note": "水平衡模型（FAO-56 ET0 + 单层根区，S0 参数），与郑州/杭州包同口径；非田间实测"
+    }
+  }
+}

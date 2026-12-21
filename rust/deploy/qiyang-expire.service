@@ -1,0 +1,16 @@
+[Unit]
+Description=徐农分气阳 x 光相 · 指令有效期扫描（确认时限到点未确认的动作自动转 EXPIRED）
+After=chronyd.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/qiyang/qy.env
+WorkingDirectory=/opt/qiyang-runtime
+ExecStart=/opt/qiyang-runtime/bin/qy-runtime \
+  --expire-actions \
+  --db /var/lib/qiyang-runtime/qy.sqlite \
+  --expire-limit 100 \
+  --clock system \
+  --sign-key ${QY_SIGN_KEY} \
+  --quiet
+Nice=10

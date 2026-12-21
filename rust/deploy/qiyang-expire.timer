@@ -1,0 +1,10 @@
+[Unit]
+Description=每 15 分钟扫描一次到期未确认动作（指令有效期）
+
+[Timer]
+OnCalendar=*:0/15
+Persistent=false
+Unit=qiyang-expire.service
+
+[Install]
+WantedBy=timers.target

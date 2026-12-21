@@ -1,0 +1,40 @@
+# ===== 敏感：含生产部署细节的工作日志/记录（仅本地保留，不入库）=====
+99_工作日志.md
+03_v0实现说明.md
+06_执行闭环网关方案.md
+rust/deploy/a733/
+
+# ===== 真实密钥与配置（只留 .example 占位版）=====
+/etc/qiyang/
+*.env
+!rust/deploy/qy.env.example
+qy.env
+*.sqlite
+*.sqlite.bz2
+*.sqlite.gz
+*.gz.gpg
+*.meta.json
+
+# ===== SQLite 备份与导出（含生产库全量内容，不入库）=====
+backups/
+
+# ===== Python =====
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# ===== 看板生成产物 / 结果 JSON（本地生成，不入库）=====
+out/
+rust/out_golden/
+data/raw/
+
+# ===== Rust 构建产物（vendor 需入库以离线复现，target 不入）=====
+rust/target/
+
+# ===== 编辑器 / 系统 =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp

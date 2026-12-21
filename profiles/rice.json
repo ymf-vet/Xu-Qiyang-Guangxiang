@@ -1,0 +1,565 @@
+{
+  "_extends": [
+    "base.json"
+  ],
+  "crop": "rice",
+  "crop_name": "水稻",
+  "gdd": {
+    "base": 10.0,
+    "vern_lo": 0.0,
+    "vern_hi": 0.0,
+    "tmax_cap": 31.0,
+    "tmax_cap_note": "GDD 上限截断温度（℃）：日均温超过此值按此值计有效积温（2026-12-17 §7-3 参数标定 S0；小麦/水稻取 31℃）"
+  },
+  "stages": [
+    {
+      "code": "SE",
+      "name": "出苗期",
+      "gdd_from": 0,
+      "gx_stage": "GX-S-02",
+      "gx_stage_name": "苗期",
+      "lai": 0.3
+    },
+    {
+      "code": "TP",
+      "name": "分蘖期",
+      "gdd_from": 100,
+      "gx_stage": "GX-S-03",
+      "gx_stage_name": "营养生长期",
+      "lai": 1.5
+    },
+    {
+      "code": "JT",
+      "name": "拔节期",
+      "gdd_from": 470,
+      "gx_stage": "GX-S-03",
+      "gx_stage_name": "营养生长期",
+      "lai": 3.5
+    },
+    {
+      "code": "HD",
+      "name": "抽穗扬花期",
+      "gdd_from": 700,
+      "gx_stage": "GX-S-04",
+      "gx_stage_name": "开花期",
+      "lai": 6.0
+    },
+    {
+      "code": "GF",
+      "name": "灌浆期",
+      "gdd_from": 900,
+      "gx_stage": "GX-S-05",
+      "gx_stage_name": "果实/种子发育",
+      "lai": 5.5
+    },
+    {
+      "code": "MT",
+      "name": "成熟期",
+      "gdd_from": 1100,
+      "gx_stage": "GX-S-05",
+      "gx_stage_name": "果实/种子发育",
+      "lai": 3.0
+    }
+  ],
+  "params": [
+    {
+      "id": "RIC-L1",
+      "channel": "L",
+      "name": "PAR（冠层顶部）",
+      "unit": "μmol/m²/s",
+      "lo": 800,
+      "hi": 1500,
+      "crit_lo": 200,
+      "crit_hi": 2200,
+      "weight": 0.3,
+      "obs": "par_umol",
+      "obs_note": "短波辐射换算：PAR ≈ 短波 W/m² × 0.45 × 4.57",
+      "provenance": "光相 §E.4.2 [原]"
+    },
+    {
+      "id": "RIC-L2",
+      "channel": "L",
+      "name": "R:FR 比",
+      "unit": "—",
+      "lo": 1.0,
+      "hi": 1.3,
+      "crit_lo": 0.7,
+      "crit_hi": null,
+      "weight": 0.15,
+      "obs": null,
+      "obs_note": "公开气象数据不可得，未参与 GXI 加权",
+      "provenance": "光相 §E.4.2 [原]"
+    },
+    {
+      "id": "RIC-L3",
+      "channel": "L",
+      "name": "日长（幼穗分化期）",
+      "unit": "h",
+      "lo": 12,
+      "hi": 14,
+      "crit_lo": 10,
+      "crit_hi": 16,
+      "weight": 0.1,
+      "obs": "day_length_h",
+      "obs_note": "天文日长计算（纬度按地块）",
+      "provenance": "光相 §E.4.2 [原]"
+    },
+    {
+      "id": "RIC-C1",
+      "channel": "C",
+      "name": "根际 NO₃⁻",
+      "unit": "mg/kg",
+      "lo": 15,
+      "hi": 40,
+      "crit_lo": 5,
+      "crit_hi": 80,
+      "weight": 0.2,
+      "obs": null,
+      "obs_note": "公开气象数据不可得，未参与 GXI 加权",
+      "provenance": "光相 §E.4.2 [原]"
+    },
+    {
+      "id": "RIC-C2",
+      "channel": "C",
+      "name": "根际 O₂（水层下）",
+      "unit": "mg/L",
+      "lo": 2,
+      "hi": 6,
+      "crit_lo": 0.5,
+      "crit_hi": null,
+      "weight": 0.15,
+      "obs": null,
+      "obs_note": "公开气象数据不可得，未参与 GXI 加权",
+      "provenance": "光相 §E.4.2 [原]"
+    },
+    {
+      "id": "RIC-C3",
+      "channel": "C",
+      "name": "乙烯浓度（淹水时）",
+      "unit": "ppm",
+      "lo": 0,
+      "hi": 1,
+      "crit_lo": null,
+      "crit_hi": 5,
+      "weight": 0.1,
+      "obs": null,
+      "obs_note": "公开气象数据不可得，未参与 GXI 加权",
+      "provenance": "光相 §E.4.2 [原]（越低越好，下界为物理下限）"
+    },
+    {
+      "id": "RIC-M1",
+      "channel": "M",
+      "name": "风速",
+      "unit": "m/s",
+      "lo": 0,
+      "hi": 3,
+      "crit_lo": null,
+      "crit_hi": 8,
+      "weight": 0.15,
+      "obs": "wind_ms",
+      "obs_note": "评估时刻小时风速；>8 m/s 倒伏风险",
+      "provenance": "光相 §E.4.2 [原]"
+    },
+    {
+      "id": "RIC-M2",
+      "channel": "M",
+      "name": "茎秆应变",
+      "unit": "με",
+      "lo": 0,
+      "hi": 500,
+      "crit_lo": null,
+      "crit_hi": 2000,
+      "weight": 0.1,
+      "obs": null,
+      "obs_note": "公开气象数据不可得，未参与 GXI 加权",
+      "provenance": "光相 §E.4.2 [原]"
+    },
+    {
+      "id": "RIC-T1",
+      "channel": "T",
+      "name": "水温（分蘖期）",
+      "unit": "℃",
+      "lo": 25,
+      "hi": 32,
+      "crit_lo": 15,
+      "crit_hi": 38,
+      "weight": 0.25,
+      "obs": "t_air",
+      "obs_note": "公开数据无水温，暂以气温代理（S0，待标定）",
+      "provenance": "光相 §E.4.2 [原]；水温代理为 v0 口径（S0）"
+    },
+    {
+      "id": "RIC-T2",
+      "channel": "T",
+      "name": "土壤水势",
+      "unit": "kPa",
+      "lo": -30,
+      "hi": -5,
+      "crit_lo": -100,
+      "crit_hi": null,
+      "weight": 0.2,
+      "obs": null,
+      "obs_note": "公开气象数据不可得，未参与 GXI 加权",
+      "provenance": "光相 §E.4.2 [原]（值越负越干）"
+    },
+    {
+      "id": "RIC-T3",
+      "channel": "T",
+      "name": "VPD",
+      "unit": "kPa",
+      "lo": 0.8,
+      "hi": 2.0,
+      "crit_lo": null,
+      "crit_hi": 3.5,
+      "weight": 0.1,
+      "obs": "vpd_kpa",
+      "obs_note": "由日均温+日均 RH 近似（同小麦口径）",
+      "provenance": "光相 §E.4.2 [原]"
+    }
+  ],
+  "drivers": {
+    "wind": {
+      "c_trans": 1.0,
+      "c_gas": 0.15,
+      "c_mech": 0.03,
+      "u_crit": 5.0,
+      "ca_ppm": 420.0,
+      "ci_ppm": 280.0
+    },
+    "rain": {
+      "c_infil": 0.55,
+      "I_soil": 0.8,
+      "c_waterlog": 0.6,
+      "c_nutri": 0.2,
+      "N_soil": 0.6,
+      "c_disease": 0.5,
+      "theta_rain": 0.9,
+      "P_pathogen": 0.55
+    },
+    "thunder": {
+      "c_heat": 0.1,
+      "c_cold": 0.12,
+      "c_Nfix": 0.04,
+      "delta_NOx": 0.5,
+      "L_lightning": 0.0,
+      "stage_crit": {
+        "SE": {
+          "t_heat": 35,
+          "t_low": 12
+        },
+        "TP": {
+          "t_heat": 35,
+          "t_low": 12
+        },
+        "JT": {
+          "t_heat": 35,
+          "t_low": 12
+        },
+        "HD": {
+          "t_heat": 35,
+          "t_low": 15
+        },
+        "GF": {
+          "t_heat": 35,
+          "t_low": 15
+        },
+        "MT": {
+          "t_heat": 35,
+          "t_low": 15
+        }
+      }
+    },
+    "electric": {
+      "c_photo": 1.0,
+      "c_GDD": 1.0,
+      "c_UV": 0.05,
+      "uv_threshold": 6.0,
+      "c_DIF": 0.03,
+      "k_lai": 0.6,
+      "t_base": 10.0
+    }
+  },
+  "thresholds_by_stage": {
+    "SE": {
+      "wind": [
+        8,
+        17
+      ],
+      "precip_day": [
+        50,
+        100
+      ],
+      "t_low": [
+        12,
+        5
+      ],
+      "t_high": [
+        35,
+        40
+      ]
+    },
+    "TP": {
+      "wind": [
+        8,
+        17
+      ],
+      "precip_day": [
+        50,
+        100
+      ],
+      "t_low": [
+        12,
+        5
+      ],
+      "t_high": [
+        35,
+        40
+      ]
+    },
+    "JT": {
+      "wind": [
+        8,
+        17
+      ],
+      "precip_day": [
+        50,
+        100
+      ],
+      "t_low": [
+        12,
+        5
+      ],
+      "t_high": [
+        35,
+        40
+      ]
+    },
+    "HD": {
+      "wind": [
+        8,
+        17
+      ],
+      "precip_day": [
+        50,
+        100
+      ],
+      "t_low": [
+        15,
+        8
+      ],
+      "t_high": [
+        35,
+        40
+      ]
+    },
+    "GF": {
+      "wind": [
+        8,
+        17
+      ],
+      "precip_day": [
+        50,
+        100
+      ],
+      "t_low": [
+        15,
+        8
+      ],
+      "t_high": [
+        35,
+        40
+      ]
+    },
+    "MT": {
+      "wind": [
+        8,
+        17
+      ],
+      "precip_day": [
+        50,
+        100
+      ],
+      "t_low": [
+        15,
+        8
+      ],
+      "t_high": [
+        35,
+        40
+      ]
+    }
+  },
+  "threshold_note": "气阳 §I.4.2 S1 + §9.1：水稻 风速>8/>17（抽穗扬花）；日降水>50/>100（分蘖、灌浆）；连阴雨>5d/>8d；低温<12/<5（苗期、幼穗分化）；高温>35/>40（抽穗扬花）；日辐射<8/<5。连阴雨天数为多年气候态，v0 暂以雨日频次代理（S0，待标定）。",
+  "compound": {
+    "dry_hot_wind": {
+      "name": "高温干旱复合胁迫（干热风）",
+      "electric_pct": 90,
+      "rain_pct": 25,
+      "t_max": 35
+    },
+    "storm_convection": {
+      "name": "暴雨+对流复合灾害",
+      "rain_pct": 90,
+      "thunder_pct": 75
+    },
+    "cold_wave_wind": {
+      "name": "寒潮大风",
+      "wind_pct": 90,
+      "t_min_below_low_stress": true
+    },
+    "severe_convection_heat": {
+      "name": "强对流+高温",
+      "thunder_pct": 90,
+      "electric_pct": 90
+    }
+  },
+  "param_actions": {
+    "RIC-L1": {
+      "low": [
+        "GX-ACT-L02"
+      ],
+      "high": [
+        "GX-ACT-L01"
+      ]
+    },
+    "RIC-L2": {
+      "low": [
+        "GX-ACT-L03"
+      ]
+    },
+    "RIC-L3": {
+      "low": [
+        "GX-ACT-L02"
+      ],
+      "high": [
+        "GX-ACT-L03"
+      ]
+    },
+    "RIC-C1": {
+      "low": [
+        "GX-ACT-C04"
+      ]
+    },
+    "RIC-C2": {
+      "low": [
+        "GX-ACT-C03"
+      ]
+    },
+    "RIC-C3": {
+      "high": [
+        "GX-ACT-C03"
+      ]
+    },
+    "RIC-M1": {
+      "high": [
+        "GX-ACT-M01"
+      ]
+    },
+    "RIC-M2": {
+      "high": [
+        "GX-ACT-M01"
+      ]
+    },
+    "RIC-T1": {
+      "low": [
+        "GX-ACT-T02"
+      ],
+      "high": [
+        "GX-ACT-T08",
+        "GX-ACT-T03"
+      ]
+    },
+    "RIC-T2": {
+      "low": [
+        "GX-ACT-T01"
+      ],
+      "high": [
+        "GX-ACT-T06",
+        "GX-ACT-C03"
+      ]
+    },
+    "RIC-T3": {
+      "high": [
+        "GX-ACT-L01",
+        "GX-ACT-T01"
+      ]
+    }
+  },
+  "driver_actions": {
+    "wind": {
+      "1": [
+        "GX-ACT-M01"
+      ],
+      "2": [
+        "GX-ACT-M01"
+      ],
+      "3": [
+        "GX-ACT-M01"
+      ]
+    },
+    "rain": {
+      "1": [
+        "GX-ACT-T06"
+      ],
+      "2": [
+        "GX-ACT-T06",
+        "GX-ACT-C03"
+      ],
+      "3": [
+        "GX-ACT-T06",
+        "GX-ACT-C03"
+      ]
+    },
+    "thunder_cold": [
+      "GX-ACT-T02"
+    ],
+    "thunder_heat": [
+      "GX-ACT-T03",
+      "GX-ACT-T01"
+    ],
+    "electric_low": [
+      "GX-ACT-L02"
+    ],
+    "electric_high": [
+      "GX-ACT-L01"
+    ]
+  },
+  "routine_by_stage": {
+    "SE": [
+      {
+        "name": "出苗期查苗补苗、浅水护苗",
+        "note": "常规农事"
+      }
+    ],
+    "TP": [
+      {
+        "name": "分蘖期晒田控蘖、查苗",
+        "note": "常规农事"
+      }
+    ],
+    "JT": [
+      {
+        "name": "拔节期水肥需求声明、防倒伏",
+        "note": "常规农事"
+      }
+    ],
+    "HD": [
+      {
+        "name": "抽穗扬花期避雨施药需求声明（稻瘟病/纹枯病），关注连阴雨与高温",
+        "note": "常规农事"
+      }
+    ],
+    "GF": [
+      {
+        "name": "灌浆期叶面肥需求声明、保持水层、防早衰",
+        "note": "常规农事"
+      }
+    ],
+    "MT": [
+      {
+        "name": "成熟期适时排水落干、收割",
+        "note": "常规农事"
+      }
+    ]
+  }
+}

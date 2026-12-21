@@ -1,0 +1,22 @@
+[package]
+name = "xu_qiyang_runtime"
+version = "0.1.0"
+edition = "2021"
+description = "徐农分气阳 × 光相 植物版引擎 · Rust 运行时（决策内核 + 哈希链审计 + SQLite + 静态看板）"
+
+[lib]
+name = "xu_qiyang_runtime"
+path = "src/lib.rs"
+
+[[bin]]
+name = "qy-runtime"
+path = "src/main.rs"
+
+[dependencies]
+# float_roundtrip: 保证 f64 的 parse→format 精确往返，避免审计链从 SQLite
+# 读回 payload 后重算哈希漂移（serde_json 1.0.157 + zmij 缺省解析会丢末位精度）。
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+rusqlite = { version = "0.32", features = ["bundled", "backup"] }
+
+[profile.release]
+opt-level = 2

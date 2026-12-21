@@ -1,0 +1,26 @@
+{
+  "pack_id": "GXC.WHT.ZZ.v0.1",
+  "status": "参数混合口径：GXI 参数表抄自《徐农分光相》§E.4.3（[原]）；灾害阈值抄自《徐农分气阳》§I.4.2（S1）；阶段覆盖、GDD 门槛、LAI 为 v0 初值（S0，待标定）",
+  "variety": "半冬性品种（示例，未指定具体品种）",
+  "site": {
+    "id": "zhengzhou",
+    "name": "郑州",
+    "region_code": "410",
+    "lat": 34.75,
+    "lon": 113.62,
+    "timezone": "Asia/Shanghai",
+    "soil_fc_vol": 0.42,
+    "scene": "field",
+    "scene_note": "露地大田（冬小麦）。动作库按 scene 过滤：facility 专有动作不下发，有 substitute 的改用露地替代动作",
+    "soil_moisture": {
+      "source": "soil_balance",
+      "proxy": false,
+      "note": "水平衡模型（降水−蒸散−径流）折算的田间持水量百分比；非田间实测（S0 待标定）。接墒情站后改 source=sensor、proxy=false。"
+    }
+  },
+  "sowing_md": "10-12",
+  "_extends": [
+    "base.json",
+    "wheat.json"
+  ]
+}

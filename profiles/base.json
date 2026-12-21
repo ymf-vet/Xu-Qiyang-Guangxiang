@@ -1,0 +1,308 @@
+{
+  "version": "v0.1",
+  "lambda_phenology": 0.5,
+  "stage_weights": {
+    "GX-S-02": {
+      "name": "苗期",
+      "L": 0.35,
+      "C": 0.25,
+      "M": 0.15,
+      "T": 0.25
+    },
+    "GX-S-03": {
+      "name": "营养生长期",
+      "L": 0.3,
+      "C": 0.3,
+      "M": 0.15,
+      "T": 0.25
+    },
+    "GX-S-04": {
+      "name": "开花期",
+      "L": 0.4,
+      "C": 0.25,
+      "M": 0.1,
+      "T": 0.25
+    },
+    "GX-S-05": {
+      "name": "果实/种子发育",
+      "L": 0.25,
+      "C": 0.35,
+      "M": 0.1,
+      "T": 0.3
+    },
+    "GX-S-06": {
+      "name": "休眠期",
+      "L": 0.15,
+      "C": 0.2,
+      "M": 0.15,
+      "T": 0.5
+    }
+  },
+  "gxi": {
+    "h_c": 0.5,
+    "bands": {
+      "gxi_0": 0.85,
+      "gxi_1": 0.7,
+      "gxi_2": 0.5
+    },
+    "ddev_bands": [
+      0.3,
+      0.6,
+      1.0
+    ],
+    "hysteresis": {
+      "n": 2,
+      "margin": 0.02
+    },
+    "rho": 0.25,
+    "proxy": {
+      "d_cap": 1.0,
+      "confirm_strict": true
+    },
+    "action_gate": {
+      "d_min": 0.3,
+      "note": "参数偏离动作门限（S0 约定，非原文）：仅在 d ≥ d_min（或状态=越界 d>1）时才由 param_actions 生成动作；0<d<d_min 的轻微偏离只进监测提示（routine 'PARAM-DEV'），不触发农事动作（对应光相 D.4.1「范围内不动作」的保守化实现）"
+    }
+  },
+  "action_library": {
+    "GX-ACT-L01": {
+      "name": "外/内遮阳",
+      "channel": "L",
+      "target": "PAR↓",
+      "side_effect": "同时降温（P_T）",
+      "kind": "field",
+      "scene": "both",
+      "executor": "遮阳网 / 卷帘",
+      "guard": "风速 ≤ 8 m/s 方可展开遮阳网；Alert 3 时先人工确认"
+    },
+    "GX-ACT-L02": {
+      "name": "补光、光周期延长",
+      "channel": "L",
+      "target": "PAR↑、日长",
+      "side_effect": "增热（P_T）",
+      "kind": "field",
+      "scene": "facility",
+      "substitute": "GX-ACT-L03",
+      "executor": "补光灯（设施）/ 冠层管理（露地）",
+      "guard": "露地小麦以冠层管理替代补光；设施补光单次 ≤ 4 h"
+    },
+    "GX-ACT-L03": {
+      "name": "冠层管理（修剪、密度、叶幕、行向）",
+      "channel": "L",
+      "target": "冠层截光、R:FR",
+      "side_effect": "通风条件改变（P_M）",
+      "kind": "field",
+      "scene": "both",
+      "executor": "农事班组",
+      "guard": "拔节后不进行破坏性修剪"
+    },
+    "GX-ACT-C01": {
+      "name": "根际 pH/EC 调节（需求声明→药疗）",
+      "channel": "C",
+      "target": "pH、EC、根际养分",
+      "side_effect": "影响根际渗透势（P_T）",
+      "kind": "input_declaration",
+      "scene": "both",
+      "executor": "药疗（Φ₂）",
+      "guard": "只生成需求声明，不指定产品与剂量"
+    },
+    "GX-ACT-C02": {
+      "name": "CO₂ 施放",
+      "channel": "C",
+      "target": "CO₂",
+      "side_effect": "与通风互斥",
+      "kind": "field",
+      "scene": "facility",
+      "substitute": null,
+      "executor": "设施环控",
+      "guard": "与通风降温（GX-ACT-T03）互斥，错开时间窗；露地不适用（大气 CO₂ 本底按 420 ppm 计）"
+    },
+    "GX-ACT-C03": {
+      "name": "根际增氧、排水晒田",
+      "channel": "C",
+      "target": "根际 O₂、乙烯",
+      "side_effect": "影响土壤水势",
+      "kind": "field",
+      "scene": "both",
+      "executor": "排水沟 / 晒田",
+      "guard": "降雨仍在持续时先清沟再晒田"
+    },
+    "GX-ACT-C04": {
+      "name": "追肥位置/时机调整（需求声明→药疗）",
+      "channel": "C",
+      "target": "根际 NO₃⁻ 等",
+      "side_effect": "—",
+      "kind": "input_declaration",
+      "scene": "both",
+      "executor": "药疗（Φ₂）",
+      "guard": "只生成需求声明，不指定产品与剂量"
+    },
+    "GX-ACT-C05": {
+      "name": "叶面喷施（需求声明→药疗）",
+      "channel": "C",
+      "target": "冠层营养、抗逆",
+      "side_effect": "—",
+      "kind": "input_declaration",
+      "scene": "field",
+      "substitute": "GX-ACT-C04",
+      "executor": "药疗（Φ₂）/ 植保班组",
+      "guard": "只生成需求声明，不指定产品与剂量；避开扬花期上午与高温时段"
+    },
+    "GX-ACT-M01": {
+      "name": "防风障、防风林、支撑加固",
+      "channel": "M",
+      "target": "风荷、应变",
+      "side_effect": "改变冠层微气候",
+      "kind": "field",
+      "scene": "both",
+      "executor": "农事班组",
+      "guard": "风力 ≥ 6 级停止高空作业"
+    },
+    "GX-ACT-M02": {
+      "name": "吊蔓张力、绑缚调整",
+      "channel": "M",
+      "target": "支撑张力",
+      "side_effect": "—",
+      "kind": "field",
+      "scene": "facility",
+      "substitute": null,
+      "executor": "设施班组",
+      "guard": "—"
+    },
+    "GX-ACT-T01": {
+      "name": "灌溉、排水",
+      "channel": "T",
+      "target": "土壤水势/含水量",
+      "side_effect": "影响根际 P_C",
+      "kind": "field",
+      "scene": "both",
+      "executor": "排灌系统 / 农事班组",
+      "guard": "灌溉单次 ≤ 30 mm；雨象预警期间以清沟排水为主；风速 > 5 m/s 停止喷灌"
+    },
+    "GX-ACT-T02": {
+      "name": "地膜覆盖、保温覆盖、冻害防护",
+      "channel": "T",
+      "target": "土温、气温",
+      "side_effect": "—",
+      "kind": "field",
+      "scene": "both",
+      "executor": "农事班组",
+      "guard": "寒潮前 24 h 完成覆盖；霜冻预警夜间值守"
+    },
+    "GX-ACT-T03": {
+      "name": "通风降温除湿（顶窗、循环风机）",
+      "channel": "T",
+      "target": "气温、RH/VPD、气流",
+      "side_effect": "降低 CO₂（P_C）",
+      "kind": "field",
+      "scene": "facility",
+      "substitute": "GX-ACT-T08",
+      "executor": "设施环控",
+      "guard": "与 CO₂ 施放（GX-ACT-C02）互斥；露地以喷灌降温（GX-ACT-T08）替代"
+    },
+    "GX-ACT-T04": {
+      "name": "根区温控（营养液冷却/加温）",
+      "channel": "T",
+      "target": "根区温度",
+      "side_effect": "能耗",
+      "kind": "field",
+      "scene": "facility",
+      "substitute": null,
+      "executor": "设施环控",
+      "guard": "—"
+    },
+    "GX-ACT-T05": {
+      "name": "昼夜温度设定调整",
+      "channel": "T",
+      "target": "昼温、夜温",
+      "side_effect": "能耗",
+      "kind": "field",
+      "scene": "facility",
+      "substitute": null,
+      "executor": "设施环控",
+      "guard": "—"
+    },
+    "GX-ACT-T06": {
+      "name": "清沟排水（露地）",
+      "channel": "T",
+      "target": "田间渍水、土壤含水量",
+      "side_effect": "降低土壤含水量（P_T）",
+      "kind": "field",
+      "scene": "field",
+      "substitute": "GX-ACT-T01",
+      "executor": "农事班组 / 排水沟",
+      "guard": "降雨持续时先清沟再排水；排水后复查土壤含水量"
+    },
+    "GX-ACT-T07": {
+      "name": "镇压保墒（露地）",
+      "channel": "T",
+      "target": "土壤水分、越冬保墒",
+      "side_effect": "压实地表（P_M）",
+      "kind": "field",
+      "scene": "field",
+      "substitute": null,
+      "executor": "农事班组 / 镇压器",
+      "guard": "土壤过湿或结冻时不宜镇压；弱苗不压"
+    },
+    "GX-ACT-T08": {
+      "name": "喷灌降温（露地）",
+      "channel": "T",
+      "target": "气温、冠层温度",
+      "side_effect": "增加土壤含水量（P_T）",
+      "kind": "field",
+      "scene": "field",
+      "substitute": "GX-ACT-T03",
+      "executor": "喷灌系统 / 农事班组",
+      "guard": "风速 > 5 m/s 停止喷灌；高温时段小水勤喷，单次 ≤ 10 mm"
+    }
+  },
+  "routine_monitor": {
+    "code": "ROUTINE-MON",
+    "name": "常规监测与归档",
+    "note": "Alert 0：仅归档，按常规频次监测"
+  },
+  "drivers": {
+    "quantile_alert": {
+      "p75": 75,
+      "p90": 90,
+      "p97": 97
+    },
+    "compound_persistence": 2,
+    "compound_bonus": 1,
+    "alert_cap": 3
+  },
+  "soil_balance": {
+    "_note": "土壤水分水平衡模型参数（v0，S0 初值）：FAO-56 Penman-Monteith ET0 + 简化单层根区水量平衡 Dr(t+1)=clamp(Dr+ETc−P_eff,0,TAW)；TAW=1000·(θ_fc−θ_wp)·Zr，θ_wp=θ_fc·wp_frac；Ks=max(0,(TAW−Dr)/TAW)；Kc 按生育期均值 0.65（S0 初值）；参数须按本地农艺/墒情实测标定（三评估日：05-17 83.8% / 06-03 73.9% / 12-16 82.0%）",
+    "method": "fao56_single_layer",
+    "et0": {
+      "rh_mean_pct": 50.0,
+      "u2_ms": 2.0,
+      "albedo": 0.23,
+      "g_sc": 0.066,
+      "rnl_a": 0.34,
+      "rnl_b": 0.14,
+      "ra_mj": 37.6,
+      "_provenance": "FAO-56 式 6（Penman-Monteith 日尺度）+ 式 21–25 天文辐射 Ra（按纬度/日序）；日值缺 RH/风速时用干旱季典型值（RH 50% / u2 2.0 m/s），S0 待标定"
+    },
+    "water": {
+      "init_pct": 65.0,
+      "wp_frac": 0.3,
+      "root_depth_mm": 280.0,
+      "kc": 0.65,
+      "p_eff": 0.8,
+      "p_wet_eff": 1.0,
+      "_provenance": "根区有效持水 TAW=(θ_fc−θ_wp)·Zr；θ_wp=0.3·θ_fc；Zr=280mm（小麦全生育期典型根深，S0 初值）；Kc=0.65（全生育期均值 S0 初值）；P_eff=0.8·P（日雨 >10mm 全额入渗，暴雨径流不另算）；初值 65% FC（播种/回升期 S0）"
+    },
+    "init_method": "wet_anchor",
+    "_provenance": "S0 初值：参数全部待在本地墒情实测标定；模型为公开气象可得的确定性替代，非田间实测"
+  },
+  "pharma_interface": {
+    "_note": "需求声明 → 药疗 Φ₂ 的字段级接口（S0 缺省值）：constraint 是交药疗前由光相给出的硬约束（剂量步长/安全间隔期/最大残留限量），产品与剂量由药疗选；S0 占位，待药疗包/登记标签标定",
+    "step_max": null,
+    "phi_h": null,
+    "mrl": null,
+    "default_phi_h": 24,
+    "default_status": "OPEN",
+    "provenance": "光相 D.4.5 职责边界（光相给约束，药疗选产品/剂量）；S0 初值 [标]"
+  }
+}

@@ -1,0 +1,17 @@
+[Unit]
+Description=徐农分气阳 x 光相 · 杭州实时实例（每小时 current → 评估 → 链校验 → 看板）
+After=network-online.target chronyd.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Environment=BENCH_BASE=/opt/qiyang-bench/hz
+Environment=BENCH_CITIES=/opt/qiyang-bench/hangzhou_cities.tsv
+Environment=PROFILES_DIR=/opt/qiyang-runtime/profiles
+ExecStart=/usr/bin/bash /opt/qiyang-bench/run_bench.sh
+TimeoutStartSec=300
+Nice=10
+IOSchedulingClass=best-effort
+
+[Install]
+WantedBy=multi-user.target

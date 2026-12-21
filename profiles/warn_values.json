@@ -1,0 +1,9903 @@
+{
+ "species": {
+  "水稻": [
+   {
+    "param": "叶面积指数（LAI，孕穗期）",
+    "normal": "3.0–6.0",
+    "critical": "< 2.0 或 > 8.0",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 25",
+    "warn_lo": null,
+    "warn_hi": 25.0
+   },
+   {
+    "param": "灌水深度（cm，分蘖期）",
+    "normal": "3–7",
+    "critical": "> 15",
+    "warn_raw": "> 20",
+    "warn_lo": null,
+    "warn_hi": 20.0
+   },
+   {
+    "param": "实际产量（kg/亩）",
+    "normal": "450–650",
+    "critical": "< 350",
+    "warn_raw": "< 250",
+    "warn_lo": -250.0,
+    "warn_hi": null
+   }
+  ],
+  "小麦": [
+   {
+    "param": "叶面积指数（LAI，孕穗期）",
+    "normal": "4–7",
+    "critical": "< 3",
+    "warn_raw": "< 2",
+    "warn_lo": -2.0,
+    "warn_hi": null
+   },
+   {
+    "param": "播种密度（万粒/亩）",
+    "normal": "15–22",
+    "critical": "< 10 或 > 30",
+    "warn_raw": "< 7",
+    "warn_lo": -7.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "400–600",
+    "critical": "< 300",
+    "warn_raw": "< 200",
+    "warn_lo": -200.0,
+    "warn_hi": null
+   }
+  ],
+  "玉米": [
+   {
+    "param": "穗位高/株高比",
+    "normal": "0.40–0.55",
+    "critical": "> 0.65",
+    "warn_raw": "> 0.75",
+    "warn_lo": null,
+    "warn_hi": 0.75
+   },
+   {
+    "param": "大喇叭口期施氮比例",
+    "normal": "30–40%",
+    "critical": "< 20%",
+    "warn_raw": "< 15%",
+    "warn_lo": -15.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "4000–5500",
+    "critical": "< 3000 或 > 7000",
+    "warn_raw": "< 2500",
+    "warn_lo": -2500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "550–750",
+    "critical": "< 400",
+    "warn_raw": "< 300",
+    "warn_lo": -300.0,
+    "warn_hi": null
+   }
+  ],
+  "高粱": [
+   {
+    "param": "叶面积指数（抽穗期）",
+    "normal": "3.5–6.0",
+    "critical": "< 2.5",
+    "warn_raw": "< 1.8",
+    "warn_lo": -1.8,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "播种密度（万株/亩）",
+    "normal": "0.8–1.5",
+    "critical": "< 0.5 或 > 2.0",
+    "warn_raw": "< 0.4",
+    "warn_lo": -0.4,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "400–600",
+    "critical": "< 280",
+    "warn_raw": "< 200",
+    "warn_lo": -200.0,
+    "warn_hi": null
+   }
+  ],
+  "谷子": [
+   {
+    "param": "SPAD值（抽穗期）",
+    "normal": "35–50",
+    "critical": "< 28",
+    "warn_raw": "< 22",
+    "warn_lo": -22.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "5–10",
+    "critical": "> 15",
+    "warn_raw": "> 20",
+    "warn_lo": null,
+    "warn_hi": 20.0
+   },
+   {
+    "param": "播种密度（万株/亩）",
+    "normal": "3–5",
+    "critical": "< 2 或 > 7",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "200–350",
+    "critical": "< 150",
+    "warn_raw": "< 100",
+    "warn_lo": -100.0,
+    "warn_hi": null
+   }
+  ],
+  "甘薯": [
+   {
+    "param": "茎叶干物质/块根干物质比",
+    "normal": "0.4–0.8",
+    "critical": "> 1.2（徒长）",
+    "warn_raw": "> 1.5",
+    "warn_lo": null,
+    "warn_hi": 1.5
+   },
+   {
+    "param": "施钾量（kg K₂O/亩）",
+    "normal": "10–18",
+    "critical": "< 6 或 > 25",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "垄高（cm）",
+    "normal": "25–35",
+    "critical": "< 15",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜薯产量（kg/亩）",
+    "normal": "1500–2800",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "马铃薯": [
+   {
+    "param": "叶面积指数（盛花期）",
+    "normal": "3.5–5.5",
+    "critical": "< 2.5",
+    "warn_raw": "< 1.8",
+    "warn_lo": -1.8,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "10–18",
+    "critical": "> 25",
+    "warn_raw": "> 32",
+    "warn_lo": null,
+    "warn_hi": 32.0
+   },
+   {
+    "param": "土壤温度（℃，块茎形成期）",
+    "normal": "15–22",
+    "critical": "< 10 或 > 27",
+    "warn_raw": "> 30",
+    "warn_lo": null,
+    "warn_hi": 30.0
+   },
+   {
+    "param": "商品薯产量（kg/亩）",
+    "normal": "1500–2500",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "大麦": [
+   {
+    "param": "叶面积指数（孕穗期）",
+    "normal": "3.5–6",
+    "critical": "< 2.5",
+    "warn_raw": "< 1.8",
+    "warn_lo": -1.8,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–13",
+    "critical": "> 18",
+    "warn_raw": "> 24",
+    "warn_lo": null,
+    "warn_hi": 24.0
+   },
+   {
+    "param": "播种密度（万粒/亩）",
+    "normal": "15–25",
+    "critical": "< 10 或 > 32",
+    "warn_raw": "< 8",
+    "warn_lo": -8.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "250–450",
+    "critical": "< 180",
+    "warn_raw": "< 120",
+    "warn_lo": -120.0,
+    "warn_hi": null
+   }
+  ],
+  "燕麦": [
+   {
+    "param": "叶面积指数（抽穗期）",
+    "normal": "3–5",
+    "critical": "< 2",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "5–10",
+    "critical": "> 15",
+    "warn_raw": "> 20",
+    "warn_lo": null,
+    "warn_hi": 20.0
+   },
+   {
+    "param": "播种密度（万粒/亩）",
+    "normal": "20–30",
+    "critical": "< 12 或 > 38",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "100–250",
+    "critical": "< 70",
+    "warn_raw": "< 50",
+    "warn_lo": -50.0,
+    "warn_hi": null
+   }
+  ],
+  "黑麦": [
+   {
+    "param": "叶面积指数（孕穗期）",
+    "normal": "3–5.5",
+    "critical": "< 2.2",
+    "warn_raw": "< 1.6",
+    "warn_lo": -1.6,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "6–11",
+    "critical": "> 16",
+    "warn_raw": "> 22",
+    "warn_lo": null,
+    "warn_hi": 22.0
+   },
+   {
+    "param": "播种密度（万粒/亩）",
+    "normal": "12–20",
+    "critical": "< 8 或 > 28",
+    "warn_raw": "< 6",
+    "warn_lo": -6.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "200–350",
+    "critical": "< 140",
+    "warn_raw": "< 100",
+    "warn_lo": -100.0,
+    "warn_hi": null
+   }
+  ],
+  "青稞": [
+   {
+    "param": "叶面积指数（孕穗期）",
+    "normal": "3–5",
+    "critical": "< 2",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "6–11",
+    "critical": "> 16",
+    "warn_raw": "> 22",
+    "warn_lo": null,
+    "warn_hi": 22.0
+   },
+   {
+    "param": "播种密度（万粒/亩）",
+    "normal": "20–28",
+    "critical": "< 14 或 > 35",
+    "warn_raw": "< 12",
+    "warn_lo": -12.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "200–350",
+    "critical": "< 140",
+    "warn_raw": "< 100",
+    "warn_lo": -100.0,
+    "warn_hi": null
+   }
+  ],
+  "荞麦": [
+   {
+    "param": "结实率（%）",
+    "normal": "15–35",
+    "critical": "< 10",
+    "warn_raw": "< 6",
+    "warn_lo": -6.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "3–6",
+    "critical": "> 10",
+    "warn_raw": "> 14",
+    "warn_lo": null,
+    "warn_hi": 14.0
+   },
+   {
+    "param": "播种量（kg/亩）",
+    "normal": "2–4",
+    "critical": "< 1.2 或 > 6",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "80–150",
+    "critical": "< 50",
+    "warn_raw": "< 35",
+    "warn_lo": -35.0,
+    "warn_hi": null
+   }
+  ],
+  "苦荞": [
+   {
+    "param": "结实率（%）",
+    "normal": "25–45",
+    "critical": "< 15",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "3–7",
+    "critical": "> 12",
+    "warn_raw": "> 16",
+    "warn_lo": null,
+    "warn_hi": 16.0
+   },
+   {
+    "param": "基本苗（万株/亩）",
+    "normal": "4–8",
+    "critical": "< 2.5 或 > 12",
+    "warn_raw": "< 2",
+    "warn_lo": -2.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "80–160",
+    "critical": "< 50",
+    "warn_raw": "< 35",
+    "warn_lo": -35.0,
+    "warn_hi": null
+   }
+  ],
+  "黍": [
+   {
+    "param": "SPAD值（抽穗期）",
+    "normal": "35–48",
+    "critical": "< 28",
+    "warn_raw": "< 22",
+    "warn_lo": -22.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "4–9",
+    "critical": "> 14",
+    "warn_raw": "> 18",
+    "warn_lo": null,
+    "warn_hi": 18.0
+   },
+   {
+    "param": "基本苗（万株/亩）",
+    "normal": "3–6",
+    "critical": "< 2 或 > 8",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "150–300",
+    "critical": "< 100",
+    "warn_raw": "< 70",
+    "warn_lo": -70.0,
+    "warn_hi": null
+   }
+  ],
+  "薏苡": [
+   {
+    "param": "SPAD值（抽穗期）",
+    "normal": "38–50",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "4000–6500",
+    "critical": "< 3000 或 > 8000",
+    "warn_raw": "< 2500",
+    "warn_lo": -2500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "籽粒产量（kg/亩）",
+    "normal": "200–350",
+    "critical": "< 130",
+    "warn_raw": "< 90",
+    "warn_lo": -90.0,
+    "warn_hi": null
+   }
+  ],
+  "藜麦": [
+   {
+    "param": "SPAD值（花期）",
+    "normal": "38–52",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "5–9",
+    "critical": "> 14",
+    "warn_raw": "> 18",
+    "warn_lo": null,
+    "warn_hi": 18.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "8000–15000",
+    "critical": "< 5000 或 > 20000",
+    "warn_raw": "< 4000",
+    "warn_lo": -4000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "100–200",
+    "critical": "< 60",
+    "warn_raw": "< 40",
+    "warn_lo": -40.0,
+    "warn_hi": null
+   }
+  ],
+  "籽粒苋": [
+   {
+    "param": "叶面积指数（盛花期）",
+    "normal": "3–5",
+    "critical": "< 2",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "6000–10000",
+    "critical": "< 4000 或 > 14000",
+    "warn_raw": "< 3000",
+    "warn_lo": -3000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "籽粒产量（kg/亩）",
+    "normal": "100–220",
+    "critical": "< 70",
+    "warn_raw": "< 50",
+    "warn_lo": -50.0,
+    "warn_hi": null
+   }
+  ],
+  "小黑麦": [
+   {
+    "param": "叶面积指数（孕穗期）",
+    "normal": "4–6.5",
+    "critical": "< 3",
+    "warn_raw": "< 2",
+    "warn_lo": -2.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "播种密度（万粒/亩）",
+    "normal": "15–24",
+    "critical": "< 10 或 > 32",
+    "warn_raw": "< 8",
+    "warn_lo": -8.0,
+    "warn_hi": null
+   },
+   {
+    "param": "籽粒产量（kg/亩）",
+    "normal": "250–450",
+    "critical": "< 180",
+    "warn_raw": "< 120",
+    "warn_lo": -120.0,
+    "warn_hi": null
+   }
+  ],
+  "旱稻": [
+   {
+    "param": "叶面积指数（孕穗期）",
+    "normal": "3–5.5",
+    "critical": "< 2",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–13",
+    "critical": "> 18",
+    "warn_raw": "> 24",
+    "warn_lo": null,
+    "warn_hi": 24.0
+   },
+   {
+    "param": "基本苗（万株/亩）",
+    "normal": "8–15",
+    "critical": "< 5 或 > 20",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "250–420",
+    "critical": "< 180",
+    "warn_raw": "< 120",
+    "warn_lo": -120.0,
+    "warn_hi": null
+   }
+  ],
+  "珍珠粟": [
+   {
+    "param": "净光合速率（μmol/m²/s）",
+    "normal": "25–45",
+    "critical": "< 15",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "4–9",
+    "critical": "> 14",
+    "warn_raw": "> 18",
+    "warn_lo": null,
+    "warn_hi": 18.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "4000–8000",
+    "critical": "< 2500 或 > 11000",
+    "warn_raw": "< 2000",
+    "warn_lo": -2000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "100–220",
+    "critical": "< 70",
+    "warn_raw": "< 50",
+    "warn_lo": -50.0,
+    "warn_hi": null
+   }
+  ],
+  "龙爪稷": [
+   {
+    "param": "SPAD值（孕穗期）",
+    "normal": "34–46",
+    "critical": "< 27",
+    "warn_raw": "< 21",
+    "warn_lo": -21.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "4–9",
+    "critical": "> 14",
+    "warn_raw": "> 18",
+    "warn_lo": null,
+    "warn_hi": 18.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "8000–16000",
+    "critical": "< 5000 或 > 22000",
+    "warn_raw": "< 4000",
+    "warn_lo": -4000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "100–220",
+    "critical": "< 70",
+    "warn_raw": "< 50",
+    "warn_lo": -50.0,
+    "warn_hi": null
+   }
+  ],
+  "木薯": [
+   {
+    "param": "块根膨大速率（g/株/d）",
+    "normal": "20–60",
+    "critical": "< 10",
+    "warn_raw": "< 6",
+    "warn_lo": -6.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施钾量（kg K₂O/亩）",
+    "normal": "10–20",
+    "critical": "< 6",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "800–1300",
+    "critical": "< 600 或 > 1700",
+    "warn_raw": "< 500",
+    "warn_lo": -500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜薯产量（kg/亩）",
+    "normal": "2000–4000",
+    "critical": "< 1200",
+    "warn_raw": "< 800",
+    "warn_lo": -800.0,
+    "warn_hi": null
+   }
+  ],
+  "山药": [
+   {
+    "param": "SPAD值（块茎膨大期）",
+    "normal": "38–50",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施钾量（kg K₂O/亩）",
+    "normal": "12–20",
+    "critical": "< 8",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "2500–4000",
+    "critical": "< 1800 或 > 5500",
+    "warn_raw": "< 1500",
+    "warn_lo": -1500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜薯产量（kg/亩）",
+    "normal": "1500–2800",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "芋头": [
+   {
+    "param": "叶面积指数（球茎膨大期）",
+    "normal": "3–5",
+    "critical": "< 2",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "施钾量（kg K₂O/亩）",
+    "normal": "12–20",
+    "critical": "< 8",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "2500–3500",
+    "critical": "< 1800 或 > 4500",
+    "warn_raw": "< 1500",
+    "warn_lo": -1500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1500–2600",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "魔芋": [
+   {
+    "param": "软腐病发病率（%）",
+    "normal": "< 3",
+    "critical": "> 10",
+    "warn_raw": "> 25",
+    "warn_lo": null,
+    "warn_hi": 25.0
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "遮光率（%）",
+    "normal": "40–60",
+    "critical": "< 20 或 > 75",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜芋产量（kg/亩）",
+    "normal": "1500–3000",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "菊芋": [
+   {
+    "param": "SPAD值（现蕾期）",
+    "normal": "38–50",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "6–12",
+    "critical": "> 18",
+    "warn_raw": "> 24",
+    "warn_lo": null,
+    "warn_hi": 24.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "2500–4000",
+    "critical": "< 1800 或 > 5500",
+    "warn_raw": "< 1500",
+    "warn_lo": -1500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "块茎产量（kg/亩）",
+    "normal": "2000–4000",
+    "critical": "< 1200",
+    "warn_raw": "< 800",
+    "warn_lo": -800.0,
+    "warn_hi": null
+   }
+  ],
+  "豆薯": [
+   {
+    "param": "SPAD值（块根膨大期）",
+    "normal": "36–48",
+    "critical": "< 28",
+    "warn_raw": "< 22",
+    "warn_lo": -22.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施钾量（kg K₂O/亩）",
+    "normal": "10–18",
+    "critical": "< 6",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "2500–4000",
+    "critical": "< 1800 或 > 5500",
+    "warn_raw": "< 1500",
+    "warn_lo": -1500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "3000–5000",
+    "critical": "< 2000",
+    "warn_raw": "< 1400",
+    "warn_lo": -1400.0,
+    "warn_hi": null
+   }
+  ],
+  "蚕豆": [
+   {
+    "param": "根瘤数（个/株，盛花期）",
+    "normal": "20–60",
+    "critical": "< 10",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施磷量（kg P₂O₅/亩）",
+    "normal": "4–8",
+    "critical": "< 2",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "8000–12000",
+    "critical": "< 5000 或 > 16000",
+    "warn_raw": "< 4000",
+    "warn_lo": -4000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干籽粒产量（kg/亩）",
+    "normal": "150–250",
+    "critical": "< 100",
+    "warn_raw": "< 70",
+    "warn_lo": -70.0,
+    "warn_hi": null
+   }
+  ],
+  "豌豆": [
+   {
+    "param": "根瘤数（个/株，开花期）",
+    "normal": "15–50",
+    "critical": "< 8",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施磷量（kg P₂O₅/亩）",
+    "normal": "3–7",
+    "critical": "< 1.5",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "12000–20000",
+    "critical": "< 8000 或 > 26000",
+    "warn_raw": "< 6000",
+    "warn_lo": -6000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干籽粒产量（kg/亩）",
+    "normal": "120–220",
+    "critical": "< 80",
+    "warn_raw": "< 55",
+    "warn_lo": -55.0,
+    "warn_hi": null
+   }
+  ],
+  "绿豆": [
+   {
+    "param": "根瘤数（个/株，开花期）",
+    "normal": "15–45",
+    "critical": "< 8",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施磷量（kg P₂O₅/亩）",
+    "normal": "3–6",
+    "critical": "< 1.5",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "6000–10000",
+    "critical": "< 4000 或 > 14000",
+    "warn_raw": "< 3000",
+    "warn_lo": -3000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "80–150",
+    "critical": "< 50",
+    "warn_raw": "< 35",
+    "warn_lo": -35.0,
+    "warn_hi": null
+   }
+  ],
+  "小豆": [
+   {
+    "param": "根瘤数（个/株，开花期）",
+    "normal": "15–40",
+    "critical": "< 8",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施磷量（kg P₂O₅/亩）",
+    "normal": "3–6",
+    "critical": "< 1.5",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "6000–9000",
+    "critical": "< 4000 或 > 12000",
+    "warn_raw": "< 3000",
+    "warn_lo": -3000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "80–150",
+    "critical": "< 50",
+    "warn_raw": "< 35",
+    "warn_lo": -35.0,
+    "warn_hi": null
+   }
+  ],
+  "鹰嘴豆": [
+   {
+    "param": "根瘤数（个/株，开花期）",
+    "normal": "15–45",
+    "critical": "< 8",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施磷量（kg P₂O₅/亩）",
+    "normal": "3–7",
+    "critical": "< 1.5",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "10000–16000",
+    "critical": "< 6000 或 > 20000",
+    "warn_raw": "< 5000",
+    "warn_lo": -5000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "100–200",
+    "critical": "< 60",
+    "warn_raw": "< 40",
+    "warn_lo": -40.0,
+    "warn_hi": null
+   }
+  ],
+  "普通菜豆": [
+   {
+    "param": "根瘤数（个/株，开花期）",
+    "normal": "10–40",
+    "critical": "< 5",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施磷量（kg P₂O₅/亩）",
+    "normal": "4–8",
+    "critical": "< 2",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "6000–10000",
+    "critical": "< 4000 或 > 14000",
+    "warn_raw": "< 3000",
+    "warn_lo": -3000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干籽粒产量（kg/亩）",
+    "normal": "100–200",
+    "critical": "< 60",
+    "warn_raw": "< 40",
+    "warn_lo": -40.0,
+    "warn_hi": null
+   }
+  ],
+  "扁豆": [
+   {
+    "param": "单株结荚数（个）",
+    "normal": "40–120",
+    "critical": "< 20",
+    "warn_raw": "< 12",
+    "warn_lo": -12.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施磷量（kg P₂O₅/亩）",
+    "normal": "3–6",
+    "critical": "< 1.5",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "2000–3500",
+    "critical": "< 1200 或 > 5000",
+    "warn_raw": "< 1000",
+    "warn_lo": -1000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "100–220",
+    "critical": "< 60",
+    "warn_raw": "< 40",
+    "warn_lo": -40.0,
+    "warn_hi": null
+   }
+  ],
+  "小扁豆": [
+   {
+    "param": "根瘤数（个/株，开花期）",
+    "normal": "10–35",
+    "critical": "< 5",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施磷量（kg P₂O₅/亩）",
+    "normal": "3–6",
+    "critical": "< 1.5",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "20000–35000",
+    "critical": "< 12000 或 > 45000",
+    "warn_raw": "< 9000",
+    "warn_lo": -9000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "80–150",
+    "critical": "< 50",
+    "warn_raw": "< 35",
+    "warn_lo": -35.0,
+    "warn_hi": null
+   }
+  ],
+  "木豆": [
+   {
+    "param": "根瘤数（个/株，开花期）",
+    "normal": "20–60",
+    "critical": "< 10",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施磷量（kg P₂O₅/亩）",
+    "normal": "3–7",
+    "critical": "< 1.5",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "1500–3000",
+    "critical": "< 1000 或 > 4500",
+    "warn_raw": "< 800",
+    "warn_lo": -800.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干籽粒产量（kg/亩）",
+    "normal": "100–200",
+    "critical": "< 60",
+    "warn_raw": "< 40",
+    "warn_lo": -40.0,
+    "warn_hi": null
+   }
+  ],
+  "棉花": [
+   {
+    "param": "开花节位（主茎叶数）",
+    "normal": "6–8节",
+    "critical": "< 5节",
+    "warn_raw": "< 4节",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "缩节胺使用量（g/亩）",
+    "normal": "1–3",
+    "critical": "> 6",
+    "warn_raw": "> 9",
+    "warn_lo": null,
+    "warn_hi": 9.0
+   },
+   {
+    "param": "打顶时间（现蕾后天数）",
+    "normal": "50–65 d",
+    "critical": "> 80 d",
+    "warn_raw": "> 90 d",
+    "warn_lo": null,
+    "warn_hi": 90.0
+   },
+   {
+    "param": "皮棉产量（kg/亩）",
+    "normal": "80–120",
+    "critical": "< 60",
+    "warn_raw": "< 40",
+    "warn_lo": -40.0,
+    "warn_hi": null
+   }
+  ],
+  "大豆": [
+   {
+    "param": "根瘤菌着生率（%）",
+    "normal": "60–90",
+    "critical": "< 40",
+    "warn_raw": "< 25",
+    "warn_lo": -25.0,
+    "warn_hi": null
+   },
+   {
+    "param": "磷肥施用量（kg P₂O₅/亩）",
+    "normal": "5–10",
+    "critical": "> 15",
+    "warn_raw": "> 20",
+    "warn_lo": null,
+    "warn_hi": 20.0
+   },
+   {
+    "param": "播种深度（cm）",
+    "normal": "3–5",
+    "critical": "< 2 或 > 7",
+    "warn_raw": "> 9",
+    "warn_lo": null,
+    "warn_hi": 9.0
+   },
+   {
+    "param": "大豆产量（kg/亩）",
+    "normal": "150–220",
+    "critical": "< 100",
+    "warn_raw": "< 70",
+    "warn_lo": -70.0,
+    "warn_hi": null
+   }
+  ],
+  "油菜": [
+   {
+    "param": "越冬期绿叶数（片）",
+    "normal": "7–10",
+    "critical": "< 5",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "移栽密度（株/m²，中等肥力）",
+    "normal": "7–10",
+    "critical": "< 5 或 > 14",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "菜籽产量（kg/亩）",
+    "normal": "150–220",
+    "critical": "< 120",
+    "warn_raw": "< 80",
+    "warn_lo": -80.0,
+    "warn_hi": null
+   }
+  ],
+  "花生": [
+   {
+    "param": "根瘤固氮活性（μmol N/g/h）",
+    "normal": "0.5–2.0",
+    "critical": "< 0.2",
+    "warn_raw": "< 0.1",
+    "warn_lo": -0.1,
+    "warn_hi": null
+   },
+   {
+    "param": "施钙量（kg CaO/亩）",
+    "normal": "15–25",
+    "critical": "< 8",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（穴/亩）",
+    "normal": "8000–11000",
+    "critical": "< 6000 或 > 14000",
+    "warn_raw": "< 5000",
+    "warn_lo": -5000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "荚果产量（kg/亩）",
+    "normal": "300–450",
+    "critical": "< 220",
+    "warn_raw": "< 150",
+    "warn_lo": -150.0,
+    "warn_hi": null
+   }
+  ],
+  "甘蔗": [
+   {
+    "param": "茎伸长速率（cm/d，伸长盛期）",
+    "normal": "3–7",
+    "critical": "< 1.5",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "18–28",
+    "critical": "> 40",
+    "warn_raw": "> 50",
+    "warn_lo": null,
+    "warn_hi": 50.0
+   },
+   {
+    "param": "种茎用量（kg/亩）",
+    "normal": "400–600",
+    "critical": "< 300 或 > 800",
+    "warn_raw": "< 250",
+    "warn_lo": -250.0,
+    "warn_hi": null
+   },
+   {
+    "param": "原料蔗产量（t/亩）",
+    "normal": "4–7",
+    "critical": "< 3",
+    "warn_raw": "< 2",
+    "warn_lo": -2.0,
+    "warn_hi": null
+   }
+  ],
+  "烟草": [
+   {
+    "param": "打顶前有效叶数（片）",
+    "normal": "20–26",
+    "critical": "< 16 或 > 30",
+    "warn_raw": "< 14",
+    "warn_lo": -14.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，总量）",
+    "normal": "5–8",
+    "critical": "> 12",
+    "warn_raw": "> 16",
+    "warn_lo": null,
+    "warn_hi": 16.0
+   },
+   {
+    "param": "打顶时间（现蕾后天数）",
+    "normal": "0–5",
+    "critical": "> 10",
+    "warn_raw": "> 15",
+    "warn_lo": null,
+    "warn_hi": 15.0
+   },
+   {
+    "param": "上等烟比例（%）",
+    "normal": "> 50",
+    "critical": "< 30",
+    "warn_raw": "< 20",
+    "warn_lo": -20.0,
+    "warn_hi": null
+   }
+  ],
+  "向日葵": [
+   {
+    "param": "叶面积指数（花期）",
+    "normal": "3–4.5",
+    "critical": "< 2",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "6–12",
+    "critical": "> 18",
+    "warn_raw": "> 24",
+    "warn_lo": null,
+    "warn_hi": 24.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "2000–3500",
+    "critical": "< 1500 或 > 4500",
+    "warn_raw": "< 1200",
+    "warn_lo": -1200.0,
+    "warn_hi": null
+   },
+   {
+    "param": "籽粒产量（kg/亩）",
+    "normal": "150–280",
+    "critical": "< 100",
+    "warn_raw": "< 70",
+    "warn_lo": -70.0,
+    "warn_hi": null
+   }
+  ],
+  "芝麻": [
+   {
+    "param": "单株蒴果数（个）",
+    "normal": "40–100",
+    "critical": "< 20",
+    "warn_raw": "< 12",
+    "warn_lo": -12.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "4–8",
+    "critical": "> 12",
+    "warn_raw": "> 16",
+    "warn_lo": null,
+    "warn_hi": 16.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "8000–14000",
+    "critical": "< 5000 或 > 18000",
+    "warn_raw": "< 4000",
+    "warn_lo": -4000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "籽粒产量（kg/亩）",
+    "normal": "60–130",
+    "critical": "< 40",
+    "warn_raw": "< 25",
+    "warn_lo": -25.0,
+    "warn_hi": null
+   }
+  ],
+  "胡麻": [
+   {
+    "param": "SPAD值（现蕾期）",
+    "normal": "36–48",
+    "critical": "< 28",
+    "warn_raw": "< 22",
+    "warn_lo": -22.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "4–8",
+    "critical": "> 12",
+    "warn_raw": "> 16",
+    "warn_lo": null,
+    "warn_hi": 16.0
+   },
+   {
+    "param": "播种量（kg/亩）",
+    "normal": "3–5",
+    "critical": "< 2 或 > 7",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "籽粒产量（kg/亩）",
+    "normal": "60–130",
+    "critical": "< 40",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   }
+  ],
+  "蓖麻": [
+   {
+    "param": "SPAD值（盛花期）",
+    "normal": "38–50",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "6–12",
+    "critical": "> 18",
+    "warn_raw": "> 24",
+    "warn_lo": null,
+    "warn_hi": 24.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "1200–2200",
+    "critical": "< 800 或 > 3000",
+    "warn_raw": "< 600",
+    "warn_lo": -600.0,
+    "warn_hi": null
+   },
+   {
+    "param": "籽粒产量（kg/亩）",
+    "normal": "100–200",
+    "critical": "< 60",
+    "warn_raw": "< 40",
+    "warn_lo": -40.0,
+    "warn_hi": null
+   }
+  ],
+  "红花": [
+   {
+    "param": "单株花球数（个）",
+    "normal": "10–30",
+    "critical": "< 5",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "5–10",
+    "critical": "> 15",
+    "warn_raw": "> 20",
+    "warn_lo": null,
+    "warn_hi": 20.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "6000–10000",
+    "critical": "< 4000 或 > 14000",
+    "warn_raw": "< 3000",
+    "warn_lo": -3000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "花丝产量（kg/亩）",
+    "normal": "8–20",
+    "critical": "< 5",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   }
+  ],
+  "紫苏": [
+   {
+    "param": "SPAD值",
+    "normal": "36–48",
+    "critical": "< 28",
+    "warn_raw": "< 22",
+    "warn_lo": -22.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "3000–6000",
+    "critical": "< 2000 或 > 8000",
+    "warn_raw": "< 1500",
+    "warn_lo": -1500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "籽粒产量（kg/亩）",
+    "normal": "60–120",
+    "critical": "< 40",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   }
+  ],
+  "油棕": [
+   {
+    "param": "叶片数（片/株，成龄树）",
+    "normal": "35–50",
+    "critical": "< 28",
+    "warn_raw": "< 22",
+    "warn_lo": -22.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施钾量（kg K₂O/亩/年）",
+    "normal": "5–12",
+    "critical": "< 3",
+    "warn_raw": "< 2",
+    "warn_lo": -2.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "8–10",
+    "critical": "< 6 或 > 12",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "出油率（%，鲜果串）",
+    "normal": "20–25",
+    "critical": "< 16",
+    "warn_raw": "< 13",
+    "warn_lo": -13.0,
+    "warn_hi": null
+   }
+  ],
+  "椰子": [
+   {
+    "param": "年产叶片数（片/株）",
+    "normal": "10–14",
+    "critical": "< 7",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施钾量（kg K₂O/株/年）",
+    "normal": "1.0–2.5",
+    "critical": "< 0.5",
+    "warn_raw": "< 0.3",
+    "warn_lo": -0.3,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "7–10",
+    "critical": "< 5 或 > 12",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干椰肉产量（kg/亩/年）",
+    "normal": "150–350",
+    "critical": "< 90",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   }
+  ],
+  "甜菜": [
+   {
+    "param": "叶面积指数（块根增长期）",
+    "normal": "3–5",
+    "critical": "< 2",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "4500–6500",
+    "critical": "< 3500 或 > 8000",
+    "warn_raw": "< 3000",
+    "warn_lo": -3000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "块根产量（t/亩）",
+    "normal": "3–5",
+    "critical": "< 2",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   }
+  ],
+  "甜叶菊": [
+   {
+    "param": "干叶中甜菊苷含量（%）",
+    "normal": "8–14",
+    "critical": "< 5",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "8000–12000",
+    "critical": "< 5000 或 > 16000",
+    "warn_raw": "< 4000",
+    "warn_lo": -4000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干叶产量（kg/亩）",
+    "normal": "250–450",
+    "critical": "< 150",
+    "warn_raw": "< 100",
+    "warn_lo": -100.0,
+    "warn_hi": null
+   }
+  ],
+  "纤维亚麻": [
+   {
+    "param": "工艺长度（cm）",
+    "normal": "60–90",
+    "critical": "< 45",
+    "warn_raw": "< 35",
+    "warn_lo": -35.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "3–6",
+    "critical": "> 9",
+    "warn_raw": "> 12",
+    "warn_lo": null,
+    "warn_hi": 12.0
+   },
+   {
+    "param": "播种量（kg/亩）",
+    "normal": "8–12",
+    "critical": "< 5 或 > 16",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "原茎产量（kg/亩）",
+    "normal": "350–600",
+    "critical": "< 250",
+    "warn_raw": "< 170",
+    "warn_lo": -170.0,
+    "warn_hi": null
+   }
+  ],
+  "苎麻": [
+   {
+    "param": "株高（cm，工艺成熟期）",
+    "normal": "120–180",
+    "critical": "< 90",
+    "warn_raw": "< 70",
+    "warn_lo": -70.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "20–35",
+    "critical": "> 45",
+    "warn_raw": "> 55",
+    "warn_lo": null,
+    "warn_hi": 55.0
+   },
+   {
+    "param": "种植密度（蔸/亩）",
+    "normal": "1000–1800",
+    "critical": "< 700 或 > 2400",
+    "warn_raw": "< 500",
+    "warn_lo": -500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "精干麻产量（kg/亩/年）",
+    "normal": "100–180",
+    "critical": "< 60",
+    "warn_raw": "< 40",
+    "warn_lo": -40.0,
+    "warn_hi": null
+   }
+  ],
+  "黄麻": [
+   {
+    "param": "株高（cm，收获期）",
+    "normal": "250–380",
+    "critical": "< 180",
+    "warn_raw": "< 140",
+    "warn_lo": -140.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "40000–80000",
+    "critical": "< 25000 或 > 100000",
+    "warn_raw": "< 20000",
+    "warn_lo": -20000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "精洗麻产量（kg/亩）",
+    "normal": "200–350",
+    "critical": "< 130",
+    "warn_raw": "< 90",
+    "warn_lo": -90.0,
+    "warn_hi": null
+   }
+  ],
+  "红麻": [
+   {
+    "param": "株高（cm，收获期）",
+    "normal": "300–450",
+    "critical": "< 220",
+    "warn_raw": "< 170",
+    "warn_lo": -170.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "8000–14000",
+    "critical": "< 5000 或 > 18000",
+    "warn_raw": "< 4000",
+    "warn_lo": -4000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "精洗麻产量（kg/亩）",
+    "normal": "250–400",
+    "critical": "< 160",
+    "warn_raw": "< 110",
+    "warn_lo": -110.0,
+    "warn_hi": null
+   }
+  ],
+  "工业大麻": [
+   {
+    "param": "茎出麻率（%）",
+    "normal": "18–28",
+    "critical": "< 12",
+    "warn_raw": "< 9",
+    "warn_lo": -9.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "15000–30000",
+    "critical": "< 10000 或 > 40000",
+    "warn_raw": "< 8000",
+    "warn_lo": -8000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "原茎产量（kg/亩）",
+    "normal": "500–900",
+    "critical": "< 350",
+    "warn_raw": "< 250",
+    "warn_lo": -250.0,
+    "warn_hi": null
+   }
+  ],
+  "剑麻": [
+   {
+    "param": "可割叶片数（片/株）",
+    "normal": "60–100",
+    "critical": "< 40",
+    "warn_raw": "< 30",
+    "warn_lo": -30.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施钾量（kg K₂O/亩/年）",
+    "normal": "8–15",
+    "critical": "< 5",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "450–650",
+    "critical": "< 350 或 > 800",
+    "warn_raw": "< 300",
+    "warn_lo": -300.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干纤维产量（kg/亩/年）",
+    "normal": "150–300",
+    "critical": "< 90",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   }
+  ],
+  "海岛棉": [
+   {
+    "param": "开花节位（主茎叶数）",
+    "normal": "6–9节",
+    "critical": "< 5节",
+    "warn_raw": "< 4节",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "缩节胺使用量（g/亩）",
+    "normal": "1–3",
+    "critical": "> 6",
+    "warn_raw": "> 9",
+    "warn_lo": null,
+    "warn_hi": 9.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "8000–12000",
+    "critical": "< 6000 或 > 15000",
+    "warn_raw": "< 5000",
+    "warn_lo": -5000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "皮棉产量（kg/亩）",
+    "normal": "80–130",
+    "critical": "< 55",
+    "warn_raw": "< 40",
+    "warn_lo": -40.0,
+    "warn_hi": null
+   }
+  ],
+  "罗布麻": [
+   {
+    "param": "SPAD值",
+    "normal": "36–48",
+    "critical": "< 28",
+    "warn_raw": "< 22",
+    "warn_lo": -22.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "4–8",
+    "critical": "> 12",
+    "warn_raw": "> 16",
+    "warn_lo": null,
+    "warn_hi": 16.0
+   },
+   {
+    "param": "土壤含盐量（%）",
+    "normal": "< 0.5",
+    "critical": "> 0.8",
+    "warn_raw": "> 1.2",
+    "warn_lo": null,
+    "warn_hi": 1.2
+   },
+   {
+    "param": "干叶产量（kg/亩）",
+    "normal": "120–250",
+    "critical": "< 70",
+    "warn_raw": "< 50",
+    "warn_lo": -50.0,
+    "warn_hi": null
+   }
+  ],
+  "茶树": [
+   {
+    "param": "百芽重（g，春茶一芽二叶）",
+    "normal": "20–45",
+    "critical": "< 12",
+    "warn_raw": "< 9",
+    "warn_lo": -9.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "20–35",
+    "critical": "> 45",
+    "warn_raw": "> 55",
+    "warn_lo": null,
+    "warn_hi": 55.0
+   },
+   {
+    "param": "种植密度（丛/亩）",
+    "normal": "2000–3500",
+    "critical": "< 1500 或 > 4500",
+    "warn_raw": "< 1200",
+    "warn_lo": -1200.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干茶产量（kg/亩）",
+    "normal": "80–200",
+    "critical": "< 50",
+    "warn_raw": "< 30",
+    "warn_lo": -30.0,
+    "warn_hi": null
+   }
+  ],
+  "阿拉比卡咖啡": [
+   {
+    "param": "SPAD值",
+    "normal": "42–55",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "12–22",
+    "critical": "> 30",
+    "warn_raw": "> 38",
+    "warn_lo": null,
+    "warn_hi": 38.0
+   },
+   {
+    "param": "遮荫度（%）",
+    "normal": "30–50",
+    "critical": "< 15 或 > 70",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "商品豆产量（kg/亩）",
+    "normal": "50–120",
+    "critical": "< 30",
+    "warn_raw": "< 20",
+    "warn_lo": -20.0,
+    "warn_hi": null
+   }
+  ],
+  "罗布斯塔咖啡": [
+   {
+    "param": "SPAD值",
+    "normal": "42–55",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "15–25",
+    "critical": "> 35",
+    "warn_raw": "> 45",
+    "warn_lo": null,
+    "warn_hi": 45.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "180–300",
+    "critical": "< 130 或 > 420",
+    "warn_raw": "< 110",
+    "warn_lo": -110.0,
+    "warn_hi": null
+   },
+   {
+    "param": "商品豆产量（kg/亩）",
+    "normal": "100–220",
+    "critical": "< 60",
+    "warn_raw": "< 40",
+    "warn_lo": -40.0,
+    "warn_hi": null
+   }
+  ],
+  "可可": [
+   {
+    "param": "SPAD值",
+    "normal": "40–52",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "8–15",
+    "critical": "> 22",
+    "warn_raw": "> 28",
+    "warn_lo": null,
+    "warn_hi": 28.0
+   },
+   {
+    "param": "遮荫度（%）",
+    "normal": "25–50",
+    "critical": "< 10 或 > 70",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干豆产量（kg/亩）",
+    "normal": "40–100",
+    "critical": "< 25",
+    "warn_raw": "< 15",
+    "warn_lo": -15.0,
+    "warn_hi": null
+   }
+  ],
+  "啤酒花": [
+   {
+    "param": "花球α-酸含量（%）",
+    "normal": "5–12",
+    "critical": "< 3",
+    "warn_raw": "< 2",
+    "warn_lo": -2.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "12–20",
+    "critical": "> 28",
+    "warn_raw": "> 36",
+    "warn_lo": null,
+    "warn_hi": 36.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "250–350",
+    "critical": "< 180 或 > 450",
+    "warn_raw": "< 150",
+    "warn_lo": -150.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干花产量（kg/亩）",
+    "normal": "100–180",
+    "critical": "< 60",
+    "warn_raw": "< 40",
+    "warn_lo": -40.0,
+    "warn_hi": null
+   }
+  ],
+  "胡椒": [
+   {
+    "param": "SPAD值",
+    "normal": "40–52",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "20–35",
+    "critical": "> 45",
+    "warn_raw": "> 55",
+    "warn_lo": null,
+    "warn_hi": 55.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "200–300",
+    "critical": "< 150 或 > 380",
+    "warn_raw": "< 120",
+    "warn_lo": -120.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干胡椒产量（kg/亩）",
+    "normal": "80–200",
+    "critical": "< 50",
+    "warn_raw": "< 30",
+    "warn_lo": -30.0,
+    "warn_hi": null
+   }
+  ],
+  "香草兰": [
+   {
+    "param": "SPAD值",
+    "normal": "34–46",
+    "critical": "< 27",
+    "warn_raw": "< 21",
+    "warn_lo": -21.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "6–12",
+    "critical": "> 18",
+    "warn_raw": "> 24",
+    "warn_lo": null,
+    "warn_hi": 24.0
+   },
+   {
+    "param": "遮荫度（%）",
+    "normal": "40–60",
+    "critical": "< 20 或 > 75",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜荚产量（kg/亩）",
+    "normal": "150–350",
+    "critical": "< 90",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   }
+  ],
+  "薄荷": [
+   {
+    "param": "鲜草含油率（%）",
+    "normal": "0.4–0.9",
+    "critical": "< 0.25",
+    "warn_raw": "< 0.15",
+    "warn_lo": -0.15,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "20–35",
+    "critical": "> 45",
+    "warn_raw": "> 55",
+    "warn_lo": null,
+    "warn_hi": 55.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "4000–7000",
+    "critical": "< 2500 或 > 9000",
+    "warn_raw": "< 2000",
+    "warn_lo": -2000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "薄荷油产量（kg/亩/年）",
+    "normal": "4–8",
+    "critical": "< 2.5",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   }
+  ],
+  "香茅": [
+   {
+    "param": "叶片含油率（%）",
+    "normal": "0.5–1.0",
+    "critical": "< 0.3",
+    "warn_raw": "< 0.2",
+    "warn_lo": -0.2,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "15–25",
+    "critical": "> 35",
+    "warn_raw": "> 45",
+    "warn_lo": null,
+    "warn_hi": 45.0
+   },
+   {
+    "param": "种植密度（丛/亩）",
+    "normal": "2500–4000",
+    "critical": "< 1800 或 > 5000",
+    "warn_raw": "< 1500",
+    "warn_lo": -1500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "精油产量（kg/亩/年）",
+    "normal": "3–7",
+    "critical": "< 2",
+    "warn_raw": "< 1.2",
+    "warn_lo": -1.2,
+    "warn_hi": null
+   }
+  ],
+  "薰衣草": [
+   {
+    "param": "花穗含油率（%）",
+    "normal": "0.8–1.5",
+    "critical": "< 0.5",
+    "warn_raw": "< 0.3",
+    "warn_lo": -0.3,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "8–15",
+    "critical": "> 22",
+    "warn_raw": "> 28",
+    "warn_lo": null,
+    "warn_hi": 28.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "1500–2500",
+    "critical": "< 1000 或 > 3200",
+    "warn_raw": "< 800",
+    "warn_lo": -800.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干花产量（kg/亩）",
+    "normal": "40–100",
+    "critical": "< 25",
+    "warn_raw": "< 15",
+    "warn_lo": -15.0,
+    "warn_hi": null
+   }
+  ],
+  "槟榔": [
+   {
+    "param": "SPAD值",
+    "normal": "40–52",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/株/年）",
+    "normal": "0.3–0.6",
+    "critical": "> 0.9",
+    "warn_raw": "> 1.2",
+    "warn_lo": null,
+    "warn_hi": 1.2
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "130–170",
+    "critical": "< 100 或 > 220",
+    "warn_raw": "< 80",
+    "warn_lo": -80.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干果产量（kg/亩/年）",
+    "normal": "150–350",
+    "critical": "< 90",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   }
+  ],
+  "席草": [
+   {
+    "param": "草茎长度（cm）",
+    "normal": "110–150",
+    "critical": "< 80",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "水层深度（cm）",
+    "normal": "2–5",
+    "critical": "> 10",
+    "warn_raw": "> 15",
+    "warn_lo": null,
+    "warn_hi": 15.0
+   },
+   {
+    "param": "干草产量（kg/亩）",
+    "normal": "300–500",
+    "critical": "< 200",
+    "warn_raw": "< 140",
+    "warn_lo": -140.0,
+    "warn_hi": null
+   }
+  ],
+  "芒草": [
+   {
+    "param": "株高（cm，成熟期）",
+    "normal": "250–400",
+    "critical": "< 180",
+    "warn_raw": "< 140",
+    "warn_lo": -140.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "0–6",
+    "critical": "> 12",
+    "warn_raw": "> 18",
+    "warn_lo": null,
+    "warn_hi": 18.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "1000–2000",
+    "critical": "< 700 或 > 2600",
+    "warn_raw": "< 500",
+    "warn_lo": -500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干物质产量（t/亩/年）",
+    "normal": "1.3–2.7",
+    "critical": "< 0.8",
+    "warn_raw": "< 0.5",
+    "warn_lo": -0.5,
+    "warn_hi": null
+   }
+  ],
+  "柳枝稷": [
+   {
+    "param": "株高（cm，成熟期）",
+    "normal": "150–250",
+    "critical": "< 100",
+    "warn_raw": "< 80",
+    "warn_lo": -80.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "0–6",
+    "critical": "> 12",
+    "warn_raw": "> 18",
+    "warn_lo": null,
+    "warn_hi": 18.0
+   },
+   {
+    "param": "播种量（kg/亩）",
+    "normal": "0.4–0.8",
+    "critical": "< 0.25 或 > 1.2",
+    "warn_raw": "< 0.15",
+    "warn_lo": -0.15,
+    "warn_hi": null
+   },
+   {
+    "param": "干物质产量（t/亩/年）",
+    "normal": "0.7–1.7",
+    "critical": "< 0.4",
+    "warn_raw": "< 0.25",
+    "warn_lo": -0.25,
+    "warn_hi": null
+   }
+  ],
+  "巨菌草": [
+   {
+    "param": "株高（cm，刈割期）",
+    "normal": "300–450",
+    "critical": "< 200",
+    "warn_raw": "< 150",
+    "warn_lo": -150.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "20–35",
+    "critical": "> 45",
+    "warn_raw": "> 55",
+    "warn_lo": null,
+    "warn_hi": 55.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "800–1500",
+    "critical": "< 500 或 > 2000",
+    "warn_raw": "< 400",
+    "warn_lo": -400.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜草产量（t/亩/年）",
+    "normal": "15–30",
+    "critical": "< 8",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   }
+  ],
+  "番茄": [
+   {
+    "param": "生长点日生长速率（cm/d）",
+    "normal": "1.5–3.0",
+    "critical": "< 0.8",
+    "warn_raw": "< 0.5",
+    "warn_lo": -0.5,
+    "warn_hi": null
+   },
+   {
+    "param": "营养液 pH",
+    "normal": "5.8–6.5",
+    "critical": "< 5.0 或 > 7.5",
+    "warn_raw": "> 8.0",
+    "warn_lo": null,
+    "warn_hi": 8.0
+   },
+   {
+    "param": "棚内 CO₂ 浓度（ppm）",
+    "normal": "600–1200",
+    "critical": "< 400",
+    "warn_raw": "< 300",
+    "warn_lo": -300.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/m²）",
+    "normal": "15–25",
+    "critical": "< 10",
+    "warn_raw": "< 7",
+    "warn_lo": -7.0,
+    "warn_hi": null
+   }
+  ],
+  "黄瓜": [
+   {
+    "param": "节间长度（cm，正常水平）",
+    "normal": "8–14",
+    "critical": "< 5 或 > 20",
+    "warn_raw": "> 25（徒长）",
+    "warn_lo": null,
+    "warn_hi": 25.0
+   },
+   {
+    "param": "营养液 EC（mS/cm）",
+    "normal": "1.5–2.5",
+    "critical": "< 0.8 或 > 4.0",
+    "warn_raw": "> 5.0",
+    "warn_lo": null,
+    "warn_hi": 5.0
+   },
+   {
+    "param": "棚内相对湿度（%）",
+    "normal": "60–80",
+    "critical": "> 90（持续）",
+    "warn_raw": "> 95 连续 2 h",
+    "warn_lo": null,
+    "warn_hi": 95.0
+   },
+   {
+    "param": "产量（kg/m²）",
+    "normal": "20–35",
+    "critical": "< 15",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   }
+  ],
+  "辣椒": [
+   {
+    "param": "施氮量（kg/亩，总量）",
+    "normal": "20–30",
+    "critical": "> 40",
+    "warn_raw": "> 50",
+    "warn_lo": null,
+    "warn_hi": 50.0
+   },
+   {
+    "param": "昼夜温差（℃，果实膨大期）",
+    "normal": "8–15",
+    "critical": "< 4",
+    "warn_raw": "< 2",
+    "warn_lo": -2.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩，鲜辣椒）",
+    "normal": "1500–2500",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "大白菜": [
+   {
+    "param": "结球紧实度（0–1）",
+    "normal": "0.70–0.90",
+    "critical": "< 0.55",
+    "warn_raw": "< 0.45",
+    "warn_lo": -0.45,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "12–20",
+    "critical": "> 28",
+    "warn_raw": "> 35",
+    "warn_lo": null,
+    "warn_hi": 35.0
+   },
+   {
+    "param": "定植时叶龄（片）",
+    "normal": "5–7",
+    "critical": "< 4 或 > 9",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "3000–5000",
+    "critical": "< 2000",
+    "warn_raw": "< 1400",
+    "warn_lo": -1400.0,
+    "warn_hi": null
+   }
+  ],
+  "菠菜": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "45–60",
+    "critical": "< 35",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 28",
+    "warn_lo": null,
+    "warn_hi": 28.0
+   },
+   {
+    "param": "播种量（kg/亩）",
+    "normal": "2–4",
+    "critical": "< 1.5 或 > 6",
+    "warn_raw": "< 1.2",
+    "warn_lo": -1.2,
+    "warn_hi": null
+   }
+  ],
+  "茄子": [
+   {
+    "param": "叶面积指数（盛果期）",
+    "normal": "3.5–5",
+    "critical": "< 2.5",
+    "warn_raw": "< 1.8",
+    "warn_lo": -1.8,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，全生育期）",
+    "normal": "20–35",
+    "critical": "> 45",
+    "warn_raw": "> 55",
+    "warn_lo": null,
+    "warn_hi": 55.0
+   },
+   {
+    "param": "定植密度（株/亩）",
+    "normal": "1800–2600",
+    "critical": "< 1400 或 > 3200",
+    "warn_raw": "< 1200",
+    "warn_lo": -1200.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "4000–7000",
+    "critical": "< 2800",
+    "warn_raw": "< 2000",
+    "warn_lo": -2000.0,
+    "warn_hi": null
+   }
+  ],
+  "甜椒": [
+   {
+    "param": "SPAD值（功能叶）",
+    "normal": "42–55",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "18–30",
+    "critical": "> 40",
+    "warn_raw": "> 50",
+    "warn_lo": null,
+    "warn_hi": 50.0
+   },
+   {
+    "param": "定植密度（株/亩）",
+    "normal": "2200–3200",
+    "critical": "< 1600 或 > 4000",
+    "warn_raw": "< 1300",
+    "warn_lo": -1300.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "3000–5500",
+    "critical": "< 2000",
+    "warn_raw": "< 1400",
+    "warn_lo": -1400.0,
+    "warn_hi": null
+   }
+  ],
+  "西瓜": [
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "10–16",
+    "critical": "> 22",
+    "warn_raw": "> 28",
+    "warn_lo": null,
+    "warn_hi": 28.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "500–900",
+    "critical": "< 350 或 > 1200",
+    "warn_raw": "< 300",
+    "warn_lo": -300.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "2500–4500",
+    "critical": "< 1800",
+    "warn_raw": "< 1200",
+    "warn_lo": -1200.0,
+    "warn_hi": null
+   }
+  ],
+  "甜瓜": [
+   {
+    "param": "果实中心可溶性固形物（%）",
+    "normal": "12–16",
+    "critical": "< 9",
+    "warn_raw": "< 7",
+    "warn_lo": -7.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "10–16",
+    "critical": "> 22",
+    "warn_raw": "> 28",
+    "warn_lo": null,
+    "warn_hi": 28.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "1000–2000",
+    "critical": "< 700 或 > 2600",
+    "warn_raw": "< 500",
+    "warn_lo": -500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "2000–3500",
+    "critical": "< 1400",
+    "warn_raw": "< 1000",
+    "warn_lo": -1000.0,
+    "warn_hi": null
+   }
+  ],
+  "南瓜": [
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "10–16",
+    "critical": "> 22",
+    "warn_raw": "> 28",
+    "warn_lo": null,
+    "warn_hi": 28.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "600–1200",
+    "critical": "< 400 或 > 1600",
+    "warn_raw": "< 300",
+    "warn_lo": -300.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "2500–4500",
+    "critical": "< 1800",
+    "warn_raw": "< 1200",
+    "warn_lo": -1200.0,
+    "warn_hi": null
+   }
+  ],
+  "西葫芦": [
+   {
+    "param": "叶面积指数（盛瓜期）",
+    "normal": "3–4.5",
+    "critical": "< 2",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "18–30",
+    "critical": "> 40",
+    "warn_raw": "> 50",
+    "warn_lo": null,
+    "warn_hi": 50.0
+   },
+   {
+    "param": "定植密度（株/亩）",
+    "normal": "1500–2200",
+    "critical": "< 1100 或 > 2800",
+    "warn_raw": "< 900",
+    "warn_lo": -900.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "4000–7000",
+    "critical": "< 2800",
+    "warn_raw": "< 2000",
+    "warn_lo": -2000.0,
+    "warn_hi": null
+   }
+  ],
+  "冬瓜": [
+   {
+    "param": "SPAD值",
+    "normal": "40–52",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "14–24",
+    "critical": "> 32",
+    "warn_raw": "> 40",
+    "warn_lo": null,
+    "warn_hi": 40.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "500–900",
+    "critical": "< 350 或 > 1200",
+    "warn_raw": "< 300",
+    "warn_lo": -300.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "4000–7000",
+    "critical": "< 2800",
+    "warn_raw": "< 2000",
+    "warn_lo": -2000.0,
+    "warn_hi": null
+   }
+  ],
+  "丝瓜": [
+   {
+    "param": "SPAD值",
+    "normal": "40–52",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "14–24",
+    "critical": "> 32",
+    "warn_raw": "> 40",
+    "warn_lo": null,
+    "warn_hi": 40.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "800–1400",
+    "critical": "< 550 或 > 1800",
+    "warn_raw": "< 450",
+    "warn_lo": -450.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "3000–5500",
+    "critical": "< 2000",
+    "warn_raw": "< 1400",
+    "warn_lo": -1400.0,
+    "warn_hi": null
+   }
+  ],
+  "苦瓜": [
+   {
+    "param": "SPAD值",
+    "normal": "40–52",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "14–24",
+    "critical": "> 32",
+    "warn_raw": "> 40",
+    "warn_lo": null,
+    "warn_hi": 40.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "1000–1600",
+    "critical": "< 700 或 > 2000",
+    "warn_raw": "< 550",
+    "warn_lo": -550.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "2500–4500",
+    "critical": "< 1800",
+    "warn_raw": "< 1200",
+    "warn_lo": -1200.0,
+    "warn_hi": null
+   }
+  ],
+  "瓠瓜": [
+   {
+    "param": "SPAD值",
+    "normal": "40–52",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "12–22",
+    "critical": "> 30",
+    "warn_raw": "> 38",
+    "warn_lo": null,
+    "warn_hi": 38.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "600–1000",
+    "critical": "< 400 或 > 1400",
+    "warn_raw": "< 300",
+    "warn_lo": -300.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "3000–5500",
+    "critical": "< 2000",
+    "warn_raw": "< 1400",
+    "warn_lo": -1400.0,
+    "warn_hi": null
+   }
+  ],
+  "佛手瓜": [
+   {
+    "param": "SPAD值",
+    "normal": "40–52",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "12–22",
+    "critical": "> 30",
+    "warn_raw": "> 38",
+    "warn_lo": null,
+    "warn_hi": 38.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "50–80",
+    "critical": "< 35 或 > 110",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "3000–6000",
+    "critical": "< 2000",
+    "warn_raw": "< 1400",
+    "warn_lo": -1400.0,
+    "warn_hi": null
+   }
+  ],
+  "甘蓝": [
+   {
+    "param": "叶球紧实度（0–1）",
+    "normal": "0.6–0.9",
+    "critical": "< 0.4",
+    "warn_raw": "< 0.3",
+    "warn_lo": -0.3,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "12–22",
+    "critical": "> 30",
+    "warn_raw": "> 38",
+    "warn_lo": null,
+    "warn_hi": 38.0
+   },
+   {
+    "param": "定植密度（株/亩）",
+    "normal": "2200–3500",
+    "critical": "< 1600 或 > 4500",
+    "warn_raw": "< 1300",
+    "warn_lo": -1300.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "3000–5500",
+    "critical": "< 2000",
+    "warn_raw": "< 1400",
+    "warn_lo": -1400.0,
+    "warn_hi": null
+   }
+  ],
+  "花椰菜": [
+   {
+    "param": "花球紧实度（0–1）",
+    "normal": "0.6–0.9",
+    "critical": "< 0.4",
+    "warn_raw": "< 0.3",
+    "warn_lo": -0.3,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "14–24",
+    "critical": "> 32",
+    "warn_raw": "> 40",
+    "warn_lo": null,
+    "warn_hi": 40.0
+   },
+   {
+    "param": "定植密度（株/亩）",
+    "normal": "2000–2800",
+    "critical": "< 1500 或 > 3500",
+    "warn_raw": "< 1200",
+    "warn_lo": -1200.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1800–3000",
+    "critical": "< 1200",
+    "warn_raw": "< 800",
+    "warn_lo": -800.0,
+    "warn_hi": null
+   }
+  ],
+  "西兰花": [
+   {
+    "param": "花球直径（cm）",
+    "normal": "12–18",
+    "critical": "< 8",
+    "warn_raw": "< 6",
+    "warn_lo": -6.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "14–24",
+    "critical": "> 32",
+    "warn_raw": "> 40",
+    "warn_lo": null,
+    "warn_hi": 40.0
+   },
+   {
+    "param": "定植密度（株/亩）",
+    "normal": "2200–3000",
+    "critical": "< 1600 或 > 3800",
+    "warn_raw": "< 1300",
+    "warn_lo": -1300.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1000–1800",
+    "critical": "< 700",
+    "warn_raw": "< 500",
+    "warn_lo": -500.0,
+    "warn_hi": null
+   }
+  ],
+  "小白菜": [
+   {
+    "param": "SPAD值",
+    "normal": "38–52",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–15",
+    "critical": "> 22",
+    "warn_raw": "> 28",
+    "warn_lo": null,
+    "warn_hi": 28.0
+   },
+   {
+    "param": "播种量（kg/亩）",
+    "normal": "0.4–0.8",
+    "critical": "< 0.25 或 > 1.2",
+    "warn_raw": "< 0.2",
+    "warn_lo": -0.2,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "2000–3500",
+    "critical": "< 1400",
+    "warn_raw": "< 1000",
+    "warn_lo": -1000.0,
+    "warn_hi": null
+   }
+  ],
+  "芥菜": [
+   {
+    "param": "SPAD值",
+    "normal": "38–52",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "12–22",
+    "critical": "> 30",
+    "warn_raw": "> 38",
+    "warn_lo": null,
+    "warn_hi": 38.0
+   },
+   {
+    "param": "定植密度（株/亩）",
+    "normal": "3500–5500",
+    "critical": "< 2500 或 > 7000",
+    "warn_raw": "< 2000",
+    "warn_lo": -2000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "3000–5000",
+    "critical": "< 2000",
+    "warn_raw": "< 1400",
+    "warn_lo": -1400.0,
+    "warn_hi": null
+   }
+  ],
+  "榨菜": [
+   {
+    "param": "瘤状茎横径（cm）",
+    "normal": "8–12",
+    "critical": "< 5",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "15–25",
+    "critical": "> 35",
+    "warn_raw": "> 45",
+    "warn_lo": null,
+    "warn_hi": 45.0
+   },
+   {
+    "param": "定植密度（株/亩）",
+    "normal": "5000–7000",
+    "critical": "< 3500 或 > 9000",
+    "warn_raw": "< 3000",
+    "warn_lo": -3000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "青菜头产量（kg/亩）",
+    "normal": "2500–4000",
+    "critical": "< 1800",
+    "warn_raw": "< 1200",
+    "warn_lo": -1200.0,
+    "warn_hi": null
+   }
+  ],
+  "萝卜": [
+   {
+    "param": "肉质根膨大速率（g/株/d）",
+    "normal": "15–40",
+    "critical": "< 8",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施钾量（kg K₂O/亩）",
+    "normal": "8–15",
+    "critical": "< 5",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "株距（cm）",
+    "normal": "15–25",
+    "critical": "< 10 或 > 35",
+    "warn_raw": "< 8",
+    "warn_lo": -8.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "3500–6000",
+    "critical": "< 2400",
+    "warn_raw": "< 1700",
+    "warn_lo": -1700.0,
+    "warn_hi": null
+   }
+  ],
+  "胡萝卜": [
+   {
+    "param": "肉质根β-胡萝卜素含量（mg/100g）",
+    "normal": "6–12",
+    "critical": "< 3.5",
+    "warn_raw": "< 2.5",
+    "warn_lo": -2.5,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "播种密度（株/亩）",
+    "normal": "30000–45000",
+    "critical": "< 20000 或 > 55000",
+    "warn_raw": "< 15000",
+    "warn_lo": -15000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "3000–5500",
+    "critical": "< 2000",
+    "warn_raw": "< 1400",
+    "warn_lo": -1400.0,
+    "warn_hi": null
+   }
+  ],
+  "芜菁": [
+   {
+    "param": "肉质根横径（cm）",
+    "normal": "8–12",
+    "critical": "< 5",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "株距（cm）",
+    "normal": "15–25",
+    "critical": "< 10 或 > 35",
+    "warn_raw": "< 8",
+    "warn_lo": -8.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "2500–4500",
+    "critical": "< 1800",
+    "warn_raw": "< 1200",
+    "warn_lo": -1200.0,
+    "warn_hi": null
+   }
+  ],
+  "芥蓝": [
+   {
+    "param": "菜薹粗度（cm）",
+    "normal": "1.2–2.0",
+    "critical": "< 0.8",
+    "warn_raw": "< 0.6",
+    "warn_lo": -0.6,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "定植密度（株/亩）",
+    "normal": "10000–16000",
+    "critical": "< 7000 或 > 20000",
+    "warn_raw": "< 5500",
+    "warn_lo": -5500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1200–2200",
+    "critical": "< 800",
+    "warn_raw": "< 550",
+    "warn_lo": -550.0,
+    "warn_hi": null
+   }
+  ],
+  "菜心": [
+   {
+    "param": "叶片硝酸盐含量（mg/kg 鲜重）",
+    "normal": "< 2000",
+    "critical": "> 3000",
+    "warn_raw": "> 4000",
+    "warn_lo": null,
+    "warn_hi": 4000.0
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "播种量（kg/亩）",
+    "normal": "0.3–0.6",
+    "critical": "< 0.2 或 > 1.0",
+    "warn_raw": "< 0.15",
+    "warn_lo": -0.15,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1200–2200",
+    "critical": "< 800",
+    "warn_raw": "< 550",
+    "warn_lo": -550.0,
+    "warn_hi": null
+   }
+  ],
+  "苤蓝": [
+   {
+    "param": "球茎横径（cm）",
+    "normal": "8–12",
+    "critical": "< 5",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "定植密度（株/亩）",
+    "normal": "4500–6500",
+    "critical": "< 3200 或 > 8000",
+    "warn_raw": "< 2600",
+    "warn_lo": -2600.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "2500–4500",
+    "critical": "< 1800",
+    "warn_raw": "< 1200",
+    "warn_lo": -1200.0,
+    "warn_hi": null
+   }
+  ],
+  "生菜": [
+   {
+    "param": "叶片硝酸盐含量（mg/kg 鲜重）",
+    "normal": "< 2500",
+    "critical": "> 3500",
+    "warn_raw": "> 4500",
+    "warn_lo": null,
+    "warn_hi": 4500.0
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "定植密度（株/亩）",
+    "normal": "6000–9000",
+    "critical": "< 4500 或 > 11000",
+    "warn_raw": "< 3800",
+    "warn_lo": -3800.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "2000–3500",
+    "critical": "< 1400",
+    "warn_raw": "< 1000",
+    "warn_lo": -1000.0,
+    "warn_hi": null
+   }
+  ],
+  "莴笋": [
+   {
+    "param": "茎粗（cm，收获期）",
+    "normal": "3.5–5.5",
+    "critical": "< 2.5",
+    "warn_raw": "< 2",
+    "warn_lo": -2.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "10–16",
+    "critical": "> 24",
+    "warn_raw": "> 30",
+    "warn_lo": null,
+    "warn_hi": 30.0
+   },
+   {
+    "param": "定植密度（株/亩）",
+    "normal": "4500–6500",
+    "critical": "< 3200 或 > 8000",
+    "warn_raw": "< 2600",
+    "warn_lo": -2600.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "2500–4000",
+    "critical": "< 1800",
+    "warn_raw": "< 1200",
+    "warn_lo": -1200.0,
+    "warn_hi": null
+   }
+  ],
+  "芹菜": [
+   {
+    "param": "叶柄纤维含量（%）",
+    "normal": "< 1.0",
+    "critical": "> 1.6",
+    "warn_raw": "> 2.2",
+    "warn_lo": null,
+    "warn_hi": 2.2
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "14–24",
+    "critical": "> 32",
+    "warn_raw": "> 40",
+    "warn_lo": null,
+    "warn_hi": 40.0
+   },
+   {
+    "param": "定植密度（株/亩）",
+    "normal": "12000–20000",
+    "critical": "< 8000 或 > 26000",
+    "warn_raw": "< 6500",
+    "warn_lo": -6500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "4000–7000",
+    "critical": "< 2800",
+    "warn_raw": "< 2000",
+    "warn_lo": -2000.0,
+    "warn_hi": null
+   }
+  ],
+  "茼蒿": [
+   {
+    "param": "SPAD值",
+    "normal": "38–50",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "6–12",
+    "critical": "> 18",
+    "warn_raw": "> 24",
+    "warn_lo": null,
+    "warn_hi": 24.0
+   },
+   {
+    "param": "播种量（kg/亩）",
+    "normal": "1.5–3",
+    "critical": "< 1 或 > 4.5",
+    "warn_raw": "< 0.8",
+    "warn_lo": -0.8,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1200–2200",
+    "critical": "< 800",
+    "warn_raw": "< 550",
+    "warn_lo": -550.0,
+    "warn_hi": null
+   }
+  ],
+  "苋菜": [
+   {
+    "param": "SPAD值",
+    "normal": "38–52",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "播种量（kg/亩）",
+    "normal": "0.5–1.2",
+    "critical": "< 0.3 或 > 2",
+    "warn_raw": "< 0.2",
+    "warn_lo": -0.2,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1500–2800",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "空心菜": [
+   {
+    "param": "SPAD值",
+    "normal": "38–52",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/茬）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "40000–70000",
+    "critical": "< 25000 或 > 90000",
+    "warn_raw": "< 20000",
+    "warn_lo": -20000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩/年）",
+    "normal": "4000–8000",
+    "critical": "< 2800",
+    "warn_raw": "< 2000",
+    "warn_lo": -2000.0,
+    "warn_hi": null
+   }
+  ],
+  "芫荽": [
+   {
+    "param": "SPAD值",
+    "normal": "38–50",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "6–12",
+    "critical": "> 18",
+    "warn_raw": "> 24",
+    "warn_lo": null,
+    "warn_hi": 24.0
+   },
+   {
+    "param": "播种量（kg/亩）",
+    "normal": "3–5",
+    "critical": "< 2 或 > 7",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1000–2000",
+    "critical": "< 700",
+    "warn_raw": "< 500",
+    "warn_lo": -500.0,
+    "warn_hi": null
+   }
+  ],
+  "茴香": [
+   {
+    "param": "SPAD值",
+    "normal": "38–50",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "20000–40000",
+    "critical": "< 12000 或 > 55000",
+    "warn_raw": "< 9000",
+    "warn_lo": -9000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩，菜用）",
+    "normal": "1500–2800",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "落葵": [
+   {
+    "param": "SPAD值",
+    "normal": "38–52",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "3500–5500",
+    "critical": "< 2500 或 > 7000",
+    "warn_raw": "< 2000",
+    "warn_lo": -2000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "2500–4500",
+    "critical": "< 1800",
+    "warn_raw": "< 1200",
+    "warn_lo": -1200.0,
+    "warn_hi": null
+   }
+  ],
+  "菊苣": [
+   {
+    "param": "SPAD值",
+    "normal": "38–50",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "8000–14000",
+    "critical": "< 5500 或 > 18000",
+    "warn_raw": "< 4500",
+    "warn_lo": -4500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "2500–4500",
+    "critical": "< 1800",
+    "warn_raw": "< 1200",
+    "warn_lo": -1200.0,
+    "warn_hi": null
+   }
+  ],
+  "毛豆": [
+   {
+    "param": "单株有效荚数（个）",
+    "normal": "25–50",
+    "critical": "< 12",
+    "warn_raw": "< 8",
+    "warn_lo": -8.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施磷量（kg P₂O₅/亩）",
+    "normal": "3–6",
+    "critical": "< 1.5",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "8000–12000",
+    "critical": "< 5000 或 > 16000",
+    "warn_raw": "< 4000",
+    "warn_lo": -4000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜荚产量（kg/亩）",
+    "normal": "600–1000",
+    "critical": "< 400",
+    "warn_raw": "< 280",
+    "warn_lo": -280.0,
+    "warn_hi": null
+   }
+  ],
+  "豇豆": [
+   {
+    "param": "单株结荚数（个）",
+    "normal": "10–25",
+    "critical": "< 5",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "6–12",
+    "critical": "> 18",
+    "warn_raw": "> 24",
+    "warn_lo": null,
+    "warn_hi": 24.0
+   },
+   {
+    "param": "种植密度（穴/亩）",
+    "normal": "2500–3500",
+    "critical": "< 1800 或 > 4500",
+    "warn_raw": "< 1500",
+    "warn_lo": -1500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜荚产量（kg/亩）",
+    "normal": "1500–2800",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "荷兰豆": [
+   {
+    "param": "SPAD值",
+    "normal": "36–48",
+    "critical": "< 28",
+    "warn_raw": "< 22",
+    "warn_lo": -22.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施磷量（kg P₂O₅/亩）",
+    "normal": "3–6",
+    "critical": "< 1.5",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "8000–14000",
+    "critical": "< 5500 或 > 18000",
+    "warn_raw": "< 4500",
+    "warn_lo": -4500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜荚产量（kg/亩）",
+    "normal": "600–1100",
+    "critical": "< 400",
+    "warn_raw": "< 280",
+    "warn_lo": -280.0,
+    "warn_hi": null
+   }
+  ],
+  "刀豆": [
+   {
+    "param": "单株结荚数（个）",
+    "normal": "10–30",
+    "critical": "< 5",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施磷量（kg P₂O₅/亩）",
+    "normal": "3–6",
+    "critical": "< 1.5",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "1500–2500",
+    "critical": "< 1000 或 > 3500",
+    "warn_raw": "< 800",
+    "warn_lo": -800.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜荚产量（kg/亩）",
+    "normal": "1500–2500",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "甜玉米": [
+   {
+    "param": "鲜穗可溶性糖含量（%）",
+    "normal": "8–14",
+    "critical": "< 5",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "12–20",
+    "critical": "> 28",
+    "warn_raw": "> 36",
+    "warn_lo": null,
+    "warn_hi": 36.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "3200–4200",
+    "critical": "< 2500 或 > 5000",
+    "warn_raw": "< 2000",
+    "warn_lo": -2000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜穗产量（kg/亩）",
+    "normal": "800–1300",
+    "critical": "< 550",
+    "warn_raw": "< 400",
+    "warn_lo": -400.0,
+    "warn_hi": null
+   }
+  ],
+  "黄秋葵": [
+   {
+    "param": "SPAD值",
+    "normal": "40–52",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "12–20",
+    "critical": "> 28",
+    "warn_raw": "> 36",
+    "warn_lo": null,
+    "warn_hi": 36.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "2500–3500",
+    "critical": "< 1800 或 > 4500",
+    "warn_raw": "< 1500",
+    "warn_lo": -1500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "嫩荚产量（kg/亩）",
+    "normal": "1500–2500",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "大葱": [
+   {
+    "param": "葱白长度（cm）",
+    "normal": "30–50",
+    "critical": "< 20",
+    "warn_raw": "< 15",
+    "warn_lo": -15.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "15–25",
+    "critical": "> 35",
+    "warn_raw": "> 45",
+    "warn_lo": null,
+    "warn_hi": 45.0
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "3500–6000",
+    "critical": "< 2400",
+    "warn_raw": "< 1700",
+    "warn_lo": -1700.0,
+    "warn_hi": null
+   }
+  ],
+  "洋葱": [
+   {
+    "param": "鳞茎横径（cm）",
+    "normal": "7–10",
+    "critical": "< 5",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "12–20",
+    "critical": "> 28",
+    "warn_raw": "> 36",
+    "warn_lo": null,
+    "warn_hi": 36.0
+   },
+   {
+    "param": "定植密度（株/亩）",
+    "normal": "20000–30000",
+    "critical": "< 14000 或 > 38000",
+    "warn_raw": "< 11000",
+    "warn_lo": -11000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "4000–7000",
+    "critical": "< 2800",
+    "warn_raw": "< 2000",
+    "warn_lo": -2000.0,
+    "warn_hi": null
+   }
+  ],
+  "大蒜": [
+   {
+    "param": "蒜头横径（cm）",
+    "normal": "4.5–6.5",
+    "critical": "< 3.5",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "12–20",
+    "critical": "> 28",
+    "warn_raw": "> 36",
+    "warn_lo": null,
+    "warn_hi": 36.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "25000–35000",
+    "critical": "< 18000 或 > 45000",
+    "warn_raw": "< 14000",
+    "warn_lo": -14000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "蒜头产量（kg/亩）",
+    "normal": "800–1500",
+    "critical": "< 550",
+    "warn_raw": "< 400",
+    "warn_lo": -400.0,
+    "warn_hi": null
+   }
+  ],
+  "韭菜": [
+   {
+    "param": "株高（cm，收割期）",
+    "normal": "30–40",
+    "critical": "< 22",
+    "warn_raw": "< 16",
+    "warn_lo": -16.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "20–35",
+    "critical": "> 45",
+    "warn_raw": "> 55",
+    "warn_lo": null,
+    "warn_hi": 55.0
+   },
+   {
+    "param": "收割间隔（d）",
+    "normal": "25–35",
+    "critical": "< 15",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩/年）",
+    "normal": "4000–8000",
+    "critical": "< 2800",
+    "warn_raw": "< 2000",
+    "warn_lo": -2000.0,
+    "warn_hi": null
+   }
+  ],
+  "韭葱": [
+   {
+    "param": "假茎长度（cm）",
+    "normal": "20–35",
+    "critical": "< 14",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "14–24",
+    "critical": "> 32",
+    "warn_raw": "> 40",
+    "warn_lo": null,
+    "warn_hi": 40.0
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "3000–5000",
+    "critical": "< 2000",
+    "warn_raw": "< 1400",
+    "warn_lo": -1400.0,
+    "warn_hi": null
+   }
+  ],
+  "生姜": [
+   {
+    "param": "姜瘟病（青枯病）发病率（%）",
+    "normal": "< 2",
+    "critical": "> 8",
+    "warn_raw": "> 20",
+    "warn_lo": null,
+    "warn_hi": 20.0
+   },
+   {
+    "param": "施钾量（kg K₂O/亩）",
+    "normal": "15–25",
+    "critical": "< 10",
+    "warn_raw": "< 6",
+    "warn_lo": -6.0,
+    "warn_hi": null
+   },
+   {
+    "param": "遮荫度（%，夏季）",
+    "normal": "20–40",
+    "critical": "< 10 或 > 60",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "2500–4500",
+    "critical": "< 1800",
+    "warn_raw": "< 1200",
+    "warn_lo": -1200.0,
+    "warn_hi": null
+   }
+  ],
+  "芦笋": [
+   {
+    "param": "嫩茎粗度（cm）",
+    "normal": "1.0–1.8",
+    "critical": "< 0.7",
+    "warn_raw": "< 0.5",
+    "warn_lo": -0.5,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "20–35",
+    "critical": "> 45",
+    "warn_raw": "> 55",
+    "warn_lo": null,
+    "warn_hi": 55.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "1500–2500",
+    "critical": "< 1000 或 > 3200",
+    "warn_raw": "< 800",
+    "warn_lo": -800.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩，成龄园）",
+    "normal": "600–1000",
+    "critical": "< 400",
+    "warn_raw": "< 280",
+    "warn_lo": -280.0,
+    "warn_hi": null
+   }
+  ],
+  "牛蒡": [
+   {
+    "param": "肉质根长度（cm）",
+    "normal": "60–90",
+    "critical": "< 40",
+    "warn_raw": "< 30",
+    "warn_lo": -30.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "10–16",
+    "critical": "> 24",
+    "warn_raw": "> 30",
+    "warn_lo": null,
+    "warn_hi": 30.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "8000–14000",
+    "critical": "< 5500 或 > 18000",
+    "warn_raw": "< 4500",
+    "warn_lo": -4500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1500–3000",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "莲藕": [
+   {
+    "param": "立叶叶面积指数",
+    "normal": "2.5–4",
+    "critical": "< 1.5",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "15–25",
+    "critical": "> 35",
+    "warn_raw": "> 45",
+    "warn_lo": null,
+    "warn_hi": 45.0
+   },
+   {
+    "param": "水层深度（cm）",
+    "normal": "5–15",
+    "critical": "< 2 或 > 25",
+    "warn_raw": "> 35",
+    "warn_lo": null,
+    "warn_hi": 35.0
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1500–2800",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "茭白": [
+   {
+    "param": "肉质茎黑粉菌侵染率（%，菰黑粉菌）",
+    "normal": "> 85",
+    "critical": "< 65",
+    "warn_raw": "< 50",
+    "warn_lo": -50.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "15–25",
+    "critical": "> 35",
+    "warn_raw": "> 45",
+    "warn_lo": null,
+    "warn_hi": 45.0
+   },
+   {
+    "param": "水层深度（cm）",
+    "normal": "5–15",
+    "critical": "< 2 或 > 25",
+    "warn_raw": "> 35",
+    "warn_lo": null,
+    "warn_hi": 35.0
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1500–2500",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "荸荠": [
+   {
+    "param": "球茎横径（cm）",
+    "normal": "3.0–4.5",
+    "critical": "< 2.2",
+    "warn_raw": "< 1.8",
+    "warn_lo": -1.8,
+    "warn_hi": null
+   },
+   {
+    "param": "施钾量（kg K₂O/亩）",
+    "normal": "10–18",
+    "critical": "< 6",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "水层深度（cm）",
+    "normal": "3–10",
+    "critical": "< 1 或 > 15",
+    "warn_raw": "> 20",
+    "warn_lo": null,
+    "warn_hi": 20.0
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1800–3000",
+    "critical": "< 1200",
+    "warn_raw": "< 850",
+    "warn_lo": -850.0,
+    "warn_hi": null
+   }
+  ],
+  "慈姑": [
+   {
+    "param": "球茎横径（cm）",
+    "normal": "3–5",
+    "critical": "< 2",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "施钾量（kg K₂O/亩）",
+    "normal": "8–15",
+    "critical": "< 5",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "水层深度（cm）",
+    "normal": "3–10",
+    "critical": "< 1 或 > 15",
+    "warn_raw": "> 20",
+    "warn_lo": null,
+    "warn_hi": 20.0
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1000–2000",
+    "critical": "< 700",
+    "warn_raw": "< 500",
+    "warn_lo": -500.0,
+    "warn_hi": null
+   }
+  ],
+  "水芹": [
+   {
+    "param": "株高（cm，收获期）",
+    "normal": "30–50",
+    "critical": "< 20",
+    "warn_raw": "< 15",
+    "warn_lo": -15.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "12–20",
+    "critical": "> 28",
+    "warn_raw": "> 36",
+    "warn_lo": null,
+    "warn_hi": 36.0
+   },
+   {
+    "param": "水层深度（cm）",
+    "normal": "3–8",
+    "critical": "< 1 或 > 12",
+    "warn_raw": "> 18",
+    "warn_lo": null,
+    "warn_hi": 18.0
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "2500–4500",
+    "critical": "< 1800",
+    "warn_raw": "< 1200",
+    "warn_lo": -1200.0,
+    "warn_hi": null
+   }
+  ],
+  "黄花菜": [
+   {
+    "param": "单株花薹数（个）",
+    "normal": "10–25",
+    "critical": "< 5",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "15–25",
+    "critical": "> 35",
+    "warn_raw": "> 45",
+    "warn_lo": null,
+    "warn_hi": 45.0
+   },
+   {
+    "param": "种植密度（丛/亩）",
+    "normal": "1500–2200",
+    "critical": "< 1100 或 > 2800",
+    "warn_raw": "< 900",
+    "warn_lo": -900.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干花蕾产量（kg/亩）",
+    "normal": "100–200",
+    "critical": "< 60",
+    "warn_raw": "< 40",
+    "warn_lo": -40.0,
+    "warn_hi": null
+   }
+  ],
+  "荠菜": [
+   {
+    "param": "SPAD值",
+    "normal": "38–50",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "6–10",
+    "critical": "> 15",
+    "warn_raw": "> 20",
+    "warn_lo": null,
+    "warn_hi": 20.0
+   },
+   {
+    "param": "播种量（kg/亩）",
+    "normal": "0.8–1.5",
+    "critical": "< 0.5 或 > 2.5",
+    "warn_raw": "< 0.4",
+    "warn_lo": -0.4,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "800–1500",
+    "critical": "< 500",
+    "warn_raw": "< 350",
+    "warn_lo": -350.0,
+    "warn_hi": null
+   }
+  ],
+  "芦蒿": [
+   {
+    "param": "嫩茎长度（cm）",
+    "normal": "20–30",
+    "critical": "< 14",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "15–25",
+    "critical": "> 35",
+    "warn_raw": "> 45",
+    "warn_lo": null,
+    "warn_hi": 45.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "20000–35000",
+    "critical": "< 14000 或 > 45000",
+    "warn_raw": "< 11000",
+    "warn_lo": -11000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1200–2200",
+    "critical": "< 800",
+    "warn_raw": "< 550",
+    "warn_lo": -550.0,
+    "warn_hi": null
+   }
+  ],
+  "豆瓣菜": [
+   {
+    "param": "SPAD值",
+    "normal": "38–50",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "水温（℃）",
+    "normal": "10–20",
+    "critical": "< 4 或 > 26",
+    "warn_raw": "> 30",
+    "warn_lo": null,
+    "warn_hi": 30.0
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "2000–3500",
+    "critical": "< 1400",
+    "warn_raw": "< 1000",
+    "warn_lo": -1000.0,
+    "warn_hi": null
+   }
+  ],
+  "辣根": [
+   {
+    "param": "SPAD值",
+    "normal": "38–50",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "10–16",
+    "critical": "> 24",
+    "warn_raw": "> 30",
+    "warn_lo": null,
+    "warn_hi": 30.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "3500–5500",
+    "critical": "< 2500 或 > 7000",
+    "warn_raw": "< 2000",
+    "warn_lo": -2000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1500–2800",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "香椿": [
+   {
+    "param": "嫩芽长度（cm）",
+    "normal": "10–20",
+    "critical": "< 6",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "15–25",
+    "critical": "> 35",
+    "warn_raw": "> 45",
+    "warn_lo": null,
+    "warn_hi": 45.0
+   },
+   {
+    "param": "种植密度（株/亩，矮化园）",
+    "normal": "3000–6000",
+    "critical": "< 2000 或 > 8000",
+    "warn_raw": "< 1500",
+    "warn_lo": -1500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "嫩芽产量（kg/亩）",
+    "normal": "300–600",
+    "critical": "< 200",
+    "warn_raw": "< 140",
+    "warn_lo": -140.0,
+    "warn_hi": null
+   }
+  ],
+  "苹果": [
+   {
+    "param": "叶面积指数（盛花后 90 d）",
+    "normal": "2.5–4.0",
+    "critical": "< 1.8",
+    "warn_raw": "< 1.3",
+    "warn_lo": -1.3,
+    "warn_hi": null
+   },
+   {
+    "param": "年施氮量（g/株，结果树）",
+    "normal": "150–300",
+    "critical": "> 450",
+    "warn_raw": "> 600",
+    "warn_lo": null,
+    "warn_hi": 600.0
+   },
+   {
+    "param": "亩枝量（万条）",
+    "normal": "8–12",
+    "critical": "< 6 或 > 16",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "优果率（%）",
+    "normal": "> 80",
+    "critical": "< 60",
+    "warn_raw": "< 45",
+    "warn_lo": -45.0,
+    "warn_hi": null
+   }
+  ],
+  "柑橘": [
+   {
+    "param": "叶片叶绿素含量（SPAD）",
+    "normal": "50–65",
+    "critical": "< 40",
+    "warn_raw": "< 32",
+    "warn_lo": -32.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年果园）",
+    "normal": "20–35",
+    "critical": "> 50",
+    "warn_raw": "> 65",
+    "warn_lo": null,
+    "warn_hi": 65.0
+   },
+   {
+    "param": "土壤 pH",
+    "normal": "5.5–6.5",
+    "critical": "< 4.5 或 > 7.5",
+    "warn_raw": "< 4.0",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "优质果率（%）",
+    "normal": "> 75",
+    "critical": "< 55",
+    "warn_raw": "< 40",
+    "warn_lo": -40.0,
+    "warn_hi": null
+   }
+  ],
+  "葡萄": [
+   {
+    "param": "叶面积指数（转色期）",
+    "normal": "2.5–4.0",
+    "critical": "< 1.8",
+    "warn_raw": "< 1.3",
+    "warn_lo": -1.3,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，全年）",
+    "normal": "8–15",
+    "critical": "> 22",
+    "warn_raw": "> 30",
+    "warn_lo": null,
+    "warn_hi": 30.0
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "800–1200",
+    "critical": "< 600",
+    "warn_raw": "< 400",
+    "warn_lo": -400.0,
+    "warn_hi": null
+   }
+  ],
+  "桃": [
+   {
+    "param": "叶色 SPAD（功能叶，夏季）",
+    "normal": "42–58",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（g/株，结果树）",
+    "normal": "120–250",
+    "critical": "> 380",
+    "warn_raw": "> 500",
+    "warn_lo": null,
+    "warn_hi": 500.0
+   },
+   {
+    "param": "结果枝修剪长度（cm）",
+    "normal": "20–35",
+    "critical": "< 10 或 > 50",
+    "warn_raw": "< 8",
+    "warn_lo": -8.0,
+    "warn_hi": null
+   },
+   {
+    "param": "优质果率（%）",
+    "normal": "> 70",
+    "critical": "< 50",
+    "warn_raw": "< 35",
+    "warn_lo": -35.0,
+    "warn_hi": null
+   }
+  ],
+  "梨": [
+   {
+    "param": "叶色 SPAD（功能叶，7 月）",
+    "normal": "40–56",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年果园）",
+    "normal": "15–25",
+    "critical": "> 35",
+    "warn_raw": "> 50",
+    "warn_lo": null,
+    "warn_hi": 50.0
+   },
+   {
+    "param": "结果枝间距（cm）",
+    "normal": "20–30",
+    "critical": "< 12 或 > 45",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "2500–4000",
+    "critical": "< 1800",
+    "warn_raw": "< 1200",
+    "warn_lo": -1200.0,
+    "warn_hi": null
+   }
+  ],
+  "山楂": [
+   {
+    "param": "叶色 SPAD（功能叶，夏季）",
+    "normal": "42–56",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "结果枝比例（%）",
+    "normal": "40–60",
+    "critical": "< 25",
+    "warn_raw": "< 15",
+    "warn_lo": -15.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1500–3000",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "李": [
+   {
+    "param": "叶色 SPAD（功能叶，夏季）",
+    "normal": "42–56",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "12–20",
+    "critical": "> 30",
+    "warn_raw": "> 40",
+    "warn_lo": null,
+    "warn_hi": 40.0
+   },
+   {
+    "param": "疏果后留果间距（cm）",
+    "normal": "6–10",
+    "critical": "< 4 或 > 15",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1500–2800",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "杏": [
+   {
+    "param": "叶色 SPAD（功能叶，夏季）",
+    "normal": "42–56",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "10–18",
+    "critical": "> 28",
+    "warn_raw": "> 36",
+    "warn_lo": null,
+    "warn_hi": 36.0
+   },
+   {
+    "param": "结果枝修剪长度（cm）",
+    "normal": "20–35",
+    "critical": "< 10 或 > 50",
+    "warn_raw": "< 8",
+    "warn_lo": -8.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1000–2200",
+    "critical": "< 700",
+    "warn_raw": "< 500",
+    "warn_lo": -500.0,
+    "warn_hi": null
+   }
+  ],
+  "甜樱桃": [
+   {
+    "param": "叶色 SPAD（功能叶，夏季）",
+    "normal": "42–56",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "配置授粉树比例（%）",
+    "normal": "20–33",
+    "critical": "< 10",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "600–1400",
+    "critical": "< 400",
+    "warn_raw": "< 280",
+    "warn_lo": -280.0,
+    "warn_hi": null
+   }
+  ],
+  "枣": [
+   {
+    "param": "叶色 SPAD（功能叶，夏季）",
+    "normal": "42–56",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "花期喷水/叶面补水或花期湿度（%）",
+    "normal": "60–80",
+    "critical": "< 40",
+    "warn_raw": "< 30",
+    "warn_lo": -30.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干枣产量（kg/亩）",
+    "normal": "400–900",
+    "critical": "< 250",
+    "warn_raw": "< 170",
+    "warn_lo": -170.0,
+    "warn_hi": null
+   }
+  ],
+  "梅": [
+   {
+    "param": "叶色 SPAD（功能叶，夏季）",
+    "normal": "42–56",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "10–16",
+    "critical": "> 24",
+    "warn_raw": "> 32",
+    "warn_lo": null,
+    "warn_hi": 32.0
+   },
+   {
+    "param": "树形修剪（主枝数，个）",
+    "normal": "3–5",
+    "critical": "< 2 或 > 7",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "600–1400",
+    "critical": "< 400",
+    "warn_raw": "< 280",
+    "warn_lo": -280.0,
+    "warn_hi": null
+   }
+  ],
+  "草莓": [
+   {
+    "param": "叶片数（片/株，花芽分化期）",
+    "normal": "4–6",
+    "critical": "< 3",
+    "warn_raw": "< 2",
+    "warn_lo": -2.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "12–22",
+    "critical": "> 30",
+    "warn_raw": "> 38",
+    "warn_lo": null,
+    "warn_hi": 38.0
+   },
+   {
+    "param": "定植密度（株/亩）",
+    "normal": "7000–9000",
+    "critical": "< 5000 或 > 12000",
+    "warn_raw": "< 4000",
+    "warn_lo": -4000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "果实可溶性固形物（%）",
+    "normal": "8–12",
+    "critical": "< 6",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   }
+  ],
+  "蓝莓": [
+   {
+    "param": "叶色 SPAD（功能叶）",
+    "normal": "38–50",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "土壤 pH",
+    "normal": "4.0–5.2",
+    "critical": "< 3.6 或 > 6.0",
+    "warn_raw": "> 6.8",
+    "warn_lo": null,
+    "warn_hi": 6.8
+   },
+   {
+    "param": "土壤有机质（%）",
+    "normal": "3–8",
+    "critical": "< 1.5",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "600–1200",
+    "critical": "< 350",
+    "warn_raw": "< 250",
+    "warn_lo": -250.0,
+    "warn_hi": null
+   }
+  ],
+  "树莓": [
+   {
+    "param": "叶色 SPAD（功能叶）",
+    "normal": "38–50",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "新梢更新（去弱枝后保留枝密度，条/m）",
+    "normal": "10–16",
+    "critical": "< 6 或 > 24",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "500–1000",
+    "critical": "< 300",
+    "warn_raw": "< 200",
+    "warn_lo": -200.0,
+    "warn_hi": null
+   }
+  ],
+  "猕猴桃": [
+   {
+    "param": "叶色 SPAD（功能叶，夏季）",
+    "normal": "38–52",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "12–20",
+    "critical": "> 30",
+    "warn_raw": "> 40",
+    "warn_lo": null,
+    "warn_hi": 40.0
+   },
+   {
+    "param": "雌雄株配置比例（雌:雄）",
+    "normal": "6:1–8:1",
+    "critical": "< 4:1",
+    "warn_raw": "< 3:1",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1500–3000",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "石榴": [
+   {
+    "param": "叶色 SPAD（功能叶，夏季）",
+    "normal": "42–56",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "疏果后单树留果数（个）",
+    "normal": "40–80",
+    "critical": "< 20 或 > 120",
+    "warn_raw": "< 12",
+    "warn_lo": -12.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1500–2800",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "柿": [
+   {
+    "param": "叶色 SPAD（功能叶，夏季）",
+    "normal": "42–56",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "20–45",
+    "critical": "< 12 或 > 70",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1500–3000",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "无花果": [
+   {
+    "param": "叶色 SPAD（功能叶）",
+    "normal": "40–54",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "110–220",
+    "critical": "< 80 或 > 300",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1500–3000",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "沙棘": [
+   {
+    "param": "叶色 SPAD（功能叶）",
+    "normal": "38–52",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "6–12",
+    "critical": "> 18",
+    "warn_raw": "> 24",
+    "warn_lo": null,
+    "warn_hi": 24.0
+   },
+   {
+    "param": "雌雄株配置比例（雌:雄）",
+    "normal": "8:1–10:1",
+    "critical": "< 5:1",
+    "warn_raw": "< 3:1",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜果产量（kg/亩）",
+    "normal": "300–700",
+    "critical": "< 180",
+    "warn_raw": "< 120",
+    "warn_lo": -120.0,
+    "warn_hi": null
+   }
+  ],
+  "穗醋栗": [
+   {
+    "param": "叶色 SPAD（功能叶）",
+    "normal": "38–52",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "300–450",
+    "critical": "< 220 或 > 600",
+    "warn_raw": "< 180",
+    "warn_lo": -180.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "500–1000",
+    "critical": "< 300",
+    "warn_raw": "< 200",
+    "warn_lo": -200.0,
+    "warn_hi": null
+   }
+  ],
+  "甜橙": [
+   {
+    "param": "叶色 SPAD（功能叶）",
+    "normal": "42–58",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "18–28",
+    "critical": "> 38",
+    "warn_raw": "> 48",
+    "warn_lo": null,
+    "warn_hi": 48.0
+   },
+   {
+    "param": "疏果后留果量（个/m²冠层）",
+    "normal": "40–80",
+    "critical": "< 20 或 > 120",
+    "warn_raw": "< 12",
+    "warn_lo": -12.0,
+    "warn_hi": null
+   },
+   {
+    "param": "果实糖酸比",
+    "normal": "10–16",
+    "critical": "< 7",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   }
+  ],
+  "宽皮柑橘": [
+   {
+    "param": "叶色 SPAD（功能叶）",
+    "normal": "42–58",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "16–26",
+    "critical": "> 36",
+    "warn_raw": "> 46",
+    "warn_lo": null,
+    "warn_hi": 46.0
+   },
+   {
+    "param": "疏果后留果量（个/m²冠层）",
+    "normal": "50–90",
+    "critical": "< 25 或 > 130",
+    "warn_raw": "< 15",
+    "warn_lo": -15.0,
+    "warn_hi": null
+   },
+   {
+    "param": "果实可溶性固形物（%）",
+    "normal": "10–13",
+    "critical": "< 8",
+    "warn_raw": "< 6.5",
+    "warn_lo": -6.5,
+    "warn_hi": null
+   }
+  ],
+  "柚": [
+   {
+    "param": "叶色 SPAD（功能叶）",
+    "normal": "42–58",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "20–32",
+    "critical": "> 42",
+    "warn_raw": "> 52",
+    "warn_lo": null,
+    "warn_hi": 52.0
+   },
+   {
+    "param": "单株留果量（个）",
+    "normal": "60–120",
+    "critical": "< 30 或 > 180",
+    "warn_raw": "< 20",
+    "warn_lo": -20.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "2500–5000",
+    "critical": "< 1700",
+    "warn_raw": "< 1200",
+    "warn_lo": -1200.0,
+    "warn_hi": null
+   }
+  ],
+  "柠檬": [
+   {
+    "param": "叶色 SPAD（功能叶）",
+    "normal": "42–58",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "18–28",
+    "critical": "> 38",
+    "warn_raw": "> 48",
+    "warn_lo": null,
+    "warn_hi": 48.0
+   },
+   {
+    "param": "冬季最低气温（℃）",
+    "normal": "> -3",
+    "critical": "< -5",
+    "warn_raw": "< -7",
+    "warn_lo": -7.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "2000–4000",
+    "critical": "< 1400",
+    "warn_raw": "< 1000",
+    "warn_lo": -1000.0,
+    "warn_hi": null
+   }
+  ],
+  "香蕉": [
+   {
+    "param": "假茎周径（cm，抽蕾期）",
+    "normal": "60–80",
+    "critical": "< 45",
+    "warn_raw": "< 35",
+    "warn_lo": -35.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施钾量（kg K₂O/亩/年）",
+    "normal": "30–50",
+    "critical": "< 18",
+    "warn_raw": "< 12",
+    "warn_lo": -12.0,
+    "warn_hi": null
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "130–180",
+    "critical": "< 100 或 > 230",
+    "warn_raw": "< 80",
+    "warn_lo": -80.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "2500–4000",
+    "critical": "< 1800",
+    "warn_raw": "< 1200",
+    "warn_lo": -1200.0,
+    "warn_hi": null
+   }
+  ],
+  "荔枝": [
+   {
+    "param": "叶色 SPAD（功能叶，夏季）",
+    "normal": "42–58",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "12–22",
+    "critical": "> 32",
+    "warn_raw": "> 42",
+    "warn_lo": null,
+    "warn_hi": 42.0
+   },
+   {
+    "param": "疏花疏果后果穗留果率（%）",
+    "normal": "30–50",
+    "critical": "< 15",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "600–1500",
+    "critical": "< 400",
+    "warn_raw": "< 280",
+    "warn_lo": -280.0,
+    "warn_hi": null
+   }
+  ],
+  "龙眼": [
+   {
+    "param": "叶色 SPAD（功能叶，夏季）",
+    "normal": "42–58",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "12–22",
+    "critical": "> 32",
+    "warn_raw": "> 42",
+    "warn_lo": null,
+    "warn_hi": 42.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "20–40",
+    "critical": "< 12 或 > 55",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "600–1500",
+    "critical": "< 400",
+    "warn_raw": "< 280",
+    "warn_lo": -280.0,
+    "warn_hi": null
+   }
+  ],
+  "芒果": [
+   {
+    "param": "叶色 SPAD（功能叶）",
+    "normal": "42–58",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "10–20",
+    "critical": "> 30",
+    "warn_raw": "> 40",
+    "warn_lo": null,
+    "warn_hi": 40.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "25–55",
+    "critical": "< 16 或 > 80",
+    "warn_raw": "< 12",
+    "warn_lo": -12.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "800–1800",
+    "critical": "< 500",
+    "warn_raw": "< 350",
+    "warn_lo": -350.0,
+    "warn_hi": null
+   }
+  ],
+  "菠萝": [
+   {
+    "param": "叶片数（片，催花时）",
+    "normal": "35–40",
+    "critical": "< 28",
+    "warn_raw": "< 22",
+    "warn_lo": -22.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "18–30",
+    "critical": "> 40",
+    "warn_raw": "> 50",
+    "warn_lo": null,
+    "warn_hi": 50.0
+   },
+   {
+    "param": "催花剂（乙烯利）浓度（mL/L）",
+    "normal": "0.5–1.5",
+    "critical": "> 3",
+    "warn_raw": "> 4",
+    "warn_lo": null,
+    "warn_hi": 4.0
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "3000–5500",
+    "critical": "< 2000",
+    "warn_raw": "< 1400",
+    "warn_lo": -1400.0,
+    "warn_hi": null
+   }
+  ],
+  "番木瓜": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "40–54",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "20–35",
+    "critical": "> 45",
+    "warn_raw": "> 55",
+    "warn_lo": null,
+    "warn_hi": 55.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "180–260",
+    "critical": "< 130 或 > 340",
+    "warn_raw": "< 110",
+    "warn_lo": -110.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩/年）",
+    "normal": "3500–6000",
+    "critical": "< 2400",
+    "warn_raw": "< 1700",
+    "warn_lo": -1700.0,
+    "warn_hi": null
+   }
+  ],
+  "杨梅": [
+   {
+    "param": "叶色 SPAD（功能叶）",
+    "normal": "42–58",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "8–16",
+    "critical": "> 24",
+    "warn_raw": "> 32",
+    "warn_lo": null,
+    "warn_hi": 32.0
+   },
+   {
+    "param": "大小年产量比（大年/小年）",
+    "normal": "< 1.6",
+    "critical": "> 2.5",
+    "warn_raw": "> 3.5",
+    "warn_lo": null,
+    "warn_hi": 3.5
+   },
+   {
+    "param": "果实可溶性固形物（%）",
+    "normal": "10–13",
+    "critical": "< 8",
+    "warn_raw": "< 6.5",
+    "warn_lo": -6.5,
+    "warn_hi": null
+   }
+  ],
+  "枇杷": [
+   {
+    "param": "叶色 SPAD（功能叶）",
+    "normal": "42–58",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "疏果后每穗留果数（个）",
+    "normal": "2–4",
+    "critical": "< 1 或 > 6",
+    "warn_raw": "> 8",
+    "warn_lo": null,
+    "warn_hi": 8.0
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1000–2200",
+    "critical": "< 700",
+    "warn_raw": "< 500",
+    "warn_lo": -500.0,
+    "warn_hi": null
+   }
+  ],
+  "番石榴": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "42–58",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "12–22",
+    "critical": "> 32",
+    "warn_raw": "> 42",
+    "warn_lo": null,
+    "warn_hi": 42.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "110–220",
+    "critical": "< 80 或 > 300",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "2000–4000",
+    "critical": "< 1400",
+    "warn_raw": "< 1000",
+    "warn_lo": -1000.0,
+    "warn_hi": null
+   }
+  ],
+  "火龙果": [
+   {
+    "param": "当年生枝条长度（cm）",
+    "normal": "150–250",
+    "critical": "< 100",
+    "warn_raw": "< 70",
+    "warn_lo": -70.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施钾量（kg K₂O/亩/年）",
+    "normal": "15–25",
+    "critical": "< 9",
+    "warn_raw": "< 6",
+    "warn_lo": -6.0,
+    "warn_hi": null
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "300–450",
+    "critical": "< 220 或 > 600",
+    "warn_raw": "< 180",
+    "warn_lo": -180.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "2000–3500",
+    "critical": "< 1400",
+    "warn_raw": "< 1000",
+    "warn_lo": -1000.0,
+    "warn_hi": null
+   }
+  ],
+  "百香果": [
+   {
+    "param": "SPAD值",
+    "normal": "40–54",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "15–25",
+    "critical": "> 35",
+    "warn_raw": "> 45",
+    "warn_lo": null,
+    "warn_hi": 45.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "110–170",
+    "critical": "< 80 或 > 230",
+    "warn_raw": "< 65",
+    "warn_lo": -65.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1500–3000",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "杨桃": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "42–56",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "12–20",
+    "critical": "> 30",
+    "warn_raw": "> 40",
+    "warn_lo": null,
+    "warn_hi": 40.0
+   },
+   {
+    "param": "套袋时期（幼果期，开花后天数）",
+    "normal": "20–40",
+    "critical": "> 60",
+    "warn_raw": "> 80",
+    "warn_lo": null,
+    "warn_hi": 80.0
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1500–3500",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "榴莲": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "42–58",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "10–18",
+    "critical": "> 28",
+    "warn_raw": "> 36",
+    "warn_lo": null,
+    "warn_hi": 36.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "8–14",
+    "critical": "< 6 或 > 20",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "600–1400",
+    "critical": "< 350",
+    "warn_raw": "< 250",
+    "warn_lo": -250.0,
+    "warn_hi": null
+   }
+  ],
+  "牛油果": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "40–54",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "10–18",
+    "critical": "> 28",
+    "warn_raw": "> 36",
+    "warn_lo": null,
+    "warn_hi": 36.0
+   },
+   {
+    "param": "排水（积水小时，h）",
+    "normal": "< 6",
+    "critical": "> 24",
+    "warn_raw": "> 48",
+    "warn_lo": null,
+    "warn_hi": 48.0
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "600–1500",
+    "critical": "< 400",
+    "warn_raw": "< 280",
+    "warn_lo": -280.0,
+    "warn_hi": null
+   }
+  ],
+  "莲雾": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "42–56",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "12–20",
+    "critical": "> 30",
+    "warn_raw": "> 40",
+    "warn_lo": null,
+    "warn_hi": 40.0
+   },
+   {
+    "param": "套袋时期（幼果期，开花后天数）",
+    "normal": "20–35",
+    "critical": "> 55",
+    "warn_raw": "> 75",
+    "warn_lo": null,
+    "warn_hi": 75.0
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "1500–3000",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "橄榄": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "42–56",
+    "critical": "< 34",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "10–18",
+    "critical": "> 28",
+    "warn_raw": "> 36",
+    "warn_lo": null,
+    "warn_hi": 36.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "20–40",
+    "critical": "< 12 或 > 55",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "产量（kg/亩）",
+    "normal": "800–1800",
+    "critical": "< 500",
+    "warn_raw": "< 350",
+    "warn_lo": -350.0,
+    "warn_hi": null
+   }
+  ],
+  "杨树": [
+   {
+    "param": "年胸径增量（cm/年）",
+    "normal": "2–4",
+    "critical": "< 1",
+    "warn_raw": "< 0.6",
+    "warn_lo": -0.6,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年，幼林）",
+    "normal": "5–12",
+    "critical": "> 18",
+    "warn_raw": "> 25",
+    "warn_lo": null,
+    "warn_hi": 25.0
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "20–45",
+    "critical": "< 15 或 > 70",
+    "warn_raw": "< 12",
+    "warn_lo": -12.0,
+    "warn_hi": null
+   },
+   {
+    "param": "材积生长量（m³/亩/年）",
+    "normal": "0.8–1.5",
+    "critical": "< 0.5",
+    "warn_raw": "< 0.3",
+    "warn_lo": -0.3,
+    "warn_hi": null
+   }
+  ],
+  "马尾松": [
+   {
+    "param": "针叶长度（cm）",
+    "normal": "12–20",
+    "critical": "< 8",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "松脂产量（kg/株/年，割脂林）",
+    "normal": "2.5–5.0",
+    "critical": "< 1.5",
+    "warn_raw": "< 1.0",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "林分密度（株/亩）",
+    "normal": "60–120",
+    "critical": "> 200（过密）",
+    "warn_raw": "> 250",
+    "warn_lo": null,
+    "warn_hi": 250.0
+   },
+   {
+    "param": "水土保持指数",
+    "normal": "> 0.75",
+    "critical": "< 0.50",
+    "warn_raw": "< 0.35",
+    "warn_lo": -0.35,
+    "warn_hi": null
+   }
+  ],
+  "毛竹": [
+   {
+    "param": "新竹株数（株/亩）",
+    "normal": "30–60",
+    "critical": "< 20",
+    "warn_raw": "< 12",
+    "warn_lo": -12.0,
+    "warn_hi": null
+   },
+   {
+    "param": "有机肥施用量（kg/亩）",
+    "normal": "500–1000",
+    "critical": "< 200",
+    "warn_raw": "< 100",
+    "warn_lo": -100.0,
+    "warn_hi": null
+   },
+   {
+    "param": "留养新竹比例（%）",
+    "normal": "40–60",
+    "critical": "< 30",
+    "warn_raw": "< 20",
+    "warn_lo": -20.0,
+    "warn_hi": null
+   },
+   {
+    "param": "笋竹产量（kg/亩）",
+    "normal": "200–400",
+    "critical": "< 100",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   }
+  ],
+  "杉木": [
+   {
+    "param": "年高生长量（cm/年，速生期）",
+    "normal": "80–150",
+    "critical": "< 50",
+    "warn_raw": "< 30",
+    "warn_lo": -30.0,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "110–180",
+    "critical": "< 80 或 > 250",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "主伐材积（m³/亩，25 年生）",
+    "normal": "8–14",
+    "critical": "< 6",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   }
+  ],
+  "橡胶树": [
+   {
+    "param": "茎围（cm，嫩枝芽接后 3 年生）",
+    "normal": "40–60",
+    "critical": "< 30",
+    "warn_raw": "< 22",
+    "warn_lo": -22.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "10–18",
+    "critical": "> 28",
+    "warn_raw": "> 38",
+    "warn_lo": null,
+    "warn_hi": 38.0
+   },
+   {
+    "param": "割胶角度（°，与水平面夹角）",
+    "normal": "25–35",
+    "critical": "< 20 或 > 40",
+    "warn_raw": "< 15",
+    "warn_lo": -15.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干胶产量（kg/亩/年，盛产期）",
+    "normal": "80–130",
+    "critical": "< 60",
+    "warn_raw": "< 40",
+    "warn_lo": -40.0,
+    "warn_hi": null
+   }
+  ],
+  "红松": [
+   {
+    "param": "年高生长量（cm/年，速生期）",
+    "normal": "30–60",
+    "critical": "< 15",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "100–160",
+    "critical": "< 70 或 > 220",
+    "warn_raw": "< 55",
+    "warn_lo": -55.0,
+    "warn_hi": null
+   },
+   {
+    "param": "蓄积年生长量（m³/亩/年）",
+    "normal": "0.2–0.5",
+    "critical": "< 0.12",
+    "warn_raw": "< 0.08",
+    "warn_lo": -0.08,
+    "warn_hi": null
+   }
+  ],
+  "油松": [
+   {
+    "param": "年高生长量（cm/年）",
+    "normal": "30–60",
+    "critical": "< 15",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "林分密度（株/亩）",
+    "normal": "80–160",
+    "critical": "> 240",
+    "warn_raw": "> 300",
+    "warn_lo": null,
+    "warn_hi": 300.0
+   },
+   {
+    "param": "蓄积年生长量（m³/亩/年）",
+    "normal": "0.3–0.7",
+    "critical": "< 0.18",
+    "warn_raw": "< 0.12",
+    "warn_lo": -0.12,
+    "warn_hi": null
+   }
+  ],
+  "樟子松": [
+   {
+    "param": "年高生长量（cm/年）",
+    "normal": "25–50",
+    "critical": "< 12",
+    "warn_raw": "< 8",
+    "warn_lo": -8.0,
+    "warn_hi": null
+   },
+   {
+    "param": "林分密度（株/亩）",
+    "normal": "60–130",
+    "critical": "> 200",
+    "warn_raw": "> 260",
+    "warn_lo": null,
+    "warn_hi": 260.0
+   },
+   {
+    "param": "防风固沙效益指数",
+    "normal": "> 0.7",
+    "critical": "< 0.5",
+    "warn_raw": "< 0.35",
+    "warn_lo": -0.35,
+    "warn_hi": null
+   }
+  ],
+  "日本落叶松": [
+   {
+    "param": "年高生长量（cm/年，速生期）",
+    "normal": "50–100",
+    "critical": "< 30",
+    "warn_raw": "< 20",
+    "warn_lo": -20.0,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "110–220",
+    "critical": "< 80 或 > 300",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "蓄积年生长量（m³/亩/年）",
+    "normal": "0.4–0.9",
+    "critical": "< 0.25",
+    "warn_raw": "< 0.15",
+    "warn_lo": -0.15,
+    "warn_hi": null
+   }
+  ],
+  "华北落叶松": [
+   {
+    "param": "年高生长量（cm/年）",
+    "normal": "30–60",
+    "critical": "< 15",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "110–200",
+    "critical": "< 80 或 > 280",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "蓄积年生长量（m³/亩/年）",
+    "normal": "0.3–0.7",
+    "critical": "< 0.2",
+    "warn_raw": "< 0.12",
+    "warn_lo": -0.12,
+    "warn_hi": null
+   }
+  ],
+  "云南松": [
+   {
+    "param": "年高生长量（cm/年）",
+    "normal": "30–70",
+    "critical": "< 15",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "松脂产量（kg/株/年，割脂林）",
+    "normal": "2–4",
+    "critical": "< 1.2",
+    "warn_raw": "< 0.8",
+    "warn_lo": -0.8,
+    "warn_hi": null
+   },
+   {
+    "param": "林分密度（株/亩）",
+    "normal": "70–150",
+    "critical": "> 230",
+    "warn_raw": "> 290",
+    "warn_lo": null,
+    "warn_hi": 290.0
+   },
+   {
+    "param": "蓄积年生长量（m³/亩/年）",
+    "normal": "0.2–0.5",
+    "critical": "< 0.12",
+    "warn_raw": "< 0.08",
+    "warn_lo": -0.08,
+    "warn_hi": null
+   }
+  ],
+  "湿地松": [
+   {
+    "param": "年高生长量（cm/年）",
+    "normal": "80–140",
+    "critical": "< 50",
+    "warn_raw": "< 35",
+    "warn_lo": -35.0,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "110–200",
+    "critical": "< 80 或 > 280",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "蓄积年生长量（m³/亩/年）",
+    "normal": "0.6–1.3",
+    "critical": "< 0.35",
+    "warn_raw": "< 0.22",
+    "warn_lo": -0.22,
+    "warn_hi": null
+   }
+  ],
+  "火炬松": [
+   {
+    "param": "年高生长量（cm/年）",
+    "normal": "80–150",
+    "critical": "< 50",
+    "warn_raw": "< 35",
+    "warn_lo": -35.0,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "110–200",
+    "critical": "< 80 或 > 280",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "蓄积年生长量（m³/亩/年）",
+    "normal": "0.6–1.3",
+    "critical": "< 0.35",
+    "warn_raw": "< 0.22",
+    "warn_lo": -0.22,
+    "warn_hi": null
+   }
+  ],
+  "华山松": [
+   {
+    "param": "年高生长量（cm/年）",
+    "normal": "25–55",
+    "critical": "< 12",
+    "warn_raw": "< 8",
+    "warn_lo": -8.0,
+    "warn_hi": null
+   },
+   {
+    "param": "林分密度（株/亩）",
+    "normal": "80–150",
+    "critical": "> 230",
+    "warn_raw": "> 290",
+    "warn_lo": null,
+    "warn_hi": 290.0
+   },
+   {
+    "param": "蓄积年生长量（m³/亩/年）",
+    "normal": "0.2–0.5",
+    "critical": "< 0.12",
+    "warn_raw": "< 0.08",
+    "warn_lo": -0.08,
+    "warn_hi": null
+   }
+  ],
+  "云杉": [
+   {
+    "param": "年高生长量（cm/年）",
+    "normal": "15–40",
+    "critical": "< 8",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "林分郁闭度",
+    "normal": "0.6–0.85",
+    "critical": "< 0.4",
+    "warn_raw": "< 0.3",
+    "warn_lo": -0.3,
+    "warn_hi": null
+   },
+   {
+    "param": "蓄积年生长量（m³/亩/年）",
+    "normal": "0.15–0.4",
+    "critical": "< 0.1",
+    "warn_raw": "< 0.06",
+    "warn_lo": -0.06,
+    "warn_hi": null
+   }
+  ],
+  "冷杉": [
+   {
+    "param": "年高生长量（cm/年）",
+    "normal": "10–30",
+    "critical": "< 5",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "林分郁闭度",
+    "normal": "0.6–0.85",
+    "critical": "< 0.4",
+    "warn_raw": "< 0.3",
+    "warn_lo": -0.3,
+    "warn_hi": null
+   },
+   {
+    "param": "蓄积年生长量（m³/亩/年）",
+    "normal": "0.1–0.35",
+    "critical": "< 0.08",
+    "warn_raw": "< 0.05",
+    "warn_lo": -0.05,
+    "warn_hi": null
+   }
+  ],
+  "柏木": [
+   {
+    "param": "年高生长量（cm/年）",
+    "normal": "30–60",
+    "critical": "< 15",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "110–220",
+    "critical": "< 80 或 > 300",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "蓄积年生长量（m³/亩/年）",
+    "normal": "0.2–0.5",
+    "critical": "< 0.12",
+    "warn_raw": "< 0.08",
+    "warn_lo": -0.08,
+    "warn_hi": null
+   }
+  ],
+  "侧柏": [
+   {
+    "param": "年高生长量（cm/年）",
+    "normal": "20–45",
+    "critical": "< 10",
+    "warn_raw": "< 6",
+    "warn_lo": -6.0,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "110–220",
+    "critical": "< 80 或 > 300",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "水土保持指数",
+    "normal": "> 0.7",
+    "critical": "< 0.5",
+    "warn_raw": "< 0.35",
+    "warn_lo": -0.35,
+    "warn_hi": null
+   }
+  ],
+  "水杉": [
+   {
+    "param": "年高生长量（cm/年）",
+    "normal": "80–140",
+    "critical": "< 50",
+    "warn_raw": "< 35",
+    "warn_lo": -35.0,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "60–130",
+    "critical": "< 40 或 > 180",
+    "warn_raw": "< 30",
+    "warn_lo": -30.0,
+    "warn_hi": null
+   },
+   {
+    "param": "蓄积年生长量（m³/亩/年）",
+    "normal": "0.6–1.4",
+    "critical": "< 0.35",
+    "warn_raw": "< 0.2",
+    "warn_lo": -0.2,
+    "warn_hi": null
+   }
+  ],
+  "池杉": [
+   {
+    "param": "年高生长量（cm/年）",
+    "normal": "70–130",
+    "critical": "< 40",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "70–140",
+    "critical": "< 45 或 > 190",
+    "warn_raw": "< 35",
+    "warn_lo": -35.0,
+    "warn_hi": null
+   },
+   {
+    "param": "蓄积年生长量（m³/亩/年）",
+    "normal": "0.5–1.2",
+    "critical": "< 0.3",
+    "warn_raw": "< 0.2",
+    "warn_lo": -0.2,
+    "warn_hi": null
+   }
+  ],
+  "银杏": [
+   {
+    "param": "叶片黄酮含量（%，叶用林）",
+    "normal": "> 1.5",
+    "critical": "< 1.0",
+    "warn_raw": "< 0.7",
+    "warn_lo": -0.7,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年，叶用林）",
+    "normal": "20–35",
+    "critical": "> 45",
+    "warn_raw": "> 55",
+    "warn_lo": null,
+    "warn_hi": 55.0
+   },
+   {
+    "param": "栽植密度（株/亩，叶用林）",
+    "normal": "1500–3000",
+    "critical": "< 1000 或 > 4000",
+    "warn_raw": "< 800",
+    "warn_lo": -800.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干叶产量（kg/亩，叶用林）",
+    "normal": "150–300",
+    "critical": "< 90",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   }
+  ],
+  "柳杉": [
+   {
+    "param": "年高生长量（cm/年）",
+    "normal": "40–80",
+    "critical": "< 25",
+    "warn_raw": "< 18",
+    "warn_lo": -18.0,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "110–200",
+    "critical": "< 80 或 > 280",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "蓄积年生长量（m³/亩/年）",
+    "normal": "0.4–1.0",
+    "critical": "< 0.25",
+    "warn_raw": "< 0.15",
+    "warn_lo": -0.15,
+    "warn_hi": null
+   }
+  ],
+  "桉树": [
+   {
+    "param": "年胸径增量（cm/年）",
+    "normal": "2.5–4.5",
+    "critical": "< 1.5",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "80–150",
+    "critical": "< 55 或 > 200",
+    "warn_raw": "< 45",
+    "warn_lo": -45.0,
+    "warn_hi": null
+   },
+   {
+    "param": "材积生长量（m³/亩/年）",
+    "normal": "2–4",
+    "critical": "< 1.2",
+    "warn_raw": "< 0.8",
+    "warn_lo": -0.8,
+    "warn_hi": null
+   }
+  ],
+  "刺槐": [
+   {
+    "param": "年胸径增量（cm/年）",
+    "normal": "1–2.5",
+    "critical": "< 0.6",
+    "warn_raw": "< 0.4",
+    "warn_lo": -0.4,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "110–220",
+    "critical": "< 80 或 > 300",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "水土保持指数",
+    "normal": "> 0.7",
+    "critical": "< 0.5",
+    "warn_raw": "< 0.35",
+    "warn_lo": -0.35,
+    "warn_hi": null
+   }
+  ],
+  "泡桐": [
+   {
+    "param": "年胸径增量（cm/年）",
+    "normal": "3–6",
+    "critical": "< 2",
+    "warn_raw": "< 1.2",
+    "warn_lo": -1.2,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩，桐粮间作）",
+    "normal": "3–6",
+    "critical": "< 2 或 > 10",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "材积生长量（m³/亩/年）",
+    "normal": "0.6–1.4",
+    "critical": "< 0.35",
+    "warn_raw": "< 0.2",
+    "warn_lo": -0.2,
+    "warn_hi": null
+   }
+  ],
+  "旱柳": [
+   {
+    "param": "年胸径增量（cm/年）",
+    "normal": "1.5–3",
+    "critical": "< 0.9",
+    "warn_raw": "< 0.6",
+    "warn_lo": -0.6,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "110–220",
+    "critical": "< 80 或 > 300",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "材积生长量（m³/亩/年）",
+    "normal": "0.6–1.4",
+    "critical": "< 0.35",
+    "warn_raw": "< 0.2",
+    "warn_lo": -0.2,
+    "warn_hi": null
+   }
+  ],
+  "榆树": [
+   {
+    "param": "年胸径增量（cm/年）",
+    "normal": "0.8–2",
+    "critical": "< 0.5",
+    "warn_raw": "< 0.3",
+    "warn_lo": -0.3,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "110–220",
+    "critical": "< 80 或 > 300",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "防风效益指数",
+    "normal": "> 0.7",
+    "critical": "< 0.5",
+    "warn_raw": "< 0.35",
+    "warn_lo": -0.35,
+    "warn_hi": null
+   }
+  ],
+  "白蜡": [
+   {
+    "param": "年胸径增量（cm/年）",
+    "normal": "1–2",
+    "critical": "< 0.6",
+    "warn_raw": "< 0.4",
+    "warn_lo": -0.4,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "110–220",
+    "critical": "< 80 或 > 300",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "白蜡产量（kg/亩，放虫林）",
+    "normal": "10–40",
+    "critical": "< 5",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   }
+  ],
+  "楸树": [
+   {
+    "param": "年胸径增量（cm/年）",
+    "normal": "1.5–3",
+    "critical": "< 0.9",
+    "warn_raw": "< 0.6",
+    "warn_lo": -0.6,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "55–110",
+    "critical": "< 35 或 > 150",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "材积生长量（m³/亩/年）",
+    "normal": "0.5–1.2",
+    "critical": "< 0.3",
+    "warn_raw": "< 0.18",
+    "warn_lo": -0.18,
+    "warn_hi": null
+   }
+  ],
+  "香樟": [
+   {
+    "param": "年胸径增量（cm/年）",
+    "normal": "1–2.5",
+    "critical": "< 0.6",
+    "warn_raw": "< 0.4",
+    "warn_lo": -0.4,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年，苗木与景观林）",
+    "normal": "10–20",
+    "critical": "> 30",
+    "warn_raw": "> 40",
+    "warn_lo": null,
+    "warn_hi": 40.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "30–80",
+    "critical": "< 20 或 > 120",
+    "warn_raw": "< 15",
+    "warn_lo": -15.0,
+    "warn_hi": null
+   },
+   {
+    "param": "冠幅年增量（m/年）",
+    "normal": "0.3–0.7",
+    "critical": "< 0.15",
+    "warn_raw": "< 0.1",
+    "warn_lo": -0.1,
+    "warn_hi": null
+   }
+  ],
+  "楠木": [
+   {
+    "param": "年高生长量（cm/年）",
+    "normal": "30–80",
+    "critical": "< 15",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "幼林荫蔽度（%）",
+    "normal": "30–50",
+    "critical": "< 15 或 > 70",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "材积生长量（m³/亩/年）",
+    "normal": "0.2–0.6",
+    "critical": "< 0.12",
+    "warn_raw": "< 0.08",
+    "warn_lo": -0.08,
+    "warn_hi": null
+   }
+  ],
+  "麻栎": [
+   {
+    "param": "年胸径增量（cm/年）",
+    "normal": "0.6–1.5",
+    "critical": "< 0.35",
+    "warn_raw": "< 0.25",
+    "warn_lo": -0.25,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "110–220",
+    "critical": "< 80 或 > 300",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "材积生长量（m³/亩/年）",
+    "normal": "0.3–0.8",
+    "critical": "< 0.2",
+    "warn_raw": "< 0.12",
+    "warn_lo": -0.12,
+    "warn_hi": null
+   }
+  ],
+  "白桦": [
+   {
+    "param": "年胸径增量（cm/年）",
+    "normal": "0.6–1.5",
+    "critical": "< 0.35",
+    "warn_raw": "< 0.25",
+    "warn_lo": -0.25,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "110–220",
+    "critical": "< 80 或 > 300",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "材积生长量（m³/亩/年）",
+    "normal": "0.3–0.8",
+    "critical": "< 0.2",
+    "warn_raw": "< 0.12",
+    "warn_lo": -0.12,
+    "warn_hi": null
+   }
+  ],
+  "水曲柳": [
+   {
+    "param": "年胸径增量（cm/年）",
+    "normal": "0.6–1.5",
+    "critical": "< 0.35",
+    "warn_raw": "< 0.25",
+    "warn_lo": -0.25,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "110–200",
+    "critical": "< 80 或 > 280",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "材积生长量（m³/亩/年）",
+    "normal": "0.3–0.8",
+    "critical": "< 0.2",
+    "warn_raw": "< 0.12",
+    "warn_lo": -0.12,
+    "warn_hi": null
+   }
+  ],
+  "柚木": [
+   {
+    "param": "年胸径增量（cm/年）",
+    "normal": "2–3.5",
+    "critical": "< 1.2",
+    "warn_raw": "< 0.8",
+    "warn_lo": -0.8,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "110–170",
+    "critical": "< 80 或 > 240",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "材积生长量（m³/亩/年）",
+    "normal": "0.6–1.4",
+    "critical": "< 0.35",
+    "warn_raw": "< 0.2",
+    "warn_lo": -0.2,
+    "warn_hi": null
+   }
+  ],
+  "马占相思": [
+   {
+    "param": "年胸径增量（cm/年）",
+    "normal": "2.5–4",
+    "critical": "< 1.5",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "110–200",
+    "critical": "< 80 或 > 280",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "材积生长量（m³/亩/年）",
+    "normal": "1.5–3.5",
+    "critical": "< 0.9",
+    "warn_raw": "< 0.6",
+    "warn_lo": -0.6,
+    "warn_hi": null
+   }
+  ],
+  "枫香": [
+   {
+    "param": "年胸径增量（cm/年）",
+    "normal": "1–2.5",
+    "critical": "< 0.6",
+    "warn_raw": "< 0.4",
+    "warn_lo": -0.4,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "110–200",
+    "critical": "< 80 或 > 280",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "材积生长量（m³/亩/年）",
+    "normal": "0.4–1.0",
+    "critical": "< 0.25",
+    "warn_raw": "< 0.15",
+    "warn_lo": -0.15,
+    "warn_hi": null
+   }
+  ],
+  "杜仲": [
+   {
+    "param": "树皮厚度（mm，8–10年生）",
+    "normal": "3–6",
+    "critical": "< 2",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年，叶用林）",
+    "normal": "10–20",
+    "critical": "> 30",
+    "warn_raw": "> 40",
+    "warn_lo": null,
+    "warn_hi": 40.0
+   },
+   {
+    "param": "栽植密度（株/亩，叶用林）",
+    "normal": "3000–6000",
+    "critical": "< 2000 或 > 8000",
+    "warn_raw": "< 1500",
+    "warn_lo": -1500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干树皮产量（kg/亩）",
+    "normal": "200–450",
+    "critical": "< 120",
+    "warn_raw": "< 80",
+    "warn_lo": -80.0,
+    "warn_hi": null
+   }
+  ],
+  "油茶": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "38–52",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "10–20",
+    "critical": "> 30",
+    "warn_raw": "> 40",
+    "warn_lo": null,
+    "warn_hi": 40.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "55–110",
+    "critical": "< 35 或 > 150",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜果产量（kg/亩）",
+    "normal": "600–1400",
+    "critical": "< 400",
+    "warn_raw": "< 280",
+    "warn_lo": -280.0,
+    "warn_hi": null
+   }
+  ],
+  "核桃": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "38–52",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "12–22",
+    "critical": "> 32",
+    "warn_raw": "> 42",
+    "warn_lo": null,
+    "warn_hi": 42.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "8–25",
+    "critical": "< 6 或 > 40",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "坚果产量（kg/亩）",
+    "normal": "120–300",
+    "critical": "< 70",
+    "warn_raw": "< 45",
+    "warn_lo": -45.0,
+    "warn_hi": null
+   }
+  ],
+  "板栗": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "38–52",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "20–40",
+    "critical": "< 12 或 > 60",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "坚果产量（kg/亩）",
+    "normal": "120–300",
+    "critical": "< 70",
+    "warn_raw": "< 45",
+    "warn_lo": -45.0,
+    "warn_hi": null
+   }
+  ],
+  "榛子": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "38–52",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "8–16",
+    "critical": "> 24",
+    "warn_raw": "> 32",
+    "warn_lo": null,
+    "warn_hi": 32.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "110–220",
+    "critical": "< 80 或 > 300",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "坚果产量（kg/亩）",
+    "normal": "60–160",
+    "critical": "< 35",
+    "warn_raw": "< 20",
+    "warn_lo": -20.0,
+    "warn_hi": null
+   }
+  ],
+  "油桐": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "38–52",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "8–16",
+    "critical": "> 24",
+    "warn_raw": "> 32",
+    "warn_lo": null,
+    "warn_hi": 32.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "20–40",
+    "critical": "< 12 或 > 55",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "桐籽产量（kg/亩）",
+    "normal": "100–300",
+    "critical": "< 60",
+    "warn_raw": "< 40",
+    "warn_lo": -40.0,
+    "warn_hi": null
+   }
+  ],
+  "乌桕": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "38–52",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "8–16",
+    "critical": "> 24",
+    "warn_raw": "> 32",
+    "warn_lo": null,
+    "warn_hi": 32.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "20–40",
+    "critical": "< 12 或 > 55",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "籽产量（kg/亩）",
+    "normal": "80–220",
+    "critical": "< 50",
+    "warn_raw": "< 30",
+    "warn_lo": -30.0,
+    "warn_hi": null
+   }
+  ],
+  "漆树": [
+   {
+    "param": "胸径（cm，割漆林）",
+    "normal": "12–22",
+    "critical": "< 8",
+    "warn_raw": "< 6",
+    "warn_lo": -6.0,
+    "warn_hi": null
+   },
+   {
+    "param": "割漆强度（口/株/年）",
+    "normal": "1–3",
+    "critical": "> 5",
+    "warn_raw": "> 7",
+    "warn_lo": null,
+    "warn_hi": 7.0
+   },
+   {
+    "param": "生漆产量（kg/亩/年）",
+    "normal": "2–6",
+    "critical": "< 1.2",
+    "warn_raw": "< 0.8",
+    "warn_lo": -0.8,
+    "warn_hi": null
+   }
+  ],
+  "桑树": [
+   {
+    "param": "桑叶产量（kg/亩/年）",
+    "normal": "2000–3500",
+    "critical": "< 1400",
+    "warn_raw": "< 1000",
+    "warn_lo": -1000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "25–40",
+    "critical": "> 50",
+    "warn_raw": "> 60",
+    "warn_lo": null,
+    "warn_hi": 60.0
+   },
+   {
+    "param": "栽植密度（株/亩，叶用）",
+    "normal": "1000–1500",
+    "critical": "< 700 或 > 2000",
+    "warn_raw": "< 500",
+    "warn_lo": -500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "蚕茧产量（kg/亩）",
+    "normal": "120–200",
+    "critical": "< 80",
+    "warn_raw": "< 50",
+    "warn_lo": -50.0,
+    "warn_hi": null
+   }
+  ],
+  "花椒": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "38–52",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "12–22",
+    "critical": "> 32",
+    "warn_raw": "> 42",
+    "warn_lo": null,
+    "warn_hi": 42.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "55–110",
+    "critical": "< 35 或 > 150",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干花椒产量（kg/亩）",
+    "normal": "120–300",
+    "critical": "< 70",
+    "warn_raw": "< 45",
+    "warn_lo": -45.0,
+    "warn_hi": null
+   }
+  ],
+  "八角": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "40–54",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "33–55",
+    "critical": "< 20 或 > 75",
+    "warn_raw": "< 16",
+    "warn_lo": -16.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干果产量（kg/亩）",
+    "normal": "60–160",
+    "critical": "< 35",
+    "warn_raw": "< 20",
+    "warn_lo": -20.0,
+    "warn_hi": null
+   }
+  ],
+  "肉桂": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "40–54",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "110–200",
+    "critical": "< 80 或 > 280",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "桂皮产量（kg/亩）",
+    "normal": "150–400",
+    "critical": "< 90",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   }
+  ],
+  "油橄榄": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "40–54",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "8–16",
+    "critical": "> 24",
+    "warn_raw": "> 32",
+    "warn_lo": null,
+    "warn_hi": 32.0
+   },
+   {
+    "param": "低温需冷量（≤7℃，h）",
+    "normal": "200–600",
+    "critical": "< 100",
+    "warn_raw": "< 50",
+    "warn_lo": -50.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜果产量（kg/亩）",
+    "normal": "400–900",
+    "critical": "< 250",
+    "warn_raw": "< 170",
+    "warn_lo": -170.0,
+    "warn_hi": null
+   }
+  ],
+  "山核桃": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "40–54",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "8–20",
+    "critical": "< 5 或 > 30",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "坚果产量（kg/亩）",
+    "normal": "60–150",
+    "critical": "< 35",
+    "warn_raw": "< 20",
+    "warn_lo": -20.0,
+    "warn_hi": null
+   }
+  ],
+  "文冠果": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "38–52",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "6–12",
+    "critical": "> 18",
+    "warn_raw": "> 24",
+    "warn_lo": null,
+    "warn_hi": 24.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "55–110",
+    "critical": "< 35 或 > 150",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种子产量（kg/亩）",
+    "normal": "40–120",
+    "critical": "< 20",
+    "warn_raw": "< 12",
+    "warn_lo": -12.0,
+    "warn_hi": null
+   }
+  ],
+  "棕榈": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "38–52",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/株/年）",
+    "normal": "0.1–0.3",
+    "critical": "> 0.5",
+    "warn_raw": "> 0.7",
+    "warn_lo": null,
+    "warn_hi": 0.7
+   },
+   {
+    "param": "冬季最低气温（℃）",
+    "normal": "> -8",
+    "critical": "< -12",
+    "warn_raw": "< -16",
+    "warn_lo": -16.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干棕皮产量（kg/亩/年）",
+    "normal": "40–120",
+    "critical": "< 25",
+    "warn_raw": "< 15",
+    "warn_lo": -15.0,
+    "warn_hi": null
+   }
+  ],
+  "巴旦木": [
+   {
+    "param": "叶色 SPAD",
+    "normal": "40–54",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "12–22",
+    "critical": "> 32",
+    "warn_raw": "> 42",
+    "warn_lo": null,
+    "warn_hi": 42.0
+   },
+   {
+    "param": "授粉树配置比例（%）",
+    "normal": "25–33",
+    "critical": "< 12",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "壳果产量（kg/亩）",
+    "normal": "80–200",
+    "critical": "< 50",
+    "warn_raw": "< 30",
+    "warn_lo": -30.0,
+    "warn_hi": null
+   }
+  ],
+  "栓皮栎": [
+   {
+    "param": "软木层厚度（mm，成熟树）",
+    "normal": "15–35",
+    "critical": "< 8",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "初植密度（株/亩）",
+    "normal": "80–160",
+    "critical": "< 55 或 > 220",
+    "warn_raw": "< 45",
+    "warn_lo": -45.0,
+    "warn_hi": null
+   },
+   {
+    "param": "软木产量（kg/亩/轮）",
+    "normal": "300–700",
+    "critical": "< 180",
+    "warn_raw": "< 120",
+    "warn_lo": -120.0,
+    "warn_hi": null
+   }
+  ],
+  "麻竹": [
+   {
+    "param": "新竹株数（株/丛）",
+    "normal": "6–12",
+    "critical": "< 3",
+    "warn_raw": "< 2",
+    "warn_lo": -2.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "25–45",
+    "critical": "> 60",
+    "warn_raw": "> 75",
+    "warn_lo": null,
+    "warn_hi": 75.0
+   },
+   {
+    "param": "丛间距（m）",
+    "normal": "4–6",
+    "critical": "< 3 或 > 8",
+    "warn_raw": "< 2.5",
+    "warn_lo": -2.5,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜笋产量（kg/亩）",
+    "normal": "1500–3000",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "雷竹": [
+   {
+    "param": "新竹株数（株/亩）",
+    "normal": "1500–3000",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   },
+   {
+    "param": "有机肥施用量（kg/亩/年）",
+    "normal": "2000–4000",
+    "critical": "< 1000",
+    "warn_raw": "< 500",
+    "warn_lo": -500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "覆盖物厚度（cm）",
+    "normal": "20–30",
+    "critical": "< 10 或 > 40",
+    "warn_raw": "< 6",
+    "warn_lo": -6.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜笋产量（kg/亩）",
+    "normal": "1500–2800",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "慈竹": [
+   {
+    "param": "新竹株数（株/丛）",
+    "normal": "8–15",
+    "critical": "< 4",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "15–30",
+    "critical": "> 40",
+    "warn_raw": "> 50",
+    "warn_lo": null,
+    "warn_hi": 50.0
+   },
+   {
+    "param": "丛间距（m）",
+    "normal": "3–5",
+    "critical": "< 2.2 或 > 7",
+    "warn_raw": "< 1.8",
+    "warn_lo": -1.8,
+    "warn_hi": null
+   },
+   {
+    "param": "竹秆产量（t/亩/年）",
+    "normal": "0.6–1.2",
+    "critical": "< 0.35",
+    "warn_raw": "< 0.22",
+    "warn_lo": -0.22,
+    "warn_hi": null
+   }
+  ],
+  "刚竹": [
+   {
+    "param": "新竹株数（株/亩）",
+    "normal": "150–300",
+    "critical": "< 90",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "有机肥施用量（kg/亩/年）",
+    "normal": "500–1000",
+    "critical": "< 200",
+    "warn_raw": "< 100",
+    "warn_lo": -100.0,
+    "warn_hi": null
+   },
+   {
+    "param": "留养新竹比例（%）",
+    "normal": "30–50",
+    "critical": "< 20",
+    "warn_raw": "< 12",
+    "warn_lo": -12.0,
+    "warn_hi": null
+   },
+   {
+    "param": "竹材产量（t/亩/年）",
+    "normal": "0.4–0.9",
+    "critical": "< 0.25",
+    "warn_raw": "< 0.15",
+    "warn_lo": -0.15,
+    "warn_hi": null
+   }
+  ],
+  "梭梭": [
+   {
+    "param": "同化枝含水量（%）",
+    "normal": "50–65",
+    "critical": "< 38",
+    "warn_raw": "< 30",
+    "warn_lo": -30.0,
+    "warn_hi": null
+   },
+   {
+    "param": "化学农药使用次数（次/年）",
+    "normal": "0–1",
+    "critical": "> 2",
+    "warn_raw": "> 4",
+    "warn_lo": null,
+    "warn_hi": 4.0
+   },
+   {
+    "param": "造林密度（株/亩）",
+    "normal": "55–110",
+    "critical": "< 35 或 > 150",
+    "warn_raw": "< 28",
+    "warn_lo": -28.0,
+    "warn_hi": null
+   },
+   {
+    "param": "固沙效益指数",
+    "normal": "> 0.7",
+    "critical": "< 0.5",
+    "warn_raw": "< 0.35",
+    "warn_lo": -0.35,
+    "warn_hi": null
+   }
+  ],
+  "柠条": [
+   {
+    "param": "年新枝长度（cm）",
+    "normal": "30–80",
+    "critical": "< 15",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "化学农药使用次数（次/年）",
+    "normal": "0–1",
+    "critical": "> 2",
+    "warn_raw": "> 4",
+    "warn_lo": null,
+    "warn_hi": 4.0
+   },
+   {
+    "param": "造林密度（丛/亩）",
+    "normal": "110–220",
+    "critical": "< 80 或 > 300",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "水土保持指数",
+    "normal": "> 0.7",
+    "critical": "< 0.5",
+    "warn_raw": "< 0.35",
+    "warn_lo": -0.35,
+    "warn_hi": null
+   }
+  ],
+  "胡杨": [
+   {
+    "param": "年胸径增量（cm/年）",
+    "normal": "0.3–1",
+    "critical": "< 0.15",
+    "warn_raw": "< 0.1",
+    "warn_lo": -0.1,
+    "warn_hi": null
+   },
+   {
+    "param": "化学农药使用次数（次/年）",
+    "normal": "0–1",
+    "critical": "> 2",
+    "warn_raw": "> 4",
+    "warn_lo": null,
+    "warn_hi": 4.0
+   },
+   {
+    "param": "地下水位深度（m）",
+    "normal": "2–6",
+    "critical": "< 1 或 > 10",
+    "warn_raw": "> 14",
+    "warn_lo": null,
+    "warn_hi": 14.0
+   },
+   {
+    "param": "生态价值指数",
+    "normal": "> 0.7",
+    "critical": "< 0.5",
+    "warn_raw": "< 0.35",
+    "warn_lo": -0.35,
+    "warn_hi": null
+   }
+  ],
+  "秋茄": [
+   {
+    "param": "胎生苗成活率（%）",
+    "normal": "> 70",
+    "critical": "< 50",
+    "warn_raw": "< 35",
+    "warn_lo": -35.0,
+    "warn_hi": null
+   },
+   {
+    "param": "化学农药使用次数（次/年）",
+    "normal": "0–1",
+    "critical": "> 1",
+    "warn_raw": "> 2",
+    "warn_lo": null,
+    "warn_hi": 2.0
+   },
+   {
+    "param": "造林密度（株/亩）",
+    "normal": "1000–2000",
+    "critical": "< 700 或 > 3000",
+    "warn_raw": "< 500",
+    "warn_lo": -500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "固碳量（t CO₂/亩/年）",
+    "normal": "1.5–3.5",
+    "critical": "< 0.9",
+    "warn_raw": "< 0.6",
+    "warn_lo": -0.6,
+    "warn_hi": null
+   }
+  ],
+  "人参": [
+   {
+    "param": "人参皂苷（Rg1+Re+Rb1）含量（%）",
+    "normal": "> 2.0",
+    "critical": "< 1.5",
+    "warn_raw": "< 1.0",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "土壤有机质（%）",
+    "normal": "4–8",
+    "critical": "< 2.5",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "遮荫度（%）",
+    "normal": "70–80",
+    "critical": "< 55 或 > 90",
+    "warn_raw": "< 45",
+    "warn_lo": -45.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干参产量（kg/亩，6年生）",
+    "normal": "150–300",
+    "critical": "< 90",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   }
+  ],
+  "三七": [
+   {
+    "param": "三七皂苷R1+人参皂苷Rg1+Rb1含量（%）",
+    "normal": "> 5",
+    "critical": "< 3.5",
+    "warn_raw": "< 2.5",
+    "warn_lo": -2.5,
+    "warn_hi": null
+   },
+   {
+    "param": "土壤有机质（%）",
+    "normal": "3–6",
+    "critical": "< 2",
+    "warn_raw": "< 1.2",
+    "warn_lo": -1.2,
+    "warn_hi": null
+   },
+   {
+    "param": "遮荫度（%）",
+    "normal": "70–80",
+    "critical": "< 55 或 > 90",
+    "warn_raw": "< 45",
+    "warn_lo": -45.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干根产量（kg/亩，3年生）",
+    "normal": "80–180",
+    "critical": "< 50",
+    "warn_raw": "< 30",
+    "warn_lo": -30.0,
+    "warn_hi": null
+   }
+  ],
+  "黄芪": [
+   {
+    "param": "黄芪甲苷含量（%）",
+    "normal": "> 0.08",
+    "critical": "< 0.06",
+    "warn_raw": "< 0.04",
+    "warn_lo": -0.04,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "3–6",
+    "critical": "> 10",
+    "warn_raw": "> 14",
+    "warn_lo": null,
+    "warn_hi": 14.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "20000–40000",
+    "critical": "< 12000 或 > 55000",
+    "warn_raw": "< 9000",
+    "warn_lo": -9000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干根产量（kg/亩，2年生）",
+    "normal": "250–500",
+    "critical": "< 150",
+    "warn_raw": "< 100",
+    "warn_lo": -100.0,
+    "warn_hi": null
+   }
+  ],
+  "当归": [
+   {
+    "param": "未熟抽薹率（%）",
+    "normal": "< 5",
+    "critical": "> 15",
+    "warn_raw": "> 30",
+    "warn_lo": null,
+    "warn_hi": 30.0
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "育苗期海拔适宜度（m）",
+    "normal": "2000–2800",
+    "critical": "< 1600 或 > 3200",
+    "warn_raw": "< 1400",
+    "warn_lo": -1400.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干根产量（kg/亩）",
+    "normal": "200–350",
+    "critical": "< 120",
+    "warn_raw": "< 80",
+    "warn_lo": -80.0,
+    "warn_hi": null
+   }
+  ],
+  "党参": [
+   {
+    "param": "党参炔苷含量（%）",
+    "normal": "> 0.04",
+    "critical": "< 0.03",
+    "warn_raw": "< 0.02",
+    "warn_lo": -0.02,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "4–8",
+    "critical": "> 12",
+    "warn_raw": "> 16",
+    "warn_lo": null,
+    "warn_hi": 16.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "30000–50000",
+    "critical": "< 20000 或 > 65000",
+    "warn_raw": "< 15000",
+    "warn_lo": -15000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干根产量（kg/亩，2年生）",
+    "normal": "200–400",
+    "critical": "< 120",
+    "warn_raw": "< 80",
+    "warn_lo": -80.0,
+    "warn_hi": null
+   }
+  ],
+  "丹参": [
+   {
+    "param": "丹参酮IIA含量（%）",
+    "normal": "> 0.20",
+    "critical": "< 0.15",
+    "warn_raw": "< 0.10",
+    "warn_lo": -0.1,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "8000–12000",
+    "critical": "< 5000 或 > 16000",
+    "warn_raw": "< 4000",
+    "warn_lo": -4000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干根产量（kg/亩）",
+    "normal": "200–400",
+    "critical": "< 120",
+    "warn_raw": "< 80",
+    "warn_lo": -80.0,
+    "warn_hi": null
+   }
+  ],
+  "甘草": [
+   {
+    "param": "甘草酸含量（%）",
+    "normal": "> 2.0",
+    "critical": "< 1.8",
+    "warn_raw": "< 1.2",
+    "warn_lo": -1.2,
+    "warn_hi": null
+   },
+   {
+    "param": "施磷量（kg P₂O₅/亩）",
+    "normal": "3–6",
+    "critical": "< 1.5",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "土壤含盐量（%）",
+    "normal": "< 0.5",
+    "critical": "> 0.9",
+    "warn_raw": "> 1.3",
+    "warn_lo": null,
+    "warn_hi": 1.3
+   },
+   {
+    "param": "干根产量（kg/亩，3年生）",
+    "normal": "250–450",
+    "critical": "< 150",
+    "warn_raw": "< 100",
+    "warn_lo": -100.0,
+    "warn_hi": null
+   }
+  ],
+  "枸杞": [
+   {
+    "param": "枸杞多糖含量（%）",
+    "normal": "> 3.0",
+    "critical": "< 2.0",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "12–20",
+    "critical": "> 30",
+    "warn_raw": "> 40",
+    "warn_lo": null,
+    "warn_hi": 40.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "220–330",
+    "critical": "< 160 或 > 450",
+    "warn_raw": "< 130",
+    "warn_lo": -130.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干果产量（kg/亩）",
+    "normal": "150–350",
+    "critical": "< 90",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   }
+  ],
+  "黄连": [
+   {
+    "param": "小檗碱含量（%，根茎）",
+    "normal": "> 5.5",
+    "critical": "< 4.5",
+    "warn_raw": "< 3.5",
+    "warn_lo": -3.5,
+    "warn_hi": null
+   },
+   {
+    "param": "有机肥施用量（kg/亩/年）",
+    "normal": "2000–4000",
+    "critical": "< 1000",
+    "warn_raw": "< 500",
+    "warn_lo": -500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "遮荫度（%）",
+    "normal": "70–85",
+    "critical": "< 55 或 > 92",
+    "warn_raw": "< 45",
+    "warn_lo": -45.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干根茎产量（kg/亩，5年生）",
+    "normal": "120–250",
+    "critical": "< 70",
+    "warn_raw": "< 45",
+    "warn_lo": -45.0,
+    "warn_hi": null
+   }
+  ],
+  "川芎": [
+   {
+    "param": "阿魏酸含量（%）",
+    "normal": "> 0.10",
+    "critical": "< 0.07",
+    "warn_raw": "< 0.05",
+    "warn_lo": -0.05,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "8000–12000",
+    "critical": "< 5500 或 > 16000",
+    "warn_raw": "< 4500",
+    "warn_lo": -4500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干根茎产量（kg/亩）",
+    "normal": "200–400",
+    "critical": "< 120",
+    "warn_raw": "< 80",
+    "warn_lo": -80.0,
+    "warn_hi": null
+   }
+  ],
+  "白术": [
+   {
+    "param": "白术内酯含量（%）",
+    "normal": "> 0.15",
+    "critical": "< 0.1",
+    "warn_raw": "< 0.07",
+    "warn_lo": -0.07,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "干根茎产量（kg/亩）",
+    "normal": "200–400",
+    "critical": "< 120",
+    "warn_raw": "< 80",
+    "warn_lo": -80.0,
+    "warn_hi": null
+   }
+  ],
+  "白芍": [
+   {
+    "param": "芍药苷含量（%）",
+    "normal": "> 1.6",
+    "critical": "< 1.2",
+    "warn_raw": "< 0.9",
+    "warn_lo": -0.9,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "干根产量（kg/亩，4年生）",
+    "normal": "250–500",
+    "critical": "< 150",
+    "warn_raw": "< 100",
+    "warn_lo": -100.0,
+    "warn_hi": null
+   }
+  ],
+  "地黄": [
+   {
+    "param": "梓醇含量（%）",
+    "normal": "> 0.2",
+    "critical": "< 0.15",
+    "warn_raw": "< 0.1",
+    "warn_lo": -0.1,
+    "warn_hi": null
+   },
+   {
+    "param": "施钾量（kg K₂O/亩）",
+    "normal": "10–18",
+    "critical": "< 6",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "轮作间隔（年）",
+    "normal": "> 8",
+    "critical": "< 4",
+    "warn_raw": "< 2",
+    "warn_lo": -2.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜根产量（kg/亩）",
+    "normal": "1500–2500",
+    "critical": "< 1000",
+    "warn_raw": "< 700",
+    "warn_lo": -700.0,
+    "warn_hi": null
+   }
+  ],
+  "山茱萸": [
+   {
+    "param": "莫诺苷+马钱苷含量（%）",
+    "normal": "> 1.2",
+    "critical": "< 0.9",
+    "warn_raw": "< 0.7",
+    "warn_lo": -0.7,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩，成年树）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "40–70",
+    "critical": "< 25 或 > 100",
+    "warn_raw": "< 20",
+    "warn_lo": -20.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干果肉产量（kg/亩）",
+    "normal": "40–100",
+    "critical": "< 25",
+    "warn_raw": "< 15",
+    "warn_lo": -15.0,
+    "warn_hi": null
+   }
+  ],
+  "金银花": [
+   {
+    "param": "绿原酸含量（%，干花蕾）",
+    "normal": "> 1.5",
+    "critical": "< 1.0",
+    "warn_raw": "< 0.7",
+    "warn_lo": -0.7,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "12–20",
+    "critical": "> 30",
+    "warn_raw": "> 40",
+    "warn_lo": null,
+    "warn_hi": 40.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "220–330",
+    "critical": "< 160 或 > 450",
+    "warn_raw": "< 130",
+    "warn_lo": -130.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干花产量（kg/亩）",
+    "normal": "60–150",
+    "critical": "< 35",
+    "warn_raw": "< 20",
+    "warn_lo": -20.0,
+    "warn_hi": null
+   }
+  ],
+  "杭白菊": [
+   {
+    "param": "绿原酸+黄酮含量（%）",
+    "normal": "> 0.3",
+    "critical": "< 0.2",
+    "warn_raw": "< 0.12",
+    "warn_lo": -0.12,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "12–20",
+    "critical": "> 30",
+    "warn_raw": "> 40",
+    "warn_lo": null,
+    "warn_hi": 40.0
+   },
+   {
+    "param": "干花产量（kg/亩）",
+    "normal": "60–130",
+    "critical": "< 35",
+    "warn_raw": "< 22",
+    "warn_lo": -22.0,
+    "warn_hi": null
+   }
+  ],
+  "菘蓝": [
+   {
+    "param": "靛玉红/（R,S）-告依春含量（%，根）",
+    "normal": "> 0.04",
+    "critical": "< 0.03",
+    "warn_raw": "< 0.02",
+    "warn_lo": -0.02,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "40000–60000",
+    "critical": "< 28000 或 > 75000",
+    "warn_raw": "< 22000",
+    "warn_lo": -22000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干根产量（kg/亩）",
+    "normal": "250–450",
+    "critical": "< 150",
+    "warn_raw": "< 100",
+    "warn_lo": -100.0,
+    "warn_hi": null
+   }
+  ],
+  "柴胡": [
+   {
+    "param": "柴胡皂苷a+d含量（%）",
+    "normal": "> 0.3",
+    "critical": "< 0.2",
+    "warn_raw": "< 0.12",
+    "warn_lo": -0.12,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "4–8",
+    "critical": "> 12",
+    "warn_raw": "> 16",
+    "warn_lo": null,
+    "warn_hi": 16.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "40000–80000",
+    "critical": "< 25000 或 > 100000",
+    "warn_raw": "< 20000",
+    "warn_lo": -20000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干根产量（kg/亩，2年生）",
+    "normal": "100–220",
+    "critical": "< 60",
+    "warn_raw": "< 40",
+    "warn_lo": -40.0,
+    "warn_hi": null
+   }
+  ],
+  "黄芩": [
+   {
+    "param": "黄芩苷含量（%）",
+    "normal": "> 9.0",
+    "critical": "< 7.5",
+    "warn_raw": "< 6.0",
+    "warn_lo": -6.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "4–8",
+    "critical": "> 12",
+    "warn_raw": "> 16",
+    "warn_lo": null,
+    "warn_hi": 16.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "10000–20000",
+    "critical": "< 7000 或 > 26000",
+    "warn_raw": "< 5500",
+    "warn_lo": -5500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干根产量（kg/亩，2年生）",
+    "normal": "150–300",
+    "critical": "< 90",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   }
+  ],
+  "麦冬": [
+   {
+    "param": "麦冬总皂苷含量（%）",
+    "normal": "> 0.12",
+    "critical": "< 0.08",
+    "warn_raw": "< 0.05",
+    "warn_lo": -0.05,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "80000–120000",
+    "critical": "< 55000 或 > 150000",
+    "warn_raw": "< 45000",
+    "warn_lo": -45000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干块根产量（kg/亩）",
+    "normal": "150–300",
+    "critical": "< 90",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   }
+  ],
+  "天麻": [
+   {
+    "param": "蜜环菌菌索长度（cm/穴）",
+    "normal": "> 80",
+    "critical": "< 40",
+    "warn_raw": "< 25",
+    "warn_lo": -25.0,
+    "warn_hi": null
+   },
+   {
+    "param": "菌材（树棒）用量（kg/穴）",
+    "normal": "8–15",
+    "critical": "< 4",
+    "warn_raw": "< 2",
+    "warn_lo": -2.0,
+    "warn_hi": null
+   },
+   {
+    "param": "窖内温度（℃，生长期）",
+    "normal": "15–25",
+    "critical": "< 8 或 > 28",
+    "warn_raw": "> 30",
+    "warn_lo": null,
+    "warn_hi": 30.0
+   },
+   {
+    "param": "鲜天麻产量（kg/m²）",
+    "normal": "8–15",
+    "critical": "< 4",
+    "warn_raw": "< 2.5",
+    "warn_lo": -2.5,
+    "warn_hi": null
+   }
+  ],
+  "铁皮石斛": [
+   {
+    "param": "多糖含量（%）",
+    "normal": "> 25",
+    "critical": "< 20",
+    "warn_raw": "< 15",
+    "warn_lo": -15.0,
+    "warn_hi": null
+   },
+   {
+    "param": "营养液EC（mS/cm）",
+    "normal": "0.8–1.5",
+    "critical": "> 2.5",
+    "warn_raw": "> 3.5",
+    "warn_lo": null,
+    "warn_hi": 3.5
+   },
+   {
+    "param": "空气湿度（%）",
+    "normal": "65–85",
+    "critical": "< 45 或 > 95",
+    "warn_raw": "< 35",
+    "warn_lo": -35.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜条产量（kg/亩，保护地）",
+    "normal": "600–1200",
+    "critical": "< 350",
+    "warn_raw": "< 250",
+    "warn_lo": -250.0,
+    "warn_hi": null
+   }
+  ],
+  "厚朴": [
+   {
+    "param": "厚朴酚+和厚朴酚含量（%）",
+    "normal": "> 2.0",
+    "critical": "< 1.5",
+    "warn_raw": "< 1.0",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "造林密度（株/亩）",
+    "normal": "110–220",
+    "critical": "< 80 或 > 300",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干皮产量（kg/亩）",
+    "normal": "400–900",
+    "critical": "< 250",
+    "warn_raw": "< 170",
+    "warn_lo": -170.0,
+    "warn_hi": null
+   }
+  ],
+  "艾草": [
+   {
+    "param": "挥发油含量（%，干叶）",
+    "normal": "0.5–1.2",
+    "critical": "< 0.3",
+    "warn_raw": "< 0.2",
+    "warn_lo": -0.2,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "15–25",
+    "critical": "> 35",
+    "warn_raw": "> 45",
+    "warn_lo": null,
+    "warn_hi": 45.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "8000–14000",
+    "critical": "< 5500 或 > 18000",
+    "warn_raw": "< 4500",
+    "warn_lo": -4500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干叶产量（kg/亩/年）",
+    "normal": "250–500",
+    "critical": "< 150",
+    "warn_raw": "< 100",
+    "warn_lo": -100.0,
+    "warn_hi": null
+   }
+  ],
+  "桔梗": [
+   {
+    "param": "桔梗皂苷D含量（%）",
+    "normal": "> 0.1",
+    "critical": "< 0.07",
+    "warn_raw": "< 0.05",
+    "warn_lo": -0.05,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "6–10",
+    "critical": "> 15",
+    "warn_raw": "> 20",
+    "warn_lo": null,
+    "warn_hi": 20.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "30000–60000",
+    "critical": "< 20000 或 > 80000",
+    "warn_raw": "< 15000",
+    "warn_lo": -15000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干根产量（kg/亩，2年生）",
+    "normal": "250–450",
+    "critical": "< 150",
+    "warn_raw": "< 100",
+    "warn_lo": -100.0,
+    "warn_hi": null
+   }
+  ],
+  "浙贝母": [
+   {
+    "param": "贝母素甲+乙含量（%）",
+    "normal": "> 0.08",
+    "critical": "< 0.06",
+    "warn_raw": "< 0.04",
+    "warn_lo": -0.04,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "鲜鳞茎产量（kg/亩）",
+    "normal": "1000–2000",
+    "critical": "< 650",
+    "warn_raw": "< 450",
+    "warn_lo": -450.0,
+    "warn_hi": null
+   }
+  ],
+  "牡丹皮": [
+   {
+    "param": "丹皮酚含量（%）",
+    "normal": "> 1.2",
+    "critical": "< 0.9",
+    "warn_raw": "< 0.6",
+    "warn_lo": -0.6,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "2500–4000",
+    "critical": "< 1800 或 > 5500",
+    "warn_raw": "< 1500",
+    "warn_lo": -1500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干根皮产量（kg/亩，4年生）",
+    "normal": "150–300",
+    "critical": "< 90",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   }
+  ],
+  "罗汉果": [
+   {
+    "param": "甜苷V含量（%，干果）",
+    "normal": "> 0.8",
+    "critical": "< 0.6",
+    "warn_raw": "< 0.4",
+    "warn_lo": -0.4,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "15–25",
+    "critical": "> 35",
+    "warn_raw": "> 45",
+    "warn_lo": null,
+    "warn_hi": 45.0
+   },
+   {
+    "param": "雌雄株配置比例（雌:雄）",
+    "normal": "10:1–15:1",
+    "critical": "< 6:1",
+    "warn_raw": "< 4:1",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜果产量（个/亩）",
+    "normal": "10000–20000",
+    "critical": "< 6000",
+    "warn_raw": "< 4000",
+    "warn_lo": -4000.0,
+    "warn_hi": null
+   }
+  ],
+  "砂仁": [
+   {
+    "param": "挥发油含量（%，干果）",
+    "normal": "> 3.0",
+    "critical": "< 2.0",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "有机肥施用量（kg/亩/年）",
+    "normal": "1000–2000",
+    "critical": "< 500",
+    "warn_raw": "< 250",
+    "warn_lo": -250.0,
+    "warn_hi": null
+   },
+   {
+    "param": "林下荫蔽度（%）",
+    "normal": "60–80",
+    "critical": "< 40 或 > 90",
+    "warn_raw": "< 30",
+    "warn_lo": -30.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干果产量（kg/亩）",
+    "normal": "30–80",
+    "critical": "< 18",
+    "warn_raw": "< 12",
+    "warn_lo": -12.0,
+    "warn_hi": null
+   }
+  ],
+  "白及": [
+   {
+    "param": "块茎多糖含量（%）",
+    "normal": "> 20",
+    "critical": "< 14",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "有机肥施用量（kg/亩/年）",
+    "normal": "2000–3000",
+    "critical": "< 1000",
+    "warn_raw": "< 500",
+    "warn_lo": -500.0,
+    "warn_hi": null
+   },
+   {
+    "param": "遮荫度（%）",
+    "normal": "40–60",
+    "critical": "< 20 或 > 80",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜块茎产量（kg/亩，3年生）",
+    "normal": "800–1500",
+    "critical": "< 500",
+    "warn_raw": "< 350",
+    "warn_lo": -350.0,
+    "warn_hi": null
+   }
+  ],
+  "玄参": [
+   {
+    "param": "哈巴苷+哈巴俄苷含量（%）",
+    "normal": "> 0.45",
+    "critical": "< 0.3",
+    "warn_raw": "< 0.2",
+    "warn_lo": -0.2,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "3500–5500",
+    "critical": "< 2500 或 > 7000",
+    "warn_raw": "< 2000",
+    "warn_lo": -2000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干根产量（kg/亩）",
+    "normal": "250–450",
+    "critical": "< 150",
+    "warn_raw": "< 100",
+    "warn_lo": -100.0,
+    "warn_hi": null
+   }
+  ],
+  "百合": [
+   {
+    "param": "花蕾数（个/枝）",
+    "normal": "4–8",
+    "critical": "< 2",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施钾量（kg K₂O/亩）",
+    "normal": "10–18",
+    "critical": "< 6",
+    "warn_raw": "< 4",
+    "warn_lo": -4.0,
+    "warn_hi": null
+   },
+   {
+    "param": "种球周径（cm）",
+    "normal": "14–18",
+    "critical": "< 12",
+    "warn_raw": "< 10",
+    "warn_lo": -10.0,
+    "warn_hi": null
+   },
+   {
+    "param": "切花合格率（%）",
+    "normal": "> 85",
+    "critical": "< 65",
+    "warn_raw": "< 50",
+    "warn_lo": -50.0,
+    "warn_hi": null
+   }
+  ],
+  "月季": [
+   {
+    "param": "花枝长度（cm，切花）",
+    "normal": "50–80",
+    "critical": "< 35",
+    "warn_raw": "< 25",
+    "warn_lo": -25.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "20–35",
+    "critical": "> 45",
+    "warn_raw": "> 55",
+    "warn_lo": null,
+    "warn_hi": 55.0
+   },
+   {
+    "param": "栽植密度（株/亩，切花）",
+    "normal": "3500–5500",
+    "critical": "< 2500 或 > 7000",
+    "warn_raw": "< 2000",
+    "warn_lo": -2000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "切花年产量（枝/亩）",
+    "normal": "40000–80000",
+    "critical": "< 25000",
+    "warn_raw": "< 15000",
+    "warn_lo": -15000.0,
+    "warn_hi": null
+   }
+  ],
+  "玫瑰": [
+   {
+    "param": "鲜花含油率（%）",
+    "normal": "0.03–0.06",
+    "critical": "< 0.02",
+    "warn_raw": "< 0.012",
+    "warn_lo": -0.012,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "15–25",
+    "critical": "> 35",
+    "warn_raw": "> 45",
+    "warn_lo": null,
+    "warn_hi": 45.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "1500–2500",
+    "critical": "< 1000 或 > 3200",
+    "warn_raw": "< 800",
+    "warn_lo": -800.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜花蕾产量（kg/亩）",
+    "normal": "250–600",
+    "critical": "< 150",
+    "warn_raw": "< 100",
+    "warn_lo": -100.0,
+    "warn_hi": null
+   }
+  ],
+  "切花菊": [
+   {
+    "param": "花径（cm，大菊）",
+    "normal": "10–16",
+    "critical": "< 7",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "20–35",
+    "critical": "> 45",
+    "warn_raw": "> 55",
+    "warn_lo": null,
+    "warn_hi": 55.0
+   },
+   {
+    "param": "短日处理时长（h/d，催花期）",
+    "normal": "10–11",
+    "critical": "> 13",
+    "warn_raw": "> 14",
+    "warn_lo": null,
+    "warn_hi": 14.0
+   },
+   {
+    "param": "切花产量（枝/亩/茬）",
+    "normal": "30000–45000",
+    "critical": "< 20000",
+    "warn_raw": "< 14000",
+    "warn_lo": -14000.0,
+    "warn_hi": null
+   }
+  ],
+  "牡丹": [
+   {
+    "param": "花径（cm）",
+    "normal": "14–22",
+    "critical": "< 10",
+    "warn_raw": "< 8",
+    "warn_lo": -8.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "800–1500",
+    "critical": "< 550 或 > 2000",
+    "warn_raw": "< 450",
+    "warn_lo": -450.0,
+    "warn_hi": null
+   },
+   {
+    "param": "切花/盆花合格率（%）",
+    "normal": "> 80",
+    "critical": "< 60",
+    "warn_raw": "< 45",
+    "warn_lo": -45.0,
+    "warn_hi": null
+   }
+  ],
+  "芍药": [
+   {
+    "param": "花径（cm）",
+    "normal": "12–18",
+    "critical": "< 8",
+    "warn_raw": "< 6",
+    "warn_lo": -6.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "1500–2500",
+    "critical": "< 1000 或 > 3200",
+    "warn_raw": "< 800",
+    "warn_lo": -800.0,
+    "warn_hi": null
+   },
+   {
+    "param": "切花产量（枝/亩）",
+    "normal": "10000–20000",
+    "critical": "< 6500",
+    "warn_raw": "< 4500",
+    "warn_lo": -4500.0,
+    "warn_hi": null
+   }
+  ],
+  "春兰": [
+   {
+    "param": "叶片SPAD值",
+    "normal": "36–50",
+    "critical": "< 28",
+    "warn_raw": "< 22",
+    "warn_lo": -22.0,
+    "warn_hi": null
+   },
+   {
+    "param": "稀释营养液氮浓度（mg/L）",
+    "normal": "50–150",
+    "critical": "> 300",
+    "warn_raw": "> 450",
+    "warn_lo": null,
+    "warn_hi": 450.0
+   },
+   {
+    "param": "遮荫度（%）",
+    "normal": "60–80",
+    "critical": "< 40 或 > 90",
+    "warn_raw": "< 30",
+    "warn_lo": -30.0,
+    "warn_hi": null
+   },
+   {
+    "param": "开花率（%）",
+    "normal": "> 60",
+    "critical": "< 40",
+    "warn_raw": "< 25",
+    "warn_lo": -25.0,
+    "warn_hi": null
+   }
+  ],
+  "郁金香": [
+   {
+    "param": "花茎长度（cm）",
+    "normal": "30–45",
+    "critical": "< 20",
+    "warn_raw": "< 15",
+    "warn_lo": -15.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "种球低温处理时长（周，5℃）",
+    "normal": "10–16",
+    "critical": "< 6",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "切花合格率（%）",
+    "normal": "> 85",
+    "critical": "< 65",
+    "warn_raw": "< 50",
+    "warn_lo": -50.0,
+    "warn_hi": null
+   }
+  ],
+  "康乃馨": [
+   {
+    "param": "花径（cm）",
+    "normal": "5–7",
+    "critical": "< 4",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "15–25",
+    "critical": "> 35",
+    "warn_raw": "> 45",
+    "warn_lo": null,
+    "warn_hi": 45.0
+   },
+   {
+    "param": "设施夜温（℃）",
+    "normal": "10–14",
+    "critical": "< 6 或 > 18",
+    "warn_raw": "> 22",
+    "warn_lo": null,
+    "warn_hi": 22.0
+   },
+   {
+    "param": "切花合格率（%）",
+    "normal": "> 85",
+    "critical": "< 65",
+    "warn_raw": "< 50",
+    "warn_lo": -50.0,
+    "warn_hi": null
+   }
+  ],
+  "荷花": [
+   {
+    "param": "立叶数（片/m²）",
+    "normal": "8–15",
+    "critical": "< 4",
+    "warn_raw": "< 2",
+    "warn_lo": -2.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "8–14",
+    "critical": "> 20",
+    "warn_raw": "> 26",
+    "warn_lo": null,
+    "warn_hi": 26.0
+   },
+   {
+    "param": "水层深度（cm）",
+    "normal": "10–40",
+    "critical": "< 5 或 > 80",
+    "warn_raw": "> 110",
+    "warn_lo": null,
+    "warn_hi": 110.0
+   },
+   {
+    "param": "花期长度（d）",
+    "normal": "60–90",
+    "critical": "< 40",
+    "warn_raw": "< 25",
+    "warn_lo": -25.0,
+    "warn_hi": null
+   }
+  ],
+  "桂花": [
+   {
+    "param": "SPAD值",
+    "normal": "40–54",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年，景观林）",
+    "normal": "10–18",
+    "critical": "> 26",
+    "warn_raw": "> 34",
+    "warn_lo": null,
+    "warn_hi": 34.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "40–80",
+    "critical": "< 25 或 > 110",
+    "warn_raw": "< 20",
+    "warn_lo": -20.0,
+    "warn_hi": null
+   },
+   {
+    "param": "冠幅年增量（cm/年）",
+    "normal": "20–40",
+    "critical": "< 10",
+    "warn_raw": "< 6",
+    "warn_lo": -6.0,
+    "warn_hi": null
+   }
+  ],
+  "茉莉": [
+   {
+    "param": "SPAD值",
+    "normal": "40–54",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "25–40",
+    "critical": "> 50",
+    "warn_raw": "> 60",
+    "warn_lo": null,
+    "warn_hi": 60.0
+   },
+   {
+    "param": "栽植密度（株/亩）",
+    "normal": "1800–2600",
+    "critical": "< 1300 或 > 3200",
+    "warn_raw": "< 1000",
+    "warn_lo": -1000.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜花产量（kg/亩）",
+    "normal": "200–450",
+    "critical": "< 120",
+    "warn_raw": "< 80",
+    "warn_lo": -80.0,
+    "warn_hi": null
+   }
+  ],
+  "山茶": [
+   {
+    "param": "SPAD值",
+    "normal": "40–54",
+    "critical": "< 32",
+    "warn_raw": "< 26",
+    "warn_lo": -26.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（g/盆/年，盆栽）",
+    "normal": "3–8",
+    "critical": "> 12",
+    "warn_raw": "> 16",
+    "warn_lo": null,
+    "warn_hi": 16.0
+   },
+   {
+    "param": "土壤 pH",
+    "normal": "4.5–6.0",
+    "critical": "< 4.0 或 > 7.0",
+    "warn_raw": "< 3.6",
+    "warn_lo": -3.6,
+    "warn_hi": null
+   },
+   {
+    "param": "盆花合格率（%）",
+    "normal": "> 80",
+    "critical": "< 60",
+    "warn_raw": "< 45",
+    "warn_lo": -45.0,
+    "warn_hi": null
+   }
+  ],
+  "杜鹃": [
+   {
+    "param": "SPAD值",
+    "normal": "38–52",
+    "critical": "< 30",
+    "warn_raw": "< 24",
+    "warn_lo": -24.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（g/盆/年，盆栽）",
+    "normal": "2–6",
+    "critical": "> 10",
+    "warn_raw": "> 14",
+    "warn_lo": null,
+    "warn_hi": 14.0
+   },
+   {
+    "param": "基质 pH",
+    "normal": "4.5–5.5",
+    "critical": "< 4.0 或 > 6.2",
+    "warn_raw": "< 3.6",
+    "warn_lo": -3.6,
+    "warn_hi": null
+   },
+   {
+    "param": "盆花合格率（%）",
+    "normal": "> 80",
+    "critical": "< 60",
+    "warn_raw": "< 45",
+    "warn_lo": -45.0,
+    "warn_hi": null
+   }
+  ],
+  "蝴蝶兰": [
+   {
+    "param": "叶片数（片，催花前）",
+    "normal": "4–6",
+    "critical": "< 3",
+    "warn_raw": "< 2",
+    "warn_lo": -2.0,
+    "warn_hi": null
+   },
+   {
+    "param": "营养液EC（mS/cm）",
+    "normal": "0.8–1.5",
+    "critical": "> 2.5",
+    "warn_raw": "> 3.5",
+    "warn_lo": null,
+    "warn_hi": 3.5
+   },
+   {
+    "param": "催花期夜温（℃）",
+    "normal": "18–20",
+    "critical": "< 14 或 > 24",
+    "warn_raw": "> 28",
+    "warn_lo": null,
+    "warn_hi": 28.0
+   },
+   {
+    "param": "花期合格率（%）",
+    "normal": "> 85",
+    "critical": "< 65",
+    "warn_raw": "< 50",
+    "warn_lo": -50.0,
+    "warn_hi": null
+   }
+  ],
+  "狗牙根": [
+   {
+    "param": "草坪盖度（%）",
+    "normal": "> 95",
+    "critical": "< 85",
+    "warn_raw": "< 75",
+    "warn_lo": -75.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（g N/m²/年）",
+    "normal": "20–40",
+    "critical": "> 60",
+    "warn_raw": "> 80",
+    "warn_lo": null,
+    "warn_hi": 80.0
+   },
+   {
+    "param": "修剪高度（cm）",
+    "normal": "2–4",
+    "critical": "< 1.2 或 > 6",
+    "warn_raw": "> 8",
+    "warn_lo": null,
+    "warn_hi": 8.0
+   },
+   {
+    "param": "绿期（d/年）",
+    "normal": "> 240",
+    "critical": "< 180",
+    "warn_raw": "< 140",
+    "warn_lo": -140.0,
+    "warn_hi": null
+   }
+  ],
+  "紫花苜蓿": [
+   {
+    "param": "粗蛋白含量（%，初花期）",
+    "normal": "18–22",
+    "critical": "< 15",
+    "warn_raw": "< 12",
+    "warn_lo": -12.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施磷量（kg P₂O₅/亩/年）",
+    "normal": "5–10",
+    "critical": "< 3",
+    "warn_raw": "< 2",
+    "warn_lo": -2.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干草产量（kg/亩/年）",
+    "normal": "800–1500",
+    "critical": "< 500",
+    "warn_raw": "< 350",
+    "warn_lo": -350.0,
+    "warn_hi": null
+   }
+  ],
+  "白三叶": [
+   {
+    "param": "粗蛋白含量（%）",
+    "normal": "20–26",
+    "critical": "< 16",
+    "warn_raw": "< 12",
+    "warn_lo": -12.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施磷量（kg P₂O₅/亩/年）",
+    "normal": "4–8",
+    "critical": "< 2",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "混播比例（豆科，%）",
+    "normal": "20–40",
+    "critical": "< 10 或 > 60",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干草产量（kg/亩/年）",
+    "normal": "400–800",
+    "critical": "< 250",
+    "warn_raw": "< 180",
+    "warn_lo": -180.0,
+    "warn_hi": null
+   }
+  ],
+  "红三叶": [
+   {
+    "param": "粗蛋白含量（%）",
+    "normal": "17–22",
+    "critical": "< 14",
+    "warn_raw": "< 11",
+    "warn_lo": -11.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施磷量（kg P₂O₅/亩/年）",
+    "normal": "4–8",
+    "critical": "< 2",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干草产量（kg/亩/年）",
+    "normal": "500–900",
+    "critical": "< 300",
+    "warn_raw": "< 200",
+    "warn_lo": -200.0,
+    "warn_hi": null
+   }
+  ],
+  "多年生黑麦草": [
+   {
+    "param": "粗蛋白含量（%）",
+    "normal": "14–20",
+    "critical": "< 11",
+    "warn_raw": "< 9",
+    "warn_lo": -9.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "15–30",
+    "critical": "> 40",
+    "warn_raw": "> 50",
+    "warn_lo": null,
+    "warn_hi": 50.0
+   },
+   {
+    "param": "刈割留茬高度（cm）",
+    "normal": "4–8",
+    "critical": "< 2.5 或 > 12",
+    "warn_raw": "< 2",
+    "warn_lo": -2.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干草产量（kg/亩/年）",
+    "normal": "600–1200",
+    "critical": "< 400",
+    "warn_raw": "< 280",
+    "warn_lo": -280.0,
+    "warn_hi": null
+   }
+  ],
+  "高羊茅": [
+   {
+    "param": "粗蛋白含量（%）",
+    "normal": "12–18",
+    "critical": "< 10",
+    "warn_raw": "< 8",
+    "warn_lo": -8.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "15–30",
+    "critical": "> 40",
+    "warn_raw": "> 50",
+    "warn_lo": null,
+    "warn_hi": 50.0
+   },
+   {
+    "param": "播种量（kg/亩）",
+    "normal": "2–4",
+    "critical": "< 1.5 或 > 6",
+    "warn_raw": "< 1.2",
+    "warn_lo": -1.2,
+    "warn_hi": null
+   },
+   {
+    "param": "干草产量（kg/亩/年）",
+    "normal": "600–1100",
+    "critical": "< 400",
+    "warn_raw": "< 280",
+    "warn_lo": -280.0,
+    "warn_hi": null
+   }
+  ],
+  "无芒雀麦": [
+   {
+    "param": "粗蛋白含量（%，抽穗期）",
+    "normal": "10–15",
+    "critical": "< 8",
+    "warn_raw": "< 6",
+    "warn_lo": -6.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "8–15",
+    "critical": "> 22",
+    "warn_raw": "> 30",
+    "warn_lo": null,
+    "warn_hi": 30.0
+   },
+   {
+    "param": "干草产量（kg/亩/年）",
+    "normal": "400–800",
+    "critical": "< 250",
+    "warn_raw": "< 170",
+    "warn_lo": -170.0,
+    "warn_hi": null
+   }
+  ],
+  "羊草": [
+   {
+    "param": "粗蛋白含量（%，抽穗期）",
+    "normal": "10–16",
+    "critical": "< 8",
+    "warn_raw": "< 6",
+    "warn_lo": -6.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "5–12",
+    "critical": "> 18",
+    "warn_raw": "> 24",
+    "warn_lo": null,
+    "warn_hi": 24.0
+   },
+   {
+    "param": "放牧/刈割强度（利用率，%）",
+    "normal": "40–60",
+    "critical": "< 20 或 > 75",
+    "warn_raw": "> 85",
+    "warn_lo": null,
+    "warn_hi": 85.0
+   },
+   {
+    "param": "干草产量（kg/亩/年）",
+    "normal": "150–350",
+    "critical": "< 90",
+    "warn_raw": "< 60",
+    "warn_lo": -60.0,
+    "warn_hi": null
+   }
+  ],
+  "披碱草": [
+   {
+    "param": "粗蛋白含量（%，抽穗期）",
+    "normal": "9–14",
+    "critical": "< 7",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "6–12",
+    "critical": "> 18",
+    "warn_raw": "> 24",
+    "warn_lo": null,
+    "warn_hi": 24.0
+   },
+   {
+    "param": "播种量（kg/亩）",
+    "normal": "1.5–3",
+    "critical": "< 1 或 > 4.5",
+    "warn_raw": "< 0.8",
+    "warn_lo": -0.8,
+    "warn_hi": null
+   },
+   {
+    "param": "干草产量（kg/亩/年）",
+    "normal": "300–600",
+    "critical": "< 180",
+    "warn_raw": "< 120",
+    "warn_lo": -120.0,
+    "warn_hi": null
+   }
+  ],
+  "沙打旺": [
+   {
+    "param": "粗蛋白含量（%，现蕾期）",
+    "normal": "16–22",
+    "critical": "< 12",
+    "warn_raw": "< 9",
+    "warn_lo": -9.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施磷量（kg P₂O₅/亩/年）",
+    "normal": "3–6",
+    "critical": "< 1.5",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "播种量（kg/亩）",
+    "normal": "0.3–0.8",
+    "critical": "< 0.2 或 > 1.2",
+    "warn_raw": "< 0.15",
+    "warn_lo": -0.15,
+    "warn_hi": null
+   },
+   {
+    "param": "干草产量（kg/亩/年）",
+    "normal": "400–900",
+    "critical": "< 250",
+    "warn_raw": "< 170",
+    "warn_lo": -170.0,
+    "warn_hi": null
+   }
+  ],
+  "紫云英": [
+   {
+    "param": "根瘤数（个/株，盛花期）",
+    "normal": "30–80",
+    "critical": "< 15",
+    "warn_raw": "< 8",
+    "warn_lo": -8.0,
+    "warn_hi": null
+   },
+   {
+    "param": "固氮量（kg N/亩）",
+    "normal": "4–8",
+    "critical": "< 2.5",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "播种量（kg/亩）",
+    "normal": "2–3",
+    "critical": "< 1.5 或 > 4.5",
+    "warn_raw": "< 1.2",
+    "warn_lo": -1.2,
+    "warn_hi": null
+   }
+  ],
+  "毛叶苕子": [
+   {
+    "param": "根瘤数（个/株，盛花期）",
+    "normal": "30–80",
+    "critical": "< 15",
+    "warn_raw": "< 8",
+    "warn_lo": -8.0,
+    "warn_hi": null
+   },
+   {
+    "param": "固氮量（kg N/亩）",
+    "normal": "5–10",
+    "critical": "< 3",
+    "warn_raw": "< 2",
+    "warn_lo": -2.0,
+    "warn_hi": null
+   },
+   {
+    "param": "播种量（kg/亩）",
+    "normal": "3–5",
+    "critical": "< 2 或 > 7",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   }
+  ],
+  "箭筈豌豆": [
+   {
+    "param": "根瘤数（个/株，盛花期）",
+    "normal": "20–60",
+    "critical": "< 10",
+    "warn_raw": "< 5",
+    "warn_lo": -5.0,
+    "warn_hi": null
+   },
+   {
+    "param": "固氮量（kg N/亩）",
+    "normal": "4–8",
+    "critical": "< 2.5",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   },
+   {
+    "param": "播种量（kg/亩）",
+    "normal": "3–6",
+    "critical": "< 2 或 > 8",
+    "warn_raw": "< 1.5",
+    "warn_lo": -1.5,
+    "warn_hi": null
+   }
+  ],
+  "田菁": [
+   {
+    "param": "根瘤（茎瘤）数（个/株）",
+    "normal": "30–100",
+    "critical": "< 15",
+    "warn_raw": "< 8",
+    "warn_lo": -8.0,
+    "warn_hi": null
+   },
+   {
+    "param": "固氮量（kg N/亩）",
+    "normal": "8–14",
+    "critical": "< 5",
+    "warn_raw": "< 3",
+    "warn_lo": -3.0,
+    "warn_hi": null
+   },
+   {
+    "param": "土壤含盐量（%）",
+    "normal": "< 0.6",
+    "critical": "> 1.0",
+    "warn_raw": "> 1.5",
+    "warn_lo": null,
+    "warn_hi": 1.5
+   }
+  ],
+  "苏丹草": [
+   {
+    "param": "粗蛋白含量（%，抽穗期）",
+    "normal": "10–14",
+    "critical": "< 8",
+    "warn_raw": "< 6",
+    "warn_lo": -6.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩/年）",
+    "normal": "12–22",
+    "critical": "> 30",
+    "warn_raw": "> 40",
+    "warn_lo": null,
+    "warn_hi": 40.0
+   },
+   {
+    "param": "鲜草产量（kg/亩/年）",
+    "normal": "4000–8000",
+    "critical": "< 2800",
+    "warn_raw": "< 2000",
+    "warn_lo": -2000.0,
+    "warn_hi": null
+   }
+  ],
+  "青贮玉米": [
+   {
+    "param": "全株干物质含量（%，收获期）",
+    "normal": "30–35",
+    "critical": "< 25 或 > 40",
+    "warn_raw": "< 20",
+    "warn_lo": -20.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施氮量（kg/亩）",
+    "normal": "14–22",
+    "critical": "> 30",
+    "warn_raw": "> 38",
+    "warn_lo": null,
+    "warn_hi": 38.0
+   },
+   {
+    "param": "种植密度（株/亩）",
+    "normal": "5000–6500",
+    "critical": "< 3800 或 > 8000",
+    "warn_raw": "< 3200",
+    "warn_lo": -3200.0,
+    "warn_hi": null
+   },
+   {
+    "param": "鲜重产量（kg/亩）",
+    "normal": "3500–5500",
+    "critical": "< 2500",
+    "warn_raw": "< 1800",
+    "warn_lo": -1800.0,
+    "warn_hi": null
+   }
+  ],
+  "柱花草": [
+   {
+    "param": "粗蛋白含量（%）",
+    "normal": "14–20",
+    "critical": "< 11",
+    "warn_raw": "< 8",
+    "warn_lo": -8.0,
+    "warn_hi": null
+   },
+   {
+    "param": "施磷量（kg P₂O₅/亩/年）",
+    "normal": "4–8",
+    "critical": "< 2",
+    "warn_raw": "< 1",
+    "warn_lo": -1.0,
+    "warn_hi": null
+   },
+   {
+    "param": "干草产量（kg/亩/年）",
+    "normal": "500–1000",
+    "critical": "< 300",
+    "warn_raw": "< 200",
+    "warn_lo": -200.0,
+    "warn_hi": null
+   }
+  ]
+ },
+ "n_species": 304,
+ "n_rows": 1161,
+ "source": "徐农分.md 附录 G 参数表「警戒值」列"
+}

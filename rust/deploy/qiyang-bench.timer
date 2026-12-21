@@ -1,0 +1,11 @@
+[Unit]
+Description=21 城实时通量连测：每小时一轮（连测窗口见脚本，7 天后自动停用）
+
+[Timer]
+OnCalendar=*-*-* *:07:00
+Persistent=false
+RandomizedDelaySec=30
+Unit=qiyang-bench.service
+
+[Install]
+WantedBy=timers.target

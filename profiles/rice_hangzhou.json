@@ -1,0 +1,28 @@
+{
+  "_extends": [
+    "base.json",
+    "rice.json"
+  ],
+  "pack_id": "GXC.RIC.HZ.v0.1",
+  "version": "v0.1",
+  "status": "杭州单季晚稻实测包（2026-12-18 建，实时气象源）。参数集沿用《徐农分光相》§E.4.2（[原]，权重合计 1.80）；气阳阈值沿用 §I.4.2 S1 / §9.1（水稻行）；播期取杭州单季晚稻口径（5 月中下旬—6 月上旬播种，取 05-15，S0 本地口径待农艺复核）；物候 GDD、水温代理、连阴雨代理、部分参数 obs 缺失仍为物种层 S0 初值",
+  "variety": "单季晚稻（示例，未指定具体品种）",
+  "sowing_md": "05-15",
+  "sowing_note": "杭州单季晚稻：5 月中下旬—6 月上旬播种（秧田），10 月下旬—11 月收割，接茬冬小麦/油菜。当前评估日 2026-12-18 已过收割期（成熟期后），仅作主粮作物包对照；当季在田作物为冬小麦（见 wheat_hangzhou.json）。",
+  "site": {
+    "id": "hangzhou",
+    "name": "杭州",
+    "region_code": "330",
+    "lat": 30.25,
+    "lon": 120.17,
+    "timezone": "Asia/Shanghai",
+    "soil_fc_vol": 0.45,
+    "scene": "field",
+    "scene_note": "露地水田（杭州单季晚稻）。动作库按 scene=field 过滤；水稻耐渍，雨象动作以排水/控水为主",
+    "soil_moisture": {
+      "source": "era5_0_7cm",
+      "proxy": true,
+      "note": "ERA5 0–7cm 体积含水率作水田表层水分代理（与 rice_wuhan 同口径）；水稻需水层，田间持水量口径与水田不同，接入田间水位传感器后改 source=sensor、proxy=false"
+    }
+  }
+}

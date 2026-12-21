@@ -1,0 +1,374 @@
+{
+  "huashu": {
+    "_note": "华术五相介入结构参数（徐农分华术 §5/§8；S0 初值，待农艺复核）",
+    "gates": {
+      "wind_speed_max_spray": 5.0,
+      "rain_24h_mm_defer_leaf": 10.0,
+      "cold_drop_c_advance": 8.0,
+      "heat_c_avoid_noon": 32.0,
+      "provenance": "华术 §7.2 气阳四象→介入时机规则（风>5m/s 禁喷雾；雨前 24h 推叶面；降温预警提前防冻；高温避中午）[原] + 数值 S0 初值 [标]"
+    },
+    "stage_weights": {
+      "越冬期": {
+        "hu": 0.15,
+        "lu": 0.15,
+        "xiong": 0.35,
+        "yuan": 0.1,
+        "he": 0.25
+      },
+      "返青拔节期": {
+        "hu": 0.15,
+        "lu": 0.3,
+        "xiong": 0.25,
+        "yuan": 0.15,
+        "he": 0.15
+      },
+      "孕穗抽穗期": {
+        "hu": 0.25,
+        "lu": 0.3,
+        "xiong": 0.15,
+        "yuan": 0.2,
+        "he": 0.1
+      },
+      "扬花灌浆期": {
+        "hu": 0.3,
+        "lu": 0.3,
+        "xiong": 0.1,
+        "yuan": 0.2,
+        "he": 0.1
+      },
+      "收获后": {
+        "hu": 0.1,
+        "lu": 0.1,
+        "xiong": 0.3,
+        "yuan": 0.2,
+        "he": 0.3
+      },
+      "_provenance": "华术 §8.2 小麦五相参数表 [原]"
+    },
+    "phase_cn": {
+      "hu": "虎相·急救",
+      "lu": "鹿相·精准",
+      "xiong": "熊相·持续",
+      "yuan": "猿相·协同",
+      "he": "鹤相·调和"
+    }
+  },
+  "yaoliao": {
+    "_note": "药疗六象辨证参数（徐农分药疗附录 H 全局核心参数；S0 初值）",
+    "thresholds": {
+      "ok": 0.35,
+      "mild": 0.7,
+      "moderate": 1.2,
+      "severe": 1.2,
+      "trigger": 0.5
+    },
+    "weights": {
+      "CH": 0.4,
+      "DE": 0.35,
+      "EI": 0.25
+    },
+    "provenance": "药疗 附录 H.2 P0-01/02/03/04 [初] + 轴权重 S0 [标]"
+  },
+  "songshu": {
+    "_note": "宋术消亡诊断参数（徐农分宋术 附录D 簇C/L；S0 初值，待农艺复核）",
+    "v_alert": 0.5,
+    "v_rescue": 0.35,
+    "v_crit": 0.2,
+    "acute_window_h": 72,
+    "chronic_window_d": 14,
+    "evidence_required": {
+      "D": 3,
+      "M": 2,
+      "T": 2,
+      "I": 2,
+      "W": 2
+    },
+    "evidence_weights": {
+      "D": 0.3,
+      "M": 0.15,
+      "T": 0.2,
+      "I": 0.15,
+      "W": 0.2
+    },
+    "provenance": "宋术 附录D SS-C-001..005（V_crit 0.20 / V_alert 0.50 / V_rescue 0.35 / ε -0.02/d / 预警分界 0.70,0.50,0.30）[继承] + SS-L-006 [新增] + GXI→V 分段线性标定 [标]",
+    "gxi_to_v": [
+      [
+        0.5,
+        0.25
+      ],
+      [
+        0.7,
+        0.5
+      ],
+      [
+        0.85,
+        0.75
+      ],
+      [
+        1.0,
+        1.0
+      ]
+    ]
+  },
+  "yangzhai": {
+    "_note": "阳宅体检参数（徐农分阳宅 附录K：K.3 一级参数权重 / K.4 二级指标阈值 / K.5 作物四维权重 / K.2.4 AHI 分级；S0 初值，待复核）",
+    "crop_weights": {
+      "wheat": {
+        "S": 0.3,
+        "O": 0.25,
+        "Q": 0.2,
+        "M": 0.25
+      },
+      "rice": {
+        "S": 0.25,
+        "O": 0.3,
+        "Q": 0.25,
+        "M": 0.2
+      },
+      "default": {
+        "S": 0.25,
+        "O": 0.25,
+        "Q": 0.25,
+        "M": 0.25
+      }
+    },
+    "grades": [
+      [
+        88,
+        "卓越级"
+      ],
+      [
+        78,
+        "优秀级"
+      ],
+      [
+        68,
+        "良好级"
+      ],
+      [
+        60,
+        "合格级"
+      ],
+      [
+        0,
+        "不合格"
+      ]
+    ],
+    "min_full_coverage": 0.75,
+    "dim_weights": {
+      "S": {
+        "S1": 0.25,
+        "S2": 0.2,
+        "S3": 0.25,
+        "S4": 0.3
+      },
+      "O": {
+        "O1": 0.35,
+        "O2": 0.25,
+        "O3": 0.25,
+        "O4": 0.15
+      },
+      "Q": {
+        "Q1": 0.3,
+        "Q2": 0.2,
+        "Q3": 0.25,
+        "Q4": 0.25
+      },
+      "M": {
+        "M1": 0.35,
+        "M2": 0.2,
+        "M3": 0.25,
+        "M4": 0.2
+      }
+    },
+    "indicators": {
+      "O1": {
+        "name": "光合效能（PAR 代理）",
+        "unit": "μmol/m²/s",
+        "suitable": [
+          600,
+          1400
+        ],
+        "crit": [
+          150,
+          2000
+        ],
+        "warn": [
+          100,
+          2500
+        ]
+      },
+      "O3": {
+        "name": "土壤含水量（% FC 代理）",
+        "unit": "% FC",
+        "suitable": [
+          60,
+          85
+        ],
+        "crit": [
+          45,
+          95
+        ],
+        "warn": [
+          35,
+          98
+        ]
+      },
+      "Q1": {
+        "name": "冠层上方风速（代理）",
+        "unit": "m/s",
+        "suitable": [
+          0.5,
+          3.0
+        ],
+        "crit": [
+          0.2,
+          6.0
+        ],
+        "warn": [
+          0.1,
+          10.0
+        ]
+      },
+      "Q2": {
+        "name": "CO₂ 浓度（大气本底代理）",
+        "unit": "ppm",
+        "suitable": [
+          350,
+          450
+        ],
+        "crit": [
+          300,
+          500
+        ],
+        "warn": [
+          250,
+          600
+        ]
+      },
+      "Q3": {
+        "name": "VPD（水分循环代理）",
+        "unit": "kPa",
+        "suitable": [
+          0.5,
+          1.2
+        ],
+        "crit": [
+          0.3,
+          2.0
+        ],
+        "warn": [
+          0.15,
+          2.5
+        ]
+      },
+      "M4": {
+        "name": "微环境相对湿度（代理）",
+        "unit": "%",
+        "suitable": [
+          55,
+          80
+        ],
+        "crit": [
+          35,
+          92
+        ],
+        "warn": [
+          25,
+          97
+        ]
+      }
+    },
+    "sites": {
+      "hangzhou": {
+        "scene": "field",
+        "terrain": null,
+        "slope_deg": null,
+        "aspect": null,
+        "shade": null,
+        "soil_type": null,
+        "drainage": null,
+        "irrigation": null,
+        "groundwater_m": null,
+        "row_dir": null,
+        "row_spacing_cm": null,
+        "plant_spacing_cm": null,
+        "density_per_mu": null,
+        "facility_type": null,
+        "mulch_material": null,
+        "ventilation": null,
+        "water_quality": null,
+        "scores": {
+          "S1": null,
+          "S2": null,
+          "S3": null,
+          "S4": null,
+          "M1": null,
+          "M2": null,
+          "M3": null
+        },
+        "note": "杭州冬小麦露地大田（单季晚稻—冬小麦轮作）；小单字段待现场调研录入（null = 待录入，不默认 0 分）"
+      },
+      "zhengzhou": {
+        "scene": "field",
+        "terrain": null,
+        "slope_deg": null,
+        "aspect": null,
+        "shade": null,
+        "soil_type": null,
+        "drainage": null,
+        "irrigation": null,
+        "groundwater_m": null,
+        "row_dir": null,
+        "row_spacing_cm": null,
+        "plant_spacing_cm": null,
+        "density_per_mu": null,
+        "facility_type": null,
+        "mulch_material": null,
+        "ventilation": null,
+        "water_quality": null,
+        "scores": {
+          "S1": null,
+          "S2": null,
+          "S3": null,
+          "S4": null,
+          "M1": null,
+          "M2": null,
+          "M3": null
+        },
+        "note": "郑州冬小麦露地大田；小单字段待现场调研录入（null = 待录入，不默认 0 分）"
+      },
+      "default": {
+        "scene": "field",
+        "terrain": null,
+        "slope_deg": null,
+        "aspect": null,
+        "shade": null,
+        "soil_type": null,
+        "drainage": null,
+        "irrigation": null,
+        "groundwater_m": null,
+        "row_dir": null,
+        "row_spacing_cm": null,
+        "plant_spacing_cm": null,
+        "density_per_mu": null,
+        "facility_type": null,
+        "mulch_material": null,
+        "ventilation": null,
+        "water_quality": null,
+        "scores": {
+          "S1": null,
+          "S2": null,
+          "S3": null,
+          "S4": null,
+          "M1": null,
+          "M2": null,
+          "M3": null
+        },
+        "note": "通用默认（未匹配站点）"
+      }
+    },
+    "provenance": "阳宅 附录K.3 一级参数权重 [原]；K.4 二级指标阈值 [原]；K.5 小麦/水稻四维权重 [原]；K.2.4 AHI 分级 [原]；K.4 阈值转为 suitable/crit/warn 三档插值 [标]"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "_extends": [
+    "base.json",
+    "wheat.json"
+  ],
+  "pack_id": "GXC.WHT.HZ.v0.1",
+  "version": "v0.1",
+  "status": "杭州冬小麦实测包（2026-12-18 建，实时气象源）。参数集沿用《徐农分光相》§E.4.3（[原]），气阳灾害阈值沿用 §I.4.2 S1（小麦行）；te_sowing 播期取杭州稻茬麦口径（10 月下旬—11 月中旬，取 11-05，S0 本地口径待农艺复核）；GDD 门槛/LAI/阶段覆盖仍为物种层 S0 初值，本次未按杭州品种改标（不再加一层 S0 覆盖，以免叠漂）",
+  "variety": "杭州稻茬冬小麦（示例，未指定具体品种）",
+  "sowing_md": "11-05",
+  "site": {
+    "id": "hangzhou",
+    "name": "杭州",
+    "region_code": "330",
+    "lat": 30.25,
+    "lon": 120.17,
+    "timezone": "Asia/Shanghai",
+    "soil_fc_vol": 0.42,
+    "scene": "field",
+    "scene_note": "露地大田（杭州冬小麦，单季晚稻—冬小麦轮作）。动作库按 scene=field 过滤：facility 专有动作不下发，有 substitute 的改用露地替代动作",
+    "soil_moisture": {
+      "source": "soil_balance",
+      "proxy": false,
+      "note": "水平衡模型（降水−蒸散−径流）折算的田间持水量百分比；与郑州包同口径（FAO-56 ET0 + 单层根区，S0 参数），非田间实测。接墒情站后改 source=sensor、proxy=false。"
+    }
+  },
+  "sowing_note": "杭州稻茬麦播期：单季晚稻 10 月下旬—11 月初收割后接茬，本地稻茬麦播期 10 月底—11 月 15 日（霜降—立冬最稳）；包内取 11-05 为示例播期（S0，待本地农技口径复核）。"
+}

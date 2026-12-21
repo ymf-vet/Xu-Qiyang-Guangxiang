@@ -1,0 +1,750 @@
+{
+  "crop": "winter_wheat",
+  "crop_name": "冬小麦",
+  "gdd": {
+    "base": 0.0,
+    "vern_lo": 0.0,
+    "vern_hi": 10.0,
+    "tmax_cap": 31.0,
+    "tmax_cap_note": "GDD 上限截断温度（℃）：日均温超过此值按此值计有效积温（2026-12-17 §7-3 参数标定 S0；小麦/水稻取 31℃）"
+  },
+  "stages": [
+    {
+      "code": "GS",
+      "name": "出苗期",
+      "gdd_from": 0,
+      "gx_stage": "GX-S-02",
+      "gx_stage_name": "苗期",
+      "lai": 0.3
+    },
+    {
+      "code": "VG",
+      "name": "分蘖期",
+      "gdd_from": 150,
+      "gx_stage": "GX-S-03",
+      "gx_stage_name": "营养生长期",
+      "lai": 1.0
+    },
+    {
+      "code": "WT",
+      "name": "越冬期",
+      "gdd_from": 650,
+      "gx_stage": "GX-S-06",
+      "gx_stage_name": "休眠期",
+      "lai": 1.5
+    },
+    {
+      "code": "RG",
+      "name": "返青期",
+      "gdd_from": 950,
+      "gx_stage": "GX-S-03",
+      "gx_stage_name": "营养生长期",
+      "lai": 2.2
+    },
+    {
+      "code": "JT",
+      "name": "拔节期",
+      "gdd_from": 1250,
+      "gx_stage": "GX-S-03",
+      "gx_stage_name": "营养生长期",
+      "lai": 4.0
+    },
+    {
+      "code": "BS",
+      "name": "孕穗期",
+      "gdd_from": 1550,
+      "gx_stage": "GX-S-03",
+      "gx_stage_name": "营养生长期",
+      "lai": 5.0
+    },
+    {
+      "code": "HS",
+      "name": "抽穗扬花期",
+      "gdd_from": 1800,
+      "gx_stage": "GX-S-04",
+      "gx_stage_name": "开花期",
+      "lai": 5.5
+    },
+    {
+      "code": "GF",
+      "name": "灌浆期",
+      "gdd_from": 2050,
+      "gx_stage": "GX-S-05",
+      "gx_stage_name": "果实/种子发育",
+      "lai": 5.0
+    },
+    {
+      "code": "MT",
+      "name": "成熟期",
+      "gdd_from": 2600,
+      "gx_stage": "GX-S-05",
+      "gx_stage_name": "果实/种子发育",
+      "lai": 3.5
+    }
+  ],
+  "params": [
+    {
+      "id": "WHT-L1",
+      "channel": "L",
+      "name": "PAR（冠层顶部）",
+      "unit": "μmol/m²/s",
+      "lo": 600,
+      "hi": 1400,
+      "crit_lo": 150,
+      "crit_hi": 2000,
+      "weight": 0.3,
+      "obs": "par_umol",
+      "obs_note": "短波辐射换算：PAR ≈ 短波 W/m² × 0.45 × 4.57",
+      "provenance": "光相 §E.4.3 [原]"
+    },
+    {
+      "id": "WHT-L2",
+      "channel": "L",
+      "name": "光周期（春化后）",
+      "unit": "h",
+      "lo": 12,
+      "hi": null,
+      "crit_lo": 10,
+      "crit_hi": null,
+      "weight": 0.12,
+      "obs": "day_length_h",
+      "obs_note": "天文日长计算（纬度 34.75°N，日序）",
+      "excluded_stages": [
+        "GS",
+        "VG",
+        "WT"
+      ],
+      "exclude_note": "春化完成前（越冬前）短日属正常，本参数不适用",
+      "provenance": "光相 §E.4.3 [原]；适用阶段为 v0 口径（S0）"
+    },
+    {
+      "id": "WHT-L3",
+      "channel": "L",
+      "name": "冠层截光率",
+      "unit": "%",
+      "lo": 85,
+      "hi": 95,
+      "crit_lo": 60,
+      "crit_hi": null,
+      "weight": 0.1,
+      "obs": "canopy_interception_pct",
+      "obs_note": "代理估算：1 − exp(−0.55 × LAI_阶段)",
+      "stage_overrides": {
+        "GS": {
+          "lo": 10,
+          "hi": 40,
+          "crit_lo": 3
+        },
+        "VG": {
+          "lo": 25,
+          "hi": 65,
+          "crit_lo": 10
+        },
+        "WT": {
+          "lo": 30,
+          "hi": 70,
+          "crit_lo": 15
+        }
+      },
+      "provenance": "光相 §E.4.3 [原]；GS/VG/WT 阶段覆盖为 v0 初值（S0，越冬期冠层未封行）"
+    },
+    {
+      "id": "WHT-C1",
+      "channel": "C",
+      "name": "根际 NO₃⁻",
+      "unit": "mg/kg",
+      "lo": 20,
+      "hi": 50,
+      "crit_lo": 8,
+      "crit_hi": 100,
+      "weight": 0.18,
+      "obs": null,
+      "obs_note": "公开气象数据不可得，未参与 GXI 加权",
+      "provenance": "光相 §E.4.3 [原]"
+    },
+    {
+      "id": "WHT-C2",
+      "channel": "C",
+      "name": "根际 pH",
+      "unit": "—",
+      "lo": 6.0,
+      "hi": 7.5,
+      "crit_lo": 5.0,
+      "crit_hi": 8.5,
+      "weight": 0.1,
+      "obs": null,
+      "obs_note": "公开气象数据不可得，未参与 GXI 加权",
+      "provenance": "光相 §E.4.3 [原]"
+    },
+    {
+      "id": "WHT-C3",
+      "channel": "C",
+      "name": "CO₂ 浓度",
+      "unit": "ppm",
+      "lo": 380,
+      "hi": 600,
+      "crit_lo": 250,
+      "crit_hi": null,
+      "weight": 0.08,
+      "obs": "co2_ppm",
+      "obs_note": "取大气本底参考值 420 ppm（无现场传感器，按参考值计）",
+      "provenance": "光相 §E.4.3 [原]"
+    },
+    {
+      "id": "WHT-M1",
+      "channel": "M",
+      "name": "风速（灌浆期）",
+      "unit": "m/s",
+      "lo": 0,
+      "hi": 4,
+      "crit_lo": null,
+      "crit_hi": 10,
+      "weight": 0.12,
+      "obs": "wind_ms",
+      "obs_note": "评估时刻小时风速（Open-Meteo wind_speed_10m，m/s）",
+      "provenance": "光相 §E.4.3 [原]"
+    },
+    {
+      "id": "WHT-M2",
+      "channel": "M",
+      "name": "雨滴击打强度",
+      "unit": "mm/h",
+      "lo": 0,
+      "hi": 2.5,
+      "crit_lo": null,
+      "crit_hi": 50,
+      "weight": 0.08,
+      "obs": "precip_h",
+      "obs_note": "分类变量连续化：小雨–中雨 ≤2.5 mm/h 为适宜，暴雨 >50 mm/h 为临界（原文分类口径）",
+      "provenance": "光相 §E.4.3 [原]（分类变量按 D.3.1 连续化）"
+    },
+    {
+      "id": "WHT-T1",
+      "channel": "T",
+      "name": "气温（拔节期）",
+      "unit": "℃",
+      "lo": 12,
+      "hi": 22,
+      "crit_lo": 0,
+      "crit_hi": 32,
+      "weight": 0.22,
+      "obs": "t_air",
+      "obs_note": "评估时刻小时气温",
+      "stage_overrides": {
+        "GS": {
+          "lo": 5,
+          "hi": 20,
+          "crit_lo": -8,
+          "crit_hi": 30
+        },
+        "VG": {
+          "lo": 5,
+          "hi": 18,
+          "crit_lo": -10,
+          "crit_hi": 30
+        },
+        "WT": {
+          "lo": -10,
+          "hi": 8,
+          "crit_lo": -15,
+          "crit_hi": 25
+        },
+        "RG": {
+          "lo": 8,
+          "hi": 20,
+          "crit_lo": -5,
+          "crit_hi": 30
+        },
+        "GF": {
+          "lo": 15,
+          "hi": 26,
+          "crit_lo": 5,
+          "crit_hi": 32
+        },
+        "MT": {
+          "lo": 15,
+          "hi": 28,
+          "crit_lo": 5,
+          "crit_hi": 35
+        }
+      },
+      "provenance": "光相 §E.4.3 [原]（拔节期口径）；越冬/灌浆/成熟阶段覆盖取自气阳 §I.4.2 S1 阈值 + v0 初值（S0）"
+    },
+    {
+      "id": "WHT-T2",
+      "channel": "T",
+      "name": "土壤含水量",
+      "unit": "%",
+      "lo": 60,
+      "hi": 80,
+      "crit_lo": 40,
+      "crit_hi": 95,
+      "weight": 0.18,
+      "obs": "soil_moisture_pct",
+      "obs_note": "水平衡模型（降水−蒸散−径流，FAO-56 ET0 + 单层根区平衡）折算的田间持水量百分比；非田间实测（S0 待标定）",
+      "data_source": "soil_balance",
+      "proxy": false,
+      "provenance": "光相 §E.4.3 [原]；数据源为水平衡模型（2026-12-17 换源，替代 ERA5 0–7cm 代理；S0 待标定）"
+    },
+    {
+      "id": "WHT-T3",
+      "channel": "T",
+      "name": "春化累积（0–10 ℃）",
+      "unit": "℃·d",
+      "lo": 300,
+      "hi": 600,
+      "crit_lo": 200,
+      "crit_hi": null,
+      "weight": 0.1,
+      "obs": "vern_cdd",
+      "obs_note": "播种日至评估日，日均温 0–10 ℃ 的累积值",
+      "excluded_stages": [
+        "GS",
+        "VG"
+      ],
+      "exclude_note": "越冬前尚未进入春化积累期，本参数不适用",
+      "stage_overrides": {
+        "WT": {
+          "lo": 100,
+          "hi": 300,
+          "crit_lo": 50
+        }
+      },
+      "provenance": "光相 §E.4.3 [原]；WT 阶段覆盖为 v0 初值（S0，越冬期仍在累积）"
+    }
+  ],
+  "thresholds_by_stage": {
+    "GS": {
+      "wind": [
+        10,
+        20
+      ],
+      "precip_day": [
+        60,
+        100
+      ],
+      "t_low": [
+        -10,
+        -15
+      ],
+      "t_high": [
+        32,
+        35
+      ]
+    },
+    "VG": {
+      "wind": [
+        10,
+        20
+      ],
+      "precip_day": [
+        60,
+        100
+      ],
+      "t_low": [
+        -10,
+        -15
+      ],
+      "t_high": [
+        32,
+        35
+      ]
+    },
+    "WT": {
+      "wind": [
+        12,
+        22
+      ],
+      "precip_day": [
+        60,
+        100
+      ],
+      "t_low": [
+        -15,
+        -18
+      ],
+      "t_high": [
+        28,
+        32
+      ]
+    },
+    "RG": {
+      "wind": [
+        10,
+        20
+      ],
+      "precip_day": [
+        60,
+        100
+      ],
+      "t_low": [
+        -5,
+        -8
+      ],
+      "t_high": [
+        28,
+        32
+      ]
+    },
+    "JT": {
+      "wind": [
+        10,
+        20
+      ],
+      "precip_day": [
+        60,
+        100
+      ],
+      "t_low": [
+        -2,
+        -5
+      ],
+      "t_high": [
+        28,
+        32
+      ]
+    },
+    "BS": {
+      "wind": [
+        10,
+        20
+      ],
+      "precip_day": [
+        60,
+        100
+      ],
+      "t_low": [
+        -2,
+        -5
+      ],
+      "t_high": [
+        28,
+        32
+      ]
+    },
+    "HS": {
+      "wind": [
+        10,
+        20
+      ],
+      "precip_day": [
+        60,
+        100
+      ],
+      "t_low": [
+        0,
+        -2
+      ],
+      "t_high": [
+        30,
+        33
+      ]
+    },
+    "GF": {
+      "wind": [
+        10,
+        20
+      ],
+      "precip_day": [
+        60,
+        100
+      ],
+      "t_low": [
+        0,
+        -2
+      ],
+      "t_high": [
+        28,
+        32
+      ]
+    },
+    "MT": {
+      "wind": [
+        10,
+        20
+      ],
+      "precip_day": [
+        60,
+        100
+      ],
+      "t_low": [
+        0,
+        -2
+      ],
+      "t_high": [
+        30,
+        35
+      ]
+    }
+  },
+  "threshold_note": "气阳 §I.4.2 S1：小麦 风速>10 胁迫/>20 致死（灌浆）；日降水>60/>100（灌浆）；冬季低温<−15/<−18（越冬）；晚霜<−2/<−5（拔节至孕穗）；灌浆期日均温>28/>32。其余阶段为 v0 初值（S0）。",
+  "compound": {
+    "dry_hot_wind": {
+      "name": "高温干旱复合胁迫（干热风）",
+      "electric_pct": 90,
+      "rain_pct": 25,
+      "t_max": 30
+    },
+    "storm_convection": {
+      "name": "暴雨+对流复合灾害",
+      "rain_pct": 90,
+      "thunder_pct": 75
+    },
+    "cold_wave_wind": {
+      "name": "寒潮大风",
+      "wind_pct": 90,
+      "t_min_below_low_stress": true
+    },
+    "severe_convection_heat": {
+      "name": "强对流+高温",
+      "thunder_pct": 90,
+      "electric_pct": 90
+    }
+  },
+  "param_actions": {
+    "WHT-L1": {
+      "low": [
+        "GX-ACT-L02"
+      ],
+      "high": [
+        "GX-ACT-L01"
+      ]
+    },
+    "WHT-L2": {
+      "low": [
+        "GX-ACT-L02"
+      ]
+    },
+    "WHT-L3": {
+      "low": [
+        "GX-ACT-L03"
+      ]
+    },
+    "WHT-C1": {
+      "low": [
+        "GX-ACT-C04"
+      ]
+    },
+    "WHT-C2": {
+      "low": [
+        "GX-ACT-C01"
+      ],
+      "high": [
+        "GX-ACT-C01"
+      ]
+    },
+    "WHT-C3": {
+      "low": [
+        "GX-ACT-C02"
+      ]
+    },
+    "WHT-M1": {
+      "high": [
+        "GX-ACT-M01"
+      ]
+    },
+    "WHT-M2": {
+      "high": [
+        "GX-ACT-T06"
+      ]
+    },
+    "WHT-T1": {
+      "low": [
+        "GX-ACT-T02"
+      ],
+      "high": [
+        "GX-ACT-T08",
+        "GX-ACT-T03"
+      ]
+    },
+    "WHT-T2": {
+      "low": [
+        "GX-ACT-T01"
+      ],
+      "high": [
+        "GX-ACT-T06",
+        "GX-ACT-C03"
+      ]
+    },
+    "WHT-T3": {
+      "low": []
+    }
+  },
+  "driver_actions": {
+    "wind": {
+      "1": [
+        "GX-ACT-M01"
+      ],
+      "2": [
+        "GX-ACT-M01"
+      ],
+      "3": [
+        "GX-ACT-M01"
+      ]
+    },
+    "rain": {
+      "1": [
+        "GX-ACT-T06"
+      ],
+      "2": [
+        "GX-ACT-T06",
+        "GX-ACT-C03"
+      ],
+      "3": [
+        "GX-ACT-T06",
+        "GX-ACT-C03"
+      ]
+    },
+    "thunder_cold": [
+      "GX-ACT-T02",
+      "GX-ACT-T07"
+    ],
+    "thunder_heat": [
+      "GX-ACT-T03",
+      "GX-ACT-T01"
+    ],
+    "electric_low": [
+      "GX-ACT-L02"
+    ],
+    "electric_high": [
+      "GX-ACT-L01"
+    ]
+  },
+  "routine_by_stage": {
+    "GS": [
+      {
+        "name": "出苗期查苗补种、保墒",
+        "note": "常规农事"
+      }
+    ],
+    "VG": [
+      {
+        "name": "分蘖期查苗、促分蘖、防虫",
+        "note": "常规农事"
+      }
+    ],
+    "WT": [
+      {
+        "name": "越冬期巡查：镇压保墒、清沟排水防渍",
+        "note": "常规农事"
+      },
+      {
+        "name": "关注寒潮与低温预报，备好防冻物资",
+        "note": "常规农事"
+      }
+    ],
+    "RG": [
+      {
+        "name": "返青期分类管理：弱苗早追肥（需求声明）、旺苗镇压",
+        "note": "常规农事"
+      }
+    ],
+    "JT": [
+      {
+        "name": "拔节期水肥需求声明、防倒伏",
+        "note": "常规农事"
+      }
+    ],
+    "BS": [
+      {
+        "name": "孕穗期保花保穗，关注晚霜与赤霉病风险",
+        "note": "常规农事"
+      }
+    ],
+    "HS": [
+      {
+        "name": "抽穗扬花期避雨施药需求声明（赤霉病预防），关注连阴雨",
+        "note": "常规农事"
+      }
+    ],
+    "GF": [
+      {
+        "name": "灌浆期叶面肥需求声明、防干热风与早衰",
+        "note": "常规农事"
+      }
+    ],
+    "MT": [
+      {
+        "name": "成熟期适期收获、防穗发芽",
+        "note": "常规农事"
+      }
+    ]
+  },
+  "drivers": {
+    "wind": {
+      "c_trans": 1.0,
+      "c_gas": 0.15,
+      "c_mech": 0.02,
+      "u_crit": 8.0,
+      "ca_ppm": 420.0,
+      "ci_ppm": 280.0
+    },
+    "rain": {
+      "c_infil": 0.6,
+      "I_soil": 0.7,
+      "c_waterlog": 0.5,
+      "c_nutri": 0.2,
+      "N_soil": 0.6,
+      "c_disease": 0.45,
+      "theta_rain": 0.85,
+      "P_pathogen": 0.5
+    },
+    "thunder": {
+      "c_heat": 0.08,
+      "c_cold": 0.1,
+      "c_Nfix": 0.05,
+      "delta_NOx": 0.5,
+      "L_lightning": 0.0,
+      "stage_crit": {
+        "GS": {
+          "t_heat": 34,
+          "t_low": -10
+        },
+        "VG": {
+          "t_heat": 34,
+          "t_low": -10
+        },
+        "WT": {
+          "t_heat": 25,
+          "t_low": -15
+        },
+        "RG": {
+          "t_heat": 30,
+          "t_low": -8
+        },
+        "JT": {
+          "t_heat": 32,
+          "t_low": -2
+        },
+        "BS": {
+          "t_heat": 32,
+          "t_low": -2
+        },
+        "HS": {
+          "t_heat": 32,
+          "t_low": -1
+        },
+        "GF": {
+          "t_heat": 32,
+          "t_low": 0
+        },
+        "MT": {
+          "t_heat": 34,
+          "t_low": 0
+        }
+      }
+    },
+    "electric": {
+      "c_photo": 1.0,
+      "c_GDD": 1.0,
+      "c_UV": 0.05,
+      "uv_threshold": 6.0,
+      "c_DIF": 0.03,
+      "k_lai": 0.55,
+      "t_base": 0.0
+    }
+  },
+  "_extends": [
+    "base.json"
+  ]
+}

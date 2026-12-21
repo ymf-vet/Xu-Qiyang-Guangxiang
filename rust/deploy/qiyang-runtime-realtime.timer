@@ -1,0 +1,11 @@
+[Unit]
+Description=生产首页实时实例：每小时 :23 一轮（郑州 current 观测；与 20 城 :07 / 杭州 :37 错开）
+
+[Timer]
+OnCalendar=*-*-* *:23:00
+Persistent=false
+RandomizedDelaySec=20
+Unit=qiyang-runtime-realtime.service
+
+[Install]
+WantedBy=timers.target

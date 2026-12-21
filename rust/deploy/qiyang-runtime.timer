@@ -1,0 +1,11 @@
+[Unit]
+Description=每日 05:00 UTC（北京时间 13:00）运行徐农分气阳 x 光相评估
+
+[Timer]
+OnCalendar=*-*-* 05:00:00 UTC
+Persistent=true
+RandomizedDelaySec=60
+Unit=qiyang-runtime.service
+
+[Install]
+WantedBy=timers.target

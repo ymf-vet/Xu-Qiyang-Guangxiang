@@ -1,0 +1,15 @@
+[Unit]
+Description=徐农分气阳 x 光相 · 静态看板 HTTP（8088）
+After=qiyang-runtime.service
+
+[Service]
+Type=simple
+WorkingDirectory=/var/lib/qiyang-runtime/out
+ExecStart=/usr/bin/python3 -m http.server 8088 --bind 0.0.0.0
+Restart=always
+RestartSec=5
+User=nobody
+Group=nobody
+
+[Install]
+WantedBy=multi-user.target

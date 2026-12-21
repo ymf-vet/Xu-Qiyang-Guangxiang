@@ -1,0 +1,16 @@
+[Unit]
+Description=徐农分看板 · 本地 webhook 接收器（校验 HMAC-SHA256 → JSONL，127.0.0.1:8089）
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/qiyang/qy.env
+WorkingDirectory=/opt/qiyang-runtime
+ExecStart=/usr/bin/python3 /opt/qiyang-runtime/tools/qy_webhook_sink.py --host 127.0.0.1 --port 8089 --log /var/lib/qiyang-runtime/webhook_sink.jsonl --secret ${QY_WEBHOOK_SECRET}
+Restart=always
+RestartSec=5
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

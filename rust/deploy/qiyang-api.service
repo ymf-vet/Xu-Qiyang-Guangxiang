@@ -1,0 +1,18 @@
+[Unit]
+Description=徐农分看板 HTTP + API + SSE（情景回放/动作回执/实时流/备份，8088）
+After=network-online.target qiyang-runtime.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 密钥/认证/webhook 统一放 /etc/qiyang/qy.env（QY_SIGN_KEY / QY_AUTH / QY_WEBHOOK_URL / QY_WEBHOOK_SECRET，root 600）
+EnvironmentFile=/etc/qiyang/qy.env
+WorkingDirectory=/opt/qiyang-runtime
+ExecStart=/usr/bin/python3 /opt/qiyang-runtime/serve.py --out /var/lib/qiyang-runtime/out --db /var/lib/qiyang-runtime/qy.sqlite --runtime /opt/qiyang-runtime/bin/qy-runtime --host 0.0.0.0 --port 8088 --auth ${QY_AUTH} --key ${QY_SIGN_KEY}
+Restart=always
+RestartSec=5
+User=root
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

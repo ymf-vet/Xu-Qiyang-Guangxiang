@@ -1,0 +1,26 @@
+[Unit]
+Description=徐农分气阳 x 光相 · 生产首页实时实例（郑州，每小时 current → 评估 → 链校验 → 看板）
+After=network-online.target chronyd.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/qiyang/qy.env
+WorkingDirectory=/opt/qiyang-runtime
+ExecStart=/opt/qiyang-runtime/bin/qy-runtime \
+  --profile /opt/qiyang-runtime/profiles/wheat_zhengzhou.json \
+  --fetch --realtime --no-watermark \
+  --date today --days 7 \
+  --cache-dir /var/lib/qiyang-runtime/raw-rt \
+  --bundle-out /var/lib/qiyang-runtime/bundle_rt.json \
+  --clock system --offset-limit-ms 50 \
+  --db /var/lib/qiyang-runtime/qy.sqlite \
+  --out /var/lib/qiyang-runtime/out \
+  --sign-key ${QY_SIGN_KEY} \
+  --verify --quiet
+TimeoutStartSec=120
+Nice=10
+IOSchedulingClass=best-effort
+
+[Install]
+WantedBy=multi-user.target
