@@ -57,7 +57,7 @@ python -m engine.run --profile profiles/wheat_hangzhou.json --date today --realt
 | 文件 / 目录 | 内容 |
 |---|---|
 | `README.md` | 本文件（总入口） |
-| `docs/USAGE.md` | **使用说明书**：功能清单、API 设置、Webhook 推送、传感器接入 |
+| `docs/USAGE.md` / `docs/USAGE.en.md` | **使用说明书（中文主 + 英文补充）**：功能清单、看板阅读、API、Webhook 推送、运维排障、传感器参考 |
 | `徐农分气阳.md` | 原文：气象阳墨模型 → 植物生理外部驱动 |
 | `徐农分光相.md` | 原文：基于墨学光相的植物多维感知 |
 | `00_立项与范围.md` | 为什么做、做什么、不做什么、验收标准（已全部勾选） |
