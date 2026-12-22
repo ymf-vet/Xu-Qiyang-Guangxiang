@@ -1,5 +1,8 @@
 # Xu-qiyang-guangxiang · 徐农分气阳 × 光相 植物版引擎
 
+**Related projects**: [DT-PT-XM / Yushi](https://github.com/ymf-vet/DT-PT-XM) (pet-care app) · [QiyangAuto](https://github.com/ymf-vet/QiyangAuto) (animal microclimate engine)
+
+
 > **主文档：简体中文** · [English supplement](README.en.md)（英文为补充译文，一切以中文为准）
 
 > 项目：徐农分气阳（植物外部驱动）+ 光相（植物四维感知）→ 可运行引擎
