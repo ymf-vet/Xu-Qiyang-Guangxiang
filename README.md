@@ -124,7 +124,7 @@ sudo bash scripts/qiyang.sh install
 sudo bash scripts/qiyang.sh install --arch arm64   # 额外交叉编译 aarch64 二进制
 
 # 一键下载：从 GitHub Releases 拉预编译二进制 / bundle + sha256 校验
-bash scripts/qiyang.sh download --tag v0.1.0 --repo Mark-ymf/Xu-Qiyang-Guangxiang
+bash scripts/qiyang.sh download --tag v0.1.0 --repo ymf-vet/Xu-Qiyang-Guangxiang
 bash scripts/qiyang.sh download --list            # 列出 release 资产
 
 # 一键卸载：停服务 + 删程序（默认保留数据）
@@ -148,7 +148,7 @@ bash scripts/qiyang.sh purge --execute              # 交互确认后删除
 ```bash
 bash scripts/qiyang.sh version                       # 查看程序版本 + 数据库 schema 版本
 sudo bash scripts/qiyang.sh upgrade                  # 备份 → 安装新版 → 健康检查 → 失败自动回滚
-sudo bash scripts/qiyang.sh upgrade --from-download --repo Mark-ymf/Xu-Qiyang-Guangxiang --tag v0.2.0
+sudo bash scripts/qiyang.sh upgrade --from-download --repo ymf-vet/Xu-Qiyang-Guangxiang --tag v0.2.0
 ```
 升级流程：读取目标版本 → 在线备份数据库（`--backup-db` + 链校验）到 `$DATA_DIR/backups/upgrade_<时间戳>/` → 保留旧二进制 → 复用 `install.sh` 安装 → 检查 `qiyang-api` 状态 + `qy-runtime --verify-only` → 失败则从备份点自动回滚。`--no-rollback` 可禁用回滚（谨慎），`--yes` 用于无人值守。
 
@@ -251,9 +251,9 @@ sudo bash scripts/qiyang.sh upgrade --from-download --repo Mark-ymf/Xu-Qiyang-Gu
 
 ## 许可
 
-本项目采用 **GNU Affero General Public License v3.0（AGPL-3.0）**。
+本项目采用 **GNU Affero General Public License v3.0 only（AGPL-3.0-only，仅限第 3 版）**。
 
-- 版权所有 (C) 2026 Xu-qiyang-guangxiang 贡献者。
+- 版权所有 (C) 2026 Mark-ymf。
 - 完整条款见 [`LICENSE`](LICENSE)（AGPL-3.0 官方全文）。
 - 简要含义：**允许自由使用、修改、分发**；若你修改本软件并通过网络提供服务，**必须向用户公开相应源码**；衍生作品须同样采用 AGPL-3.0；软件按"原样"提供，不附担保。
 - 英文说明见 [README.en.md](README.en.md)。
