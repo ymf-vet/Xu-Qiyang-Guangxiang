@@ -8,7 +8,7 @@
 # 用法：
 #   bash scripts/download.sh                          # 下载最新版（自动识别架构）
 #   bash scripts/download.sh --tag v0.1.0             # 指定版本
-#   bash scripts/download.sh --repo Mark-ymf/Xu-Qiyang-Guangxiang        # 指定仓库（默认从 git remote 推断）
+#   bash scripts/download.sh --repo ymf-vet/Xu-Qiyang-Guangxiang        # 指定仓库（默认从 git remote 推断）
 #   bash scripts/download.sh --arch aarch64           # 指定架构
 #   bash scripts/download.sh --out ./dist             # 指定输出目录
 #   bash scripts/download.sh --bundle-only            # 只下载离线数据 bundle
@@ -52,7 +52,7 @@ if [[ -z "$REPO" ]]; then
     REPO=$(echo "$RAW" | sed -E 's#.*github\.com[:/]([^/]+/[^/.]+)(\.git)?.*#\1#')
   fi
 fi
-[[ -n "$REPO" ]] || { echo "无法确定仓库；请用 --repo Mark-ymf/Xu-Qiyang-Guangxiang 或设置 QY_REPO" >&2; exit 1; }
+[[ -n "$REPO" ]] || { echo "无法确定仓库；请用 --repo ymf-vet/Xu-Qiyang-Guangxiang 或设置 QY_REPO" >&2; exit 1; }
 
 command -v curl >/dev/null || { echo "需要 curl" >&2; exit 1; }
 mkdir -p "$OUT_DIR"
