@@ -94,7 +94,7 @@ sudo bash scripts/qiyang.sh install
 sudo bash scripts/qiyang.sh install --arch arm64   # also cross-compile an aarch64 binary
 
 # One-command download: fetch prebuilt binaries / bundles from GitHub Releases + sha256 check
-bash scripts/qiyang.sh download --tag v0.1.0 --repo Mark-ymf/Xu-Qiyang-Guangxiang
+bash scripts/qiyang.sh download --tag v0.1.0 --repo ymf-vet/Xu-Qiyang-Guangxiang
 bash scripts/qiyang.sh download --list            # list release assets
 
 # One-command uninstall: stop services + remove program (keeps data by default)
@@ -113,7 +113,7 @@ Configurable via environment variables: `APP_DIR` (program dir), `DATA_DIR` (dat
 ```bash
 bash scripts/qiyang.sh version                       # program version + DB schema version
 sudo bash scripts/qiyang.sh upgrade                  # backup → install → health-check → auto-rollback on failure
-sudo bash scripts/qiyang.sh upgrade --from-download --repo Mark-ymf/Xu-Qiyang-Guangxiang --tag v0.2.0
+sudo bash scripts/qiyang.sh upgrade --from-download --repo ymf-vet/Xu-Qiyang-Guangxiang --tag v0.2.0
 ```
 
 Two layers are reserved: **ops** (`scripts/upgrade.sh` backs up the DB online via `--backup-db`, keeps the old binary, installs, then checks `qiyang-api` + `qy-runtime --verify-only`, rolling back from the checkpoint on failure); and **code** (Rust `store::SCHEMA_VERSION` + `PRAGMA user_version` with a versioned `migrate_to` hook — old v0 DBs are auto-upgraded in place, newer-than-program DBs are rejected; Python interface `python -m engine.db_version <db> [--check]`). Schema migration only changes structure and never enters any hash chain, so goldens are unaffected. Program version is `0.1.0` in both `engine/__init__.py` and `rust/Cargo.toml`.
@@ -241,9 +241,9 @@ All four specialization modules are computed after `audit`, attached to `result[
 
 ## License
 
-This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**.
+This project is licensed under the **GNU Affero General Public License v3.0 only (AGPL-3.0-only; version 3 only)**.
 
-- Copyright (C) 2026 Xu-qiyang-guangxiang contributors.
+- Copyright (C) 2026 Mark-ymf.
 - Full terms in [`LICENSE`](LICENSE) (official AGPL-3.0 text).
 - In short: **free to use, modify and distribute**; if you modify the software and provide it over a network, **you must make the corresponding source available to users**; derivative works must also be AGPL-3.0; the software is provided "as is", without warranty.
 - Chinese version: [README.md](README.md).
